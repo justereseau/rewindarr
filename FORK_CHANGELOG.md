@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.20.0](https://github.com/justereseau/rewindarr/compare/v5.19.0...v5.20.0) (2026-12-11)
+
+
+### Features
+
+* **rewind:** add a way home to the player page ([ece967d](https://github.com/justereseau/rewindarr/commit/ece967d7dd2f4d0da834e89cb4ae4b1664988678))
+* **rewind:** add a way home to the player page ([6c32d2d](https://github.com/justereseau/rewindarr/commit/6c32d2d72e249e4a5f66b8ab0d66eed00b9f44a0))
+
 ## [5.19.0](https://github.com/justereseau/rewindarr/compare/v5.18.2...v5.19.0) (2026-12-11)
 
 
