@@ -4,6 +4,7 @@ import FadeInImage from '@/components/FadeInImage'
 import ImageFallback from '@/components/ImageFallback'
 import { getInitials } from '@/utils/formatting'
 import { getImageProxyUrl } from '@/utils/imageProxy'
+import { isTmdbImageUrl } from '@/utils/tmdbImage'
 import { useState } from 'react'
 
 type Props = {
@@ -30,7 +31,7 @@ export default function Avatar({
 }: Props) {
   const imageSrc = !src
     ? null
-    : src.startsWith('https://image.tmdb.org')
+    : isTmdbImageUrl(src)
       ? src
       : getImageProxyUrl(src)
   const [failedSrc, setFailedSrc] = useState<string | null>(null)

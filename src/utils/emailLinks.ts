@@ -1,4 +1,5 @@
 import { Settings } from '@/types/settings'
+import { isTmdbImageUrl } from '@/utils/tmdbImage'
 import { createHmac, timingSafeEqual } from 'crypto'
 import { getSiteUrl } from './constants'
 import { getImageProxyUrl } from './imageProxy'
@@ -99,7 +100,7 @@ export function toAppImageUrl(
     return null
   }
 
-  if (image.startsWith('https://image.tmdb.org')) {
+  if (isTmdbImageUrl(image)) {
     return image
   }
 
