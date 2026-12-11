@@ -17,14 +17,16 @@ Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
   PR. Run **Fork CI** and **Tests** on that branch by hand (PRs opened with the
   built-in token trigger nothing), then **merge with a merge commit, never
   squash**. On a conflict it opens an issue with the commands instead.
-- **Versions follow upstream**: each sync's merge commit carries
-  `Release-As: X.Y.Z`, so release-please's PR proposes upstream's version.
+- **Versions follow upstream when it is ahead**: a sync whose `X.Y.Z` is
+  above the fork's version (`.release-please-manifest.json`) carries
+  `Release-As: X.Y.Z` in its merge commit, so release-please's PR proposes
+  upstream's version. When the fork is already at or past it (fork-only
+  releases since), the merge carries none and release-please bumps the fork's
+  version from the commits, as for any change.
   Merging the release PR tags `vX.Y.Z` with a draft release; the image is
   then built from that tag and pushed as `:X.Y.Z`, `:X.Y` and `:latest`, and
   only then is the release published. If that fails, run **Fork CI** on `main`
-  with `release_tag` set to finish it. Fork-only changes wait in the release PR for the next sync:
-  release only after a sync, so a fork version never takes a number upstream
-  will use.
+  with `release_tag` set to finish it.
 - Every push to `main` publishes `:main` and `:sha-<commit>`.
 
 ## CI
