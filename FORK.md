@@ -27,6 +27,11 @@ Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
   then built from that tag and pushed as `:X.Y.Z`, `:X.Y` and `:latest`, and
   only then is the release published. If that fails, run **Fork CI** on `main`
   with `release_tag` set to finish it.
+- **Merge nothing that touches `.github/workflows/` until the release PR's tag
+  exists**: the built-in token cannot tag a commit whose workflows differ from
+  `main` ("Resource not accessible by integration"). If it happens, create the
+  tag and the draft release by hand, label the release PR
+  `autorelease: tagged`, then run **Fork CI** with `release_tag`.
 - Every push to `main` publishes `:main` and `:sha-<commit>`.
 
 ## CI

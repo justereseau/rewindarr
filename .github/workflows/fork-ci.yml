@@ -123,15 +123,16 @@ jobs:
           fi
 
   # release-please keeps a release PR (version bump + FORK_CHANGELOG) up to date from the Conventional
-  # Commits on main. Its version follows upstream: each sync's merge commit carries Release-As with
-  # upstream's version (see fork-sync.yml). Merging that PR makes this job create the tag and a draft
+  # Commits on main. Syncs of a newer upstream carry Release-As with its version (see fork-sync.yml).
+  # Merging that PR makes this job create the tag and a draft
   # GitHub release; `release-*` then build the image from the tagged commit and publish the release.
   # Without the optional RELEASE_PLEASE_TOKEN secret it uses the built-in GITHUB_TOKEN, so the release
   # PR does not trigger CI by itself: run this workflow manually on its branch before merging.
   release-please:
     name: Release PR / tag
+    # No `needs`: tag right after the merge. The built-in token cannot create a tag once main has
+    # moved on to a commit with other workflow files ("Resource not accessible by integration").
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: image-main
     runs-on: ubuntu-latest
     permissions:
       contents: write
