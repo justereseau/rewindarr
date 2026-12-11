@@ -1,4 +1,4 @@
-# lucasmaurice/rewindarr
+# justereseau/rewindarr
 
 A fork of [RaunoT/rewindarr](https://github.com/RaunoT/rewindarr) that follows
 its releases and adds:
@@ -6,7 +6,7 @@ its releases and adds:
 - **`/rewind/play`**: the viewer's own Rewind alone, filling the window, for a
   link sent to every user (proposed upstream in RaunoT/rewindarr#543).
 
-Image: `ghcr.io/lucasmaurice/rewindarr` (amd64 and arm64).
+Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 
 ## Branches and versions
 
