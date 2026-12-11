@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.22.1](https://github.com/justereseau/rewindarr/compare/v5.22.0...v5.22.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **ci:** show the release's version in its image ([7f6bd63](https://github.com/justereseau/rewindarr/commit/7f6bd6334f2488f4cf5b853c8ebbbe1209a32974))
+* **ci:** show the release's version in its image ([a261f58](https://github.com/justereseau/rewindarr/commit/a261f58b32857de47bba0c273846ca67828860c4))
+
 ## [5.22.0](https://github.com/justereseau/rewindarr/compare/v5.21.0...v5.22.0) (2026-12-11)
 
 
