@@ -25,7 +25,7 @@ on:
         type: string
         default: '["linux/amd64", "linux/arm64"]'
       ref:
-        description: 'Commit to build (a release tag); the run''s own commit when empty'
+        description: "Commit to build (a release tag); the run's own commit when empty"
         type: string
         default: ''
 
