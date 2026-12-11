@@ -20,6 +20,7 @@ import { EmailRecipient } from './emailRecipients'
 import { getInitials, secondsToTime } from './formatting'
 import { OutgoingEmail } from './mailer'
 import { getRewindPeriod } from './rewindPeriod'
+import { TeaserValues, getRewindTeaserValues } from './rewindTeaser'
 import { getStatsSource } from './statsSource'
 
 // Why a user got no email, as a key of the Settings.Email messages
@@ -166,21 +167,26 @@ function formatDuration(seconds: number, intl: EmailIntl): string {
   return secondsToTime(seconds, intl.t)
 }
 
-// What the Rewind has in store, without giving any of it away. Stories the
-// admin hid aren't promised.
+// What the Rewind has in store. Stories the admin hid aren't promised.
+// Fork: the reader's values, question marks when they can't be read.
 const REWIND_TEASERS = [
   { story: 'total', key: 'watchTime' },
   { story: 'shows_top', key: 'topShow' },
   { story: 'personality', key: 'personality' },
 ] as const
 
-function getRewindTeaser(settings: Settings, intl: EmailIntl): EmailBlock[] {
+function getRewindTeaser(
+  settings: Settings,
+  intl: EmailIntl,
+  values: TeaserValues | null,
+): EmailBlock[] {
   const tiles = REWIND_TEASERS.filter(
     ({ story }) => !settings.rewind.hiddenStories.includes(story),
-  ).map(({ key }) => ({
-    label: intl.t(`Email.Rewind.teaser.${key}`),
-    value: '?',
-  }))
+  ).flatMap(({ key }) => {
+    const value = values ? values[key] : '?'
+
+    return value ? [{ label: intl.t(`Email.Rewind.teaser.${key}`), value }] : []
+  })
 
   return tiles.length ? [{ type: 'tiles', tiles }] : []
 }
@@ -216,6 +222,14 @@ export async function buildRewindEmail(
     return { status: 'skipped', reason: 'noPlays' }
   }
 
+  const teaserValues = await getRewindTeaserValues(
+    settings,
+    intl,
+    recipient.id,
+    libraries,
+    period,
+    stats,
+  )
   const { serverName, logoUrl } = getBranding(settings)
   const year = period.year
   const name = recipient.name
@@ -242,7 +256,7 @@ export async function buildRewindEmail(
         },
         { type: 'title', text: t('Email.Rewind.title', { name }) },
         { type: 'paragraph', text: t('Email.Rewind.intro') },
-        ...getRewindTeaser(settings, intl),
+        ...getRewindTeaser(settings, intl, teaserValues),
         { type: 'button', href: shareUrl, label: t('Email.Rewind.button') },
       ],
     ],
