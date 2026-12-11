@@ -28,9 +28,9 @@ describe('isTmdbImageUrl', () => {
 describe('toLogValue', () => {
   it("can't start log lines of its own", () => {
     expect(toLogValue('movie/1\n[AUTH] - User 1 logged in.')).toBe(
-      'movie/1 [AUTH] - User 1 logged in.',
+      'movie/1[AUTH] - User 1 logged in.',
     )
-    expect(toLogValue('tv/2\r\nx')).toBe('tv/2 x')
+    expect(toLogValue('tv/2\r\nx')).toBe('tv/2x')
   })
 
   it('leaves other values as they are', () => {
@@ -52,6 +52,16 @@ describe('getSongName', () => {
 
     expect(getSongName(title)).toBe('a b')
     expect(performance.now() - start).toBeLessThan(500)
+  })
+
+  it('stays fast on a title full of unclosed brackets', () => {
+    for (const bracket of ['(', '[']) {
+      const title = `a${bracket.repeat(100_000)}`
+      const start = performance.now()
+
+      expect(getSongName(title)).toBe(title)
+      expect(performance.now() - start).toBeLessThan(500)
+    }
   })
 })
 

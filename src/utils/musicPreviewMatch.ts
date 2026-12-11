@@ -64,9 +64,10 @@ const MAX_YEARS_APART = 1
 const ARTIST_SEPARATOR = /[,;&/+]|\b(?:feat|ft|featuring|and|vs)\b\.?/i
 // What a song's title says about the recording: "(Live)", "[2011 Remaster]"
 // and "- Acoustic"
-// Fork: one space on each side of the dash, the others trimmed after, so a
-// title full of spaces can't make the match slow
-const SONG_VERSION = /[([][^)\]]*[)\]]|\s[-–—]\s.*$/g
+// Fork: one space on each side of the dash, the others trimmed after, and no
+// opening bracket inside the brackets, so a title full of spaces or of
+// brackets can't make the match slow
+const SONG_VERSION = /[([][^()[\]]*[)\]]|\s[-–—]\s.*$/g
 // The recordings that don't sound like the one that was played
 const OTHER_RECORDING =
   /\b(live|acoustic|remix|mix|cover|karaoke|instrumental|demo|reprise|tribute)\b/i
