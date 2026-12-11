@@ -339,6 +339,27 @@
       @apply fixed inset-0 z-30 rounded-none py-8 shadow-none before:hidden;
 
       padding-inline: max(1.25rem, (100% - 45.5rem) / 2);
+
+      /* A story taller than the window scrolls within it, as on phones, so
+         the bottom bar stays on screen. The padding keeps the rings and
+         shadows at the sides from being cut off. */
+      & > section {
+        @apply min-h-0;
+      }
+
+      & .story-slide {
+        @apply -mx-2 min-h-0 overflow-y-auto overscroll-contain px-2;
+
+        justify-content: safe center;
+
+        /* Faded at the edges like on phones (see .story-slide below) */
+        mask-image: linear-gradient(
+          transparent 1rem,
+          #000 calc(1rem + min(2rem, var(--scrolled, 0px))),
+          #000 calc(100% - min(4rem, var(--more-below, 0px))),
+          transparent
+        );
+      }
     }
   }
 

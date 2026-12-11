@@ -33,8 +33,10 @@ import {
   useMemo,
   useRef,
   useState,
+  use,
   useSyncExternalStore,
 } from 'react'
+import { PlayerControlsContext } from './PlayerControls'
 import StoriesIntro from './StoriesIntro'
 import StoryBackdrop from './StoryBackdrop'
 import { getStepMusic, StepMusic } from './storyMusic'
@@ -198,6 +200,7 @@ export default function Stories({
     [],
   )
   const fullscreen = useFullscreen(getPlayer)
+  const playerControls = use(PlayerControlsContext)
   const hasMusic = stories.some(
     (story) =>
       !!story.music?.length ||
@@ -767,6 +770,10 @@ export default function Stories({
               <ChevronRightIcon className='size-5' />
             </button>
           </div>
+          {/* The page's own controls, such as the player page's way home */}
+          {playerControls && (
+            <div className='icon-button-group ml-auto'>{playerControls}</div>
+          )}
           {(hasMusic || fullscreen.isSupported) && (
             <div
               className={clsx(
