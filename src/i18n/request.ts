@@ -4,9 +4,15 @@ import { getUserLocale } from './locale'
 
 export default getRequestConfig(async () => {
   const locale = (await getUserLocale()) || DEFAULT_LOCALE
+  // Fork: the fork's own messages come from their own files, apart from
+  // upstream's, so syncs don't conflict
+  const [messages, forkMessages] = await Promise.all([
+    import(`../../messages/${locale}.json`),
+    import(`../../messages/fork/${locale}.json`),
+  ])
 
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    messages: { ...messages.default, ...forkMessages.default },
   }
 })

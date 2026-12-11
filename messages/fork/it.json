@@ -1,0 +1,13 @@
+{
+  "Fork": {
+    "SendRewindNow": {
+      "sendNow": "Invia ora",
+      "confirmQuestion": "Inviare ora gli inviti Rewind a tutti gli utenti invitati? Non verranno inviati di nuovo il giorno dell'uscita.",
+      "confirm": "Sì, invia",
+      "cancel": "Annulla",
+      "notAllowed": "Solo un amministratore può inviare gli inviti.",
+      "alreadyRunning": "Gli inviti sono già in corso di invio.",
+      "nobody": "Nessuno da invitare: nessun utente ha un indirizzo con gli inviti attivi."
+    }
+  }
+}

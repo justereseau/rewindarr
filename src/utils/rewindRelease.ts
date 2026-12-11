@@ -193,3 +193,19 @@ export async function checkRewindRelease(now: Date = new Date()) {
     lock.isRunning = false
   }
 }
+
+// Fork: what a send from the settings records, like the release day's: its
+// run shows as the last one, and an edition that reached someone isn't sent
+// again on its release day
+export async function recordRewindEmailsRun(
+  lastRun: RewindEmailsRun,
+): Promise<void> {
+  const latest = await readRewindEmailsState()
+
+  await writeRewindEmailsState({
+    handledYear: lastRun.sent
+      ? laterYear(latest.handledYear, lastRun.year)
+      : latest.handledYear,
+    lastRun,
+  })
+}

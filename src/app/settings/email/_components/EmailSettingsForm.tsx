@@ -25,6 +25,7 @@ import saveEmailSettings from '../_actions/updateEmailSettings'
 import EmailTest from './EmailTest'
 import EmailTryIt from './EmailTryIt'
 import EmailUsers from './EmailUsers'
+import SendRewindNow from './SendRewindNow'
 
 export type EmailFormSettings = Omit<
   EmailSettings,
@@ -517,6 +518,14 @@ export default function EmailSettingsForm({
                 )}
               </div>
             )}
+            {/* Fork: a preview, and the invites sent now rather than on the
+                release day */}
+            <div className='sm:pl-50'>
+              <SendRewindNow
+                previewHref={`/api/settings/email-preview?${new URLSearchParams({ type: 'rewind', userId: adminId })}`}
+                isDisabled={!invite.isMailServerSet}
+              />
+            </div>
           </>
         ) : (
           // Nothing to turn on without a release day
