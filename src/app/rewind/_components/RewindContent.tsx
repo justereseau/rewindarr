@@ -81,10 +81,7 @@ import { getServerSession } from 'next-auth'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
-import RewindStories, {
-  RewindData,
-  RewindThemes,
-} from './RewindStories'
+import RewindStories, { RewindData, RewindThemes } from './RewindStories'
 
 // The viewer's Rewind, or with an admin's userId or a shared link's key
 // another user's. Shared by the Rewind page and the player page.
