@@ -1,0 +1,44 @@
+# lucasmaurice/rewindarr
+
+A fork of [RaunoT/rewindarr](https://github.com/RaunoT/rewindarr) that follows
+its releases and adds:
+
+- **`/rewind/play`**: the viewer's own Rewind alone, filling the window, for a
+  link sent to every user (proposed upstream in RaunoT/rewindarr#543).
+
+Image: `ghcr.io/lucasmaurice/rewindarr` (amd64 and arm64).
+
+## Branches and versions
+
+- `main` is the default branch: upstream's latest release, the fork's
+  changes, and the fork's CI. Upstream's `develop` is not followed.
+- **Syncs**: `fork-sync.yml` checks upstream every day. When a newer release
+  (`vX.Y.Z`) is out, it merges the tag into `sync/upstream-vX.Y.Z` and opens a
+  PR. Run **Fork CI** and **Tests** on that branch by hand (PRs opened with the
+  built-in token trigger nothing), then **merge with a merge commit, never
+  squash**. On a conflict it opens an issue with the commands instead.
+- **Versions follow upstream**: each sync's merge commit carries
+  `Release-As: X.Y.Z`, so release-please's PR proposes upstream's version.
+  Merging the release PR tags `vX.Y.Z` and publishes `:X.Y.Z`, `:X.Y` and
+  `:latest`. Fork-only changes wait in the release PR for the next sync:
+  release only after a sync, so a fork version never takes a number upstream
+  will use.
+- Every push to `main` publishes `:main` and `:sha-<commit>`.
+
+## CI
+
+| Workflow | What it does |
+| --- | --- |
+| `fork-ci.yml` | Image built per platform, smoke tested, scanned by Trivy (Security tab; a fixable CRITICAL fails), published from `main`; zizmor on the fork's workflows; dependency review and Conventional Commits on PRs; release-please. |
+| `fork-image.yml` | The reusable image build. |
+| `fork-codeql.yml` | CodeQL, JavaScript/TypeScript and workflows, on PRs, `main` and weekly. |
+| `fork-sync.yml` | The upstream sync above. |
+| `tests.yml` (upstream's) | Lint, tests and build on PRs. |
+
+Renovate (`renovate.json`) only updates the fork's workflows: upstream's
+dependencies arrive with the syncs, and bumping them here would make the syncs
+conflict.
+
+Upstream's other workflows publish upstream's images and releases, so they are
+disabled in this repository: `release.yml`, `pre-release.yml`, `ci.yml`,
+`docker-build.yml`, `website.yml`, `stale.yml` and `download-badge.yml`.

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Fork only: Renovate keeps the fork's own workflows up to date. Upstream's dependencies come in with each sync (upstream runs Dependabot), so bumping them here would only make the syncs conflict.",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":semanticCommits"
+  ],
+  "forkProcessing": "enabled",
+  "includePaths": [".github/workflows/fork-*.yml"],
+  "labels": ["dependencies"],
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "One weekly PR for the fork's actions; nothing to release.",
+      "matchManagers": ["github-actions"],
+      "groupName": "fork workflows",
+      "semanticCommitType": "ci"
+    }
+  ]
+}

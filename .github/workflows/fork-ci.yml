@@ -1,0 +1,152 @@
+name: Fork CI
+
+# The fork's own pipeline, next to upstream's workflows. Of those, only
+# tests.yml (lint, tests and build on pull requests) runs here: the others
+# publish upstream's images and releases and are disabled in this repository
+# (see FORK.md).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Run by hand on a release-please or upstream sync branch: PRs opened with the
+  # built-in GITHUB_TOKEN do not trigger workflows.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Pull requests and manual runs: build, smoke test and scan, publish nothing.
+  image-check:
+    name: Image check
+    if: github.event_name != 'push'
+    uses: ./.github/workflows/fork-image.yml
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    with:
+      version: check-${{ github.sha }}
+      platforms: '["linux/amd64"]'
+
+  # Every push to main: :main and :sha-<commit>, to try a commit in the cluster before a release.
+  image-main:
+    name: Image main
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/fork-image.yml
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    with:
+      version: main-${{ github.sha }}
+      push: true
+      tags: |
+        main
+        sha-${{ github.sha }}
+
+  workflows:
+    name: Workflow audit (zizmor)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Only the fork's workflows: upstream's are upstream's to fix.
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          inputs: .github/workflows/fork-ci.yml .github/workflows/fork-image.yml .github/workflows/fork-sync.yml .github/workflows/fork-codeql.yml
+          advanced-security: false
+          annotations: true
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          fail-on-severity: high
+          base-ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          head-ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+  conventional-commits:
+    name: Conventional commits
+    # Upstream syncs bring upstream's own commits, already checked by its commitlint.
+    if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'sync/upstream-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # release-please derives versions and the changelog from commit messages on main.
+      # Same types as upstream's commitlint, ui included.
+      - name: Check PR title and commit messages
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          re='^(feat|fix|ui|perf|refactor|revert|docs|test|build|ci|chore|style)(\([a-z0-9._/-]+\))?!?: .+'
+          bad=0
+          if ! [[ "$TITLE" =~ $re ]]; then
+            echo "::error::PR title is not a Conventional Commit: $TITLE"; bad=1
+          fi
+          while IFS= read -r subject; do
+            if ! [[ "$subject" =~ $re ]]; then
+              echo "::error::Commit message is not a Conventional Commit: $subject"; bad=1
+            fi
+          done < <(git log --no-merges --format=%s "$BASE..$HEAD")
+          exit $bad
+
+  # release-please keeps a release PR up to date from the commits on main. Its
+  # version follows upstream: each sync's merge commit carries Release-As with
+  # upstream's version (see fork-sync.yml). Merging the release PR tags vX.Y.Z,
+  # then release-image publishes :X.Y.Z, :X.Y and :latest.
+  release-please:
+    name: Release PR / tag
+    if: github.event_name == 'push'
+    needs: image-main
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      version: ${{ steps.release.outputs.version }}
+      major: ${{ steps.release.outputs.major }}
+      minor: ${{ steps.release.outputs.minor }}
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  release-image:
+    name: Release image
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    uses: ./.github/workflows/fork-image.yml
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    with:
+      version: ${{ needs.release-please.outputs.version }}
+      push: true
+      tags: |
+        ${{ needs.release-please.outputs.version }}
+        ${{ needs.release-please.outputs.major }}.${{ needs.release-please.outputs.minor }}
+        latest

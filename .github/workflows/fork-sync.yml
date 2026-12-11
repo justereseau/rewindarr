@@ -1,0 +1,114 @@
+name: Fork sync
+
+# Follows upstream's releases. Each day, when RaunoT/rewindarr has a newer
+# stable release (vX.Y.Z) than main contains, merges that tag into a
+# sync/upstream-vX.Y.Z branch and opens a PR. The merge commit carries
+# "Release-As: X.Y.Z", so the fork's next release takes upstream's version.
+# Merge these PRs with a merge commit, never squash: main must keep upstream's
+# history for the next sync to merge cleanly.
+# On a conflict, nothing is pushed: an issue says how to merge by hand.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-sync
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: https://github.com/RaunoT/rewindarr.git
+
+jobs:
+  sync:
+    name: Sync upstream release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find upstream's latest release
+        id: latest
+        run: |
+          tag=$(git ls-remote --tags --refs "$UPSTREAM" 'v*' \
+            | awk '{print $2}' | sed 's#refs/tags/##' \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          if [ -z "$tag" ]; then
+            echo "::error::No release tag found upstream"; exit 1
+          fi
+          git fetch --no-tags "$UPSTREAM" "refs/tags/$tag:refs/upstream/$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "refs/upstream/$tag" HEAD; then
+            echo "main already contains $tag" >> "$GITHUB_STEP_SUMMARY"
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Merge, push and open the PR
+        if: steps.latest.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.latest.outputs.tag }}
+          VERSION: ${{ steps.latest.outputs.version }}
+        run: |
+          branch="sync/upstream-$TAG"
+          if gh pr list --head "$branch" --state open --json number --jq '.[0].number' | grep -q .; then
+            echo "A PR for $TAG is already open" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+
+          if ! git merge --no-ff "refs/upstream/$TAG" \
+            -m "chore(upstream): sync $TAG" -m "Release-As: $VERSION"; then
+            conflicts=$(git diff --name-only --diff-filter=U | sed 's/^/- `/; s/$/`/')
+            git merge --abort
+            title="Upstream $TAG does not merge cleanly"
+            if ! gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number' | grep -q .; then
+              cat > "$RUNNER_TEMP/issue.md" <<EOF
+          Merging upstream's \`$TAG\` into \`main\` conflicts in:
+
+          $conflicts
+
+          To merge by hand:
+
+          \`\`\`bash
+          git fetch --no-tags $UPSTREAM refs/tags/$TAG:refs/upstream/$TAG
+          git switch -c $branch origin/main
+          git merge --no-ff refs/upstream/$TAG -m "chore(upstream): sync $TAG" -m "Release-As: $VERSION"
+          # fix the conflicts, git add, git commit
+          git push -u origin $branch
+          \`\`\`
+
+          Then open a PR to \`main\` and merge it with a merge commit.
+          EOF
+              gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
+            fi
+            echo "::warning::$title"
+            exit 0
+          fi
+
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          cat > "$RUNNER_TEMP/pr.md" <<EOF
+          Brings upstream's [$TAG](https://github.com/RaunoT/rewindarr/releases/tag/$TAG) into the fork.
+
+          - **Merge with a merge commit, not a squash**: main keeps upstream's history, so the next sync merges cleanly.
+          - The merge commit carries \`Release-As: $VERSION\`: the release PR then proposes $VERSION.
+          - Opened with the built-in token, so no workflow ran: run **Fork CI** and **Tests** on \`$branch\` by hand before merging.
+          EOF
+          gh pr create --base main --head "$branch" \
+            --title "chore(upstream): sync $TAG" --body-file "$RUNNER_TEMP/pr.md"
