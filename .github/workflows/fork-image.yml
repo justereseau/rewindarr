@@ -37,6 +37,8 @@ jobs:
       packages: write
       security-events: write
     strategy:
+      # One platform failing must not cancel the other's scan and smoke test
+      fail-fast: false
       matrix:
         platform: ${{ fromJSON(inputs.platforms) }}
     env:

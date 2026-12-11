@@ -64,6 +64,9 @@ jobs:
           inputs: .github/workflows/fork-ci.yml .github/workflows/fork-image.yml .github/workflows/fork-sync.yml .github/workflows/fork-codeql.yml
           advanced-security: false
           annotations: true
+          # Calls to this repository's reusable workflows keep the './' form:
+          # zizmor's low-severity hint about the '$/' form does not fail the job.
+          min-severity: medium
 
   dependency-review:
     name: Dependency review
@@ -128,7 +131,7 @@ jobs:
       major: ${{ steps.release.outputs.major }}
       minor: ${{ steps.release.outputs.minor }}
     steps:
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
         with:
           config-file: release-please-config.json
