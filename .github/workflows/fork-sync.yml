@@ -7,6 +7,8 @@ name: Fork sync
 # Merge these PRs with a merge commit, never squash: main must keep upstream's
 # history for the next sync to merge cleanly.
 # On a conflict, nothing is pushed: an issue says how to merge by hand.
+# With the optional RELEASE_PLEASE_TOKEN secret (see fork-ci.yml), the branch is
+# pushed and the PR opened with it, so CI starts by itself on the PR.
 on:
   schedule:
     - cron: '17 9 * * *'
@@ -59,7 +61,8 @@ jobs:
       - name: Merge, push and open the PR
         if: steps.latest.outputs.needed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN != '' }}
           TAG: ${{ steps.latest.outputs.tag }}
           VERSION: ${{ steps.latest.outputs.version }}
         run: |
@@ -108,7 +111,9 @@ jobs:
 
           - **Merge with a merge commit, not a squash**: main keeps upstream's history, so the next sync merges cleanly.
           - The merge commit carries \`Release-As: $VERSION\`: the release PR then proposes $VERSION.
-          - Opened with the built-in token, so no workflow ran: run **Fork CI** and **Tests** on \`$branch\` by hand before merging.
           EOF
+          if [ "$HAS_RELEASE_TOKEN" != "true" ]; then
+            echo "- Opened with the built-in token, so no workflow ran: run **Fork CI** and **Tests** on \`$branch\` by hand before merging." >> "$RUNNER_TEMP/pr.md"
+          fi
           gh pr create --base main --head "$branch" \
             --title "chore(upstream): sync $TAG" --body-file "$RUNNER_TEMP/pr.md"

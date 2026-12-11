@@ -19,13 +19,26 @@ Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
   squash**. On a conflict it opens an issue with the commands instead.
 - **Versions follow upstream**: each sync's merge commit carries
   `Release-As: X.Y.Z`, so release-please's PR proposes upstream's version.
-  Merging the release PR tags `vX.Y.Z` and publishes `:X.Y.Z`, `:X.Y` and
-  `:latest`. Fork-only changes wait in the release PR for the next sync:
+  Merging the release PR tags `vX.Y.Z` with a draft release; the image is
+  then built from that tag and pushed as `:X.Y.Z`, `:X.Y` and `:latest`, and
+  only then is the release published. If that fails, run **Fork CI** from the
+  tag with `release_tag` set to finish it. Fork-only changes wait in the release PR for the next sync:
   release only after a sync, so a fork version never takes a number upstream
   will use.
 - Every push to `main` publishes `:main` and `:sha-<commit>`.
 
 ## CI
+
+Modelled on justereseau/companion-remote-volume's pipeline.
+
+**Optional `RELEASE_PLEASE_TOKEN` secret**: a token of a maintainer with
+Contents and Pull requests write access. Set, the release and sync PRs are
+opened with it, so CI starts by itself on them, and the release PR merges
+itself once its checks pass. Not set, run **Fork CI** on those branches by
+hand and merge them yourself.
+
+Turn on **Immutable releases** in the repository settings: the pipeline checks
+that each published release is.
 
 | Workflow | What it does |
 | --- | --- |
