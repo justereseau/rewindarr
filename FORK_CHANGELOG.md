@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.21.0](https://github.com/justereseau/rewindarr/compare/v5.20.0...v5.21.0) (2026-12-11)
+
+
+### Features
+
+* **email:** send the Rewind invites now from the settings ([#6](https://github.com/justereseau/rewindarr/issues/6)) ([6fab515](https://github.com/justereseau/rewindarr/commit/6fab515eb8aa175bfecb510e44ef1c1fbba152d4))
+
+
+### Bug Fixes
+
+* clear the code scanning and Dependabot alerts ([#5](https://github.com/justereseau/rewindarr/issues/5)) ([62ac29e](https://github.com/justereseau/rewindarr/commit/62ac29ee15c1659292ab1976eb98ef9e833144a3))
+
 ## [5.20.0](https://github.com/justereseau/rewindarr/compare/v5.19.0...v5.20.0) (2026-12-11)
 
 
