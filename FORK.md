@@ -40,13 +40,13 @@ hand and merge them yourself.
 Turn on **Immutable releases** in the repository settings: the pipeline checks
 that each published release is.
 
-| Workflow | What it does |
-| --- | --- |
-| `fork-ci.yml` | Image built per platform, smoke tested, scanned by Trivy (Security tab; a fixable CRITICAL fails), published from `main`; zizmor on the fork's workflows; dependency review and Conventional Commits on PRs; release-please. |
-| `fork-image.yml` | The reusable image build. |
-| `fork-codeql.yml` | CodeQL, JavaScript/TypeScript and workflows, on PRs, `main` and weekly. |
-| `fork-sync.yml` | The upstream sync above. |
-| `tests.yml` (upstream's) | Lint, tests and build on PRs. |
+| Workflow                 | What it does                                                                                                                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fork-ci.yml`            | Image built per platform, smoke tested, scanned by Trivy (Security tab; a fixable CRITICAL fails), published from `main`; zizmor on the fork's workflows; dependency review and Conventional Commits on PRs; release-please. |
+| `fork-image.yml`         | The reusable image build.                                                                                                                                                                                                    |
+| `fork-codeql.yml`        | CodeQL, JavaScript/TypeScript and workflows, on PRs, `main` and weekly.                                                                                                                                                      |
+| `fork-sync.yml`          | The upstream sync above.                                                                                                                                                                                                     |
+| `tests.yml` (upstream's) | Lint, tests and build on PRs.                                                                                                                                                                                                |
 
 Renovate (`renovate.json`) only updates the fork's workflows: upstream's
 dependencies arrive with the syncs, and bumping them here would make the syncs
