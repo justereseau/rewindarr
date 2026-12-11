@@ -59,11 +59,14 @@ const ARTICLE = /^(the|a|an) /
 // the composer's is more likely a re-recording or another movie's.
 const MAX_YEARS_APART = 1
 // What joins the people of an artist credit
-const ARTIST_SEPARATOR =
-  /\s*(?:[,;&/+]|\b(?:feat|ft|featuring|and|vs)\b\.?)\s*/i
+// Fork: without the spaces around it, which normalizeTitle drops anyway, so a
+// credit full of spaces can't make the split slow
+const ARTIST_SEPARATOR = /[,;&/+]|\b(?:feat|ft|featuring|and|vs)\b\.?/i
 // What a song's title says about the recording: "(Live)", "[2011 Remaster]"
 // and "- Acoustic"
-const SONG_VERSION = /\s*[([][^)\]]*[)\]]|\s+[-–—]\s+.*$/g
+// Fork: one space on each side of the dash, the others trimmed after, so a
+// title full of spaces can't make the match slow
+const SONG_VERSION = /[([][^)\]]*[)\]]|\s[-–—]\s.*$/g
 // The recordings that don't sound like the one that was played
 const OTHER_RECORDING =
   /\b(live|acoustic|remix|mix|cover|karaoke|instrumental|demo|reprise|tribute)\b/i
@@ -247,7 +250,7 @@ export function pickThemeTrack<T extends SoundtrackTrack>(
 // A song's title without what it says about the recording, which the services
 // word their own way
 export function getSongName(title: string): string {
-  return title.replace(SONG_VERSION, '').trim() || title
+  return title.replace(SONG_VERSION, '').replace(/\s+/g, ' ').trim() || title
 }
 
 // 2 for the same recording by its title, 1 for one that sounds like it, such
