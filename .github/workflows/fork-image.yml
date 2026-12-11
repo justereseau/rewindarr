@@ -1,10 +1,9 @@
-name: Fork image
+name: Image
 
 # Builds the fork's image on a native runner per platform, smoke tests it with
 # upstream's script and scans it with Trivy. When asked to, pushes each
 # platform by digest and tags them together as one multi-platform image in
 # ghcr.io/<owner>/rewindarr. Called by fork-ci.yml and fork-release.yml.
-# Upstream's docker-publish.yml can't be reused: it publishes to upstream's images.
 on:
   workflow_call:
     inputs:

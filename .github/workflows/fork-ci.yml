@@ -1,9 +1,7 @@
-name: Fork CI
+name: CI
 
-# The fork's checks on pull requests, modelled on justereseau/companion-remote-volume's
-# pipeline, next to upstream's workflows. Of those, only tests.yml (lint, tests and build on
-# pull requests) runs here: the others publish upstream's images and releases and are
-# disabled in this repository (see FORK.md). Publishing is in fork-release.yml.
+# The checks on pull requests, modelled on justereseau/companion-remote-volume's pipeline.
+# Publishing is in fork-release.yml.
 on:
   pull_request:
     branches: [main]
@@ -19,6 +17,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Upstream's tests.yml, which the fork drops with upstream's other workflows.
+  test:
+    name: Lint & test build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: pnpm install --frozen-lockfile
+      - name: Lint code and check formatting
+        run: pnpm lint:all
+      - name: Run tests
+        run: pnpm test
+      - name: Cache Next.js build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'messages/**', 'public/**', '*.ts', '*.js', '*.json') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - name: Build
+        run: pnpm build
+
   # Build, smoke test and scan, publish nothing.
   image-check:
     name: Image check
@@ -38,7 +67,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Only the fork's workflows: upstream's are upstream's to fix.
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           version: 1.33.1

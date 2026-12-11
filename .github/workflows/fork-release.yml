@@ -1,4 +1,4 @@
-name: Fork release
+name: Release
 
 # The fork's publishing: :main on every push to main, and the releases, with release-please.
 # The checks on pull requests are in fork-ci.yml.
@@ -40,7 +40,7 @@ jobs:
   # Merging that PR makes this job create the tag and a draft
   # GitHub release; `release-*` then build the image from the tagged commit and publish the release.
   # Without the optional RELEASE_PLEASE_TOKEN secret it uses the built-in GITHUB_TOKEN, so the release
-  # PR does not trigger CI by itself: run Fork CI manually on its branch before merging.
+  # PR does not trigger CI by itself: run CI manually on its branch before merging.
   release-please:
     name: Release PR / tag
     # No `needs`: tag right after the merge. The built-in token cannot create a tag once main has
