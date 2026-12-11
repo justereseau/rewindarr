@@ -21,8 +21,8 @@ Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
   `Release-As: X.Y.Z`, so release-please's PR proposes upstream's version.
   Merging the release PR tags `vX.Y.Z` with a draft release; the image is
   then built from that tag and pushed as `:X.Y.Z`, `:X.Y` and `:latest`, and
-  only then is the release published. If that fails, run **Fork CI** from the
-  tag with `release_tag` set to finish it. Fork-only changes wait in the release PR for the next sync:
+  only then is the release published. If that fails, run **Fork CI** on `main`
+  with `release_tag` set to finish it. Fork-only changes wait in the release PR for the next sync:
   release only after a sync, so a fork version never takes a number upstream
   will use.
 - Every push to `main` publishes `:main` and `:sha-<commit>`.
