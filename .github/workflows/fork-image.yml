@@ -173,8 +173,10 @@ jobs:
         run: |
           image="${IMAGE,,}"
           args=()
+          # The tags end with an empty line: skip it with an if, as a failing
+          # test would end the loop with an error under bash -e
           while IFS= read -r tag; do
-            [ -n "$tag" ] && args+=(--tag "$image:$tag")
+            if [ -n "$tag" ]; then args+=(--tag "$image:$tag"); fi
           done <<< "$TAGS"
           if [ ${#args[@]} -eq 0 ]; then
             echo "::error::No tags to publish"; exit 1
@@ -185,5 +187,7 @@ jobs:
           docker buildx imagetools create "${args[@]}"
           {
             echo "### Published"
-            while IFS= read -r tag; do [ -n "$tag" ] && echo "- \`$image:$tag\`"; done <<< "$TAGS"
+            while IFS= read -r tag; do
+              if [ -n "$tag" ]; then echo "- \`$image:$tag\`"; fi
+            done <<< "$TAGS"
           } >> "$GITHUB_STEP_SUMMARY"
