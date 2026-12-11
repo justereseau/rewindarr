@@ -1,0 +1,13 @@
+{
+  "Fork": {
+    "SendRewindNow": {
+      "sendNow": "Saada kohe",
+      "confirmQuestion": "Kas saata Rewindi kutsed kohe kõigile kutsutud kasutajatele? Avaldamise päeval neid enam uuesti ei saadeta.",
+      "confirm": "Jah, saada",
+      "cancel": "Tühista",
+      "notAllowed": "Kutseid saab saata ainult administraator.",
+      "alreadyRunning": "Kutseid juba saadetakse.",
+      "nobody": "Pole kedagi kutsuda: ühelgi kasutajal pole aadressi koos lubatud kutsetega."
+    }
+  }
+}

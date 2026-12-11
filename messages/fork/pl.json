@@ -1,0 +1,13 @@
+{
+  "Fork": {
+    "SendRewindNow": {
+      "sendNow": "Wyślij teraz",
+      "confirmQuestion": "Wysłać teraz zaproszenia Rewind do wszystkich zaproszonych użytkowników? W dniu premiery nie zostaną wysłane ponownie.",
+      "confirm": "Tak, wyślij",
+      "cancel": "Anuluj",
+      "notAllowed": "Tylko administrator może wysłać zaproszenia.",
+      "alreadyRunning": "Zaproszenia są już wysyłane.",
+      "nobody": "Nie ma kogo zaprosić: żaden użytkownik nie ma adresu z włączonymi zaproszeniami."
+    }
+  }
+}
