@@ -25,13 +25,13 @@ Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
   version from the commits, as for any change.
   Merging the release PR tags `vX.Y.Z` with a draft release; the image is
   then built from that tag and pushed as `:X.Y.Z`, `:X.Y` and `:latest`, and
-  only then is the release published. If that fails, run **Fork CI** on `main`
+  only then is the release published. If that fails, run **Fork release** on `main`
   with `release_tag` set to finish it.
 - **Merge nothing that touches `.github/workflows/` until the release PR's tag
   exists**: the built-in token cannot tag a commit whose workflows differ from
   `main` ("Resource not accessible by integration"). If it happens, create the
   tag and the draft release by hand, label the release PR
-  `autorelease: tagged`, then run **Fork CI** with `release_tag`.
+  `autorelease: tagged`, then run **Fork release** with `release_tag`.
 - Every push to `main` publishes `:main` and `:sha-<commit>`.
 
 ## CI
@@ -47,13 +47,14 @@ hand and merge them yourself.
 Turn on **Immutable releases** in the repository settings: the pipeline checks
 that each published release is.
 
-| Workflow                 | What it does                                                                                                                                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fork-ci.yml`            | Image built per platform, smoke tested, scanned by Trivy (Security tab; a fixable CRITICAL fails), published from `main`; zizmor on the fork's workflows; dependency review and Conventional Commits on PRs; release-please. |
-| `fork-image.yml`         | The reusable image build.                                                                                                                                                                                                    |
-| `fork-codeql.yml`        | CodeQL, JavaScript/TypeScript and workflows, on PRs, `main` and weekly.                                                                                                                                                      |
-| `fork-sync.yml`          | The upstream sync above.                                                                                                                                                                                                     |
-| `tests.yml` (upstream's) | Lint, tests and build on PRs.                                                                                                                                                                                                |
+| Workflow                 | What it does                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fork-ci.yml`            | On PRs: image built, smoke tested and scanned by Trivy (Security tab; a fixable CRITICAL fails); zizmor on the fork's workflows; dependency review; Conventional Commits. |
+| `fork-release.yml`       | On `main`: `:main` and `:sha-<commit>` images, release-please, and the release image and publishing.                                                                      |
+| `fork-image.yml`         | The reusable image build.                                                                                                                                                 |
+| `fork-codeql.yml`        | CodeQL, JavaScript/TypeScript and workflows, on PRs, `main` and weekly.                                                                                                   |
+| `fork-sync.yml`          | The upstream sync above.                                                                                                                                                  |
+| `tests.yml` (upstream's) | Lint, tests and build on PRs.                                                                                                                                             |
 
 Renovate (`renovate.json`) only updates the fork's workflows: upstream's
 dependencies arrive with the syncs, and bumping them here would make the syncs

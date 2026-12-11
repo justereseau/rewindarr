@@ -8,7 +8,7 @@ name: Fork sync
 # Merge these PRs with a merge commit, never squash: main must keep upstream's
 # history for the next sync to merge cleanly.
 # On a conflict, nothing is pushed: an issue says how to merge by hand.
-# With the optional RELEASE_PLEASE_TOKEN secret (see fork-ci.yml), the branch is
+# With the optional RELEASE_PLEASE_TOKEN secret (see fork-release.yml), the branch is
 # pushed and the PR opened with it, so CI starts by itself on the PR.
 on:
   schedule:

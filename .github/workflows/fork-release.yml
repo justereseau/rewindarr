@@ -1,0 +1,190 @@
+name: Fork release
+
+# The fork's publishing: :main on every push to main, and the releases, with release-please.
+# The checks on pull requests are in fork-ci.yml.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Finish a draft release that was not published (e.g. v5.19.0). Run from main.'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Every push to main: :main and :sha-<commit>, to try a commit in the cluster before a release.
+  image-main:
+    name: Image main
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/fork-image.yml
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    with:
+      version: main-${{ github.sha }}
+      push: true
+      tags: |
+        main
+        sha-${{ github.sha }}
+
+  # release-please keeps a release PR (version bump + FORK_CHANGELOG) up to date from the Conventional
+  # Commits on main. Syncs of a newer upstream carry Release-As with its version (see fork-sync.yml).
+  # Merging that PR makes this job create the tag and a draft
+  # GitHub release; `release-*` then build the image from the tagged commit and publish the release.
+  # Without the optional RELEASE_PLEASE_TOKEN secret it uses the built-in GITHUB_TOKEN, so the release
+  # PR does not trigger CI by itself: run Fork CI manually on its branch before merging.
+  release-please:
+    name: Release PR / tag
+    # No `needs`: tag right after the merge. The built-in token cannot create a tag once main has
+    # moved on to a commit with other workflow files ("Resource not accessible by integration").
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN != '' }}
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # RELEASE_PLEASE_TOKEN is optional: a personal access token (or GitHub App token) of a
+      # maintainer, with Contents and Pull requests write access. Set, the release PR is opened
+      # with it, so CI starts by itself on that PR, and GitHub merges the PR once the required
+      # checks pass. Not set, it falls back to the built-in token and the PR is merged by hand.
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        id: release
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # The merge must be made with that same token: a merge made with the built-in token would not
+      # start the run on `main` that creates the tag and the release. So nothing is enabled without it.
+      - name: Merge the release PR when its checks pass
+        if: steps.release.outputs.prs_created == 'true' && env.HAS_RELEASE_TOKEN == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for pr in $(gh pr list --state open --label 'autorelease: pending' --json number --jq '.[].number'); do
+            gh pr merge "$pr" --auto --merge
+          done
+
+  release-check:
+    name: Check the release to publish
+    needs: release-please
+    # always(): release-please is skipped on manual runs, which must not skip this job.
+    if: >-
+      always() &&
+      (needs.release-please.outputs.release_created == 'true' ||
+       (github.event_name == 'workflow_dispatch' && inputs.release_tag != ''))
+    runs-on: ubuntu-latest
+    permissions:
+      # Write, as only that sees draft releases
+      contents: write
+      actions: write
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      minor: ${{ steps.check.outputs.minor }}
+      skip: ${{ steps.check.outputs.skip }}
+      image_exists: ${{ steps.check.outputs.image_exists }}
+      sha: ${{ steps.check.outputs.sha }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.release-please.outputs.tag_name || inputs.release_tag }}
+    steps:
+      # The image is built from exactly the tagged commit (release-image checks it out), and a
+      # published release is final. release-please reads main as it is now, so a release PR merged
+      # while a push run was building gets its tag on a newer commit. The run of that commit's own
+      # push won't see a new release either, so this run starts a release run for the tag instead.
+      - name: Check the tag and that its release is a draft
+        id: check
+        run: |
+          tag_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
+          echo "sha=$tag_sha" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$tag_sha" != "$GITHUB_SHA" ]]; then
+            gh workflow run fork-release.yml --repo "$GITHUB_REPOSITORY" --ref main -f release_tag="$TAG"
+            echo "$TAG is on $tag_sha, not $GITHUB_SHA: started a release run for $TAG." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          is_draft=$(gh release view "$TAG" --json isDraft --jq .isDraft --repo "$GITHUB_REPOSITORY")
+          if [[ "$is_draft" != "true" ]]; then
+            echo "::error::$TAG is already published and must not change. Make a new release instead."
+            exit 1
+          fi
+          version="${TAG#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "minor=${version%.*}" >> "$GITHUB_OUTPUT"
+          # A run that pushed the image but failed before publishing: only publish this time,
+          # as version tags never change (see fork-image.yml).
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/rewindarr:$version"
+          if docker buildx imagetools inspect "$image" >/dev/null 2>&1; then
+            echo "$image is already out: publishing the release only." >> "$GITHUB_STEP_SUMMARY"
+            echo "image_exists=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Built again from the tagged commit, so the app shows its version (NEXT_PUBLIC_VERSION_TAG).
+  release-image:
+    name: Release image
+    needs: release-check
+    if: >-
+      always() && needs.release-check.result == 'success' &&
+      needs.release-check.outputs.skip != 'true' && needs.release-check.outputs.image_exists != 'true'
+    uses: ./.github/workflows/fork-image.yml
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    with:
+      ref: ${{ needs.release-check.outputs.sha }}
+      version: ${{ needs.release-check.outputs.version }}
+      push: true
+      tags: |
+        ${{ needs.release-check.outputs.version }}
+        ${{ needs.release-check.outputs.minor }}
+        latest
+
+  release-publish:
+    name: Publish release
+    needs: [release-check, release-image]
+    if: >-
+      always() && needs.release-check.result == 'success' && needs.release-check.outputs.skip != 'true' &&
+      (needs.release-image.result == 'success' || needs.release-check.outputs.image_exists == 'true')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-release
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.release-check.outputs.version }}
+    steps:
+      # The cluster and Renovate read the tags, so the release is published once its image is out.
+      # With the repository setting "Immutable releases", this also locks it.
+      - name: Publish the release
+        run: gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
+
+      # The release is out either way: this reports that the repository setting was turned off.
+      - name: Check that the published release is immutable
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            immutable=$(gh release view "$TAG" --json isImmutable --jq .isImmutable --repo "$GITHUB_REPOSITORY")
+            if [[ "$immutable" == "true" ]]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$TAG is published but not immutable. Turn on Immutable releases in the repository settings."
+          exit 1
