@@ -1,4 +1,4 @@
-name: Fork sync
+name: Upstream sync
 
 # Follows upstream's releases. Each day, when RaunoT/rewindarr has a newer
 # stable release (vX.Y.Z) than main contains, merges that tag into a
@@ -7,6 +7,7 @@ name: Fork sync
 # release takes upstream's version; otherwise release-please bumps as usual.
 # Merge these PRs with a merge commit, never squash: main must keep upstream's
 # history for the next sync to merge cleanly.
+# Upstream's workflows are dropped from each merge: the fork runs only its own.
 # On a conflict, nothing is pushed: an issue says how to merge by hand.
 # With the optional RELEASE_PLEASE_TOKEN secret (see fork-release.yml), the branch is
 # pushed and the PR opened with it, so CI starts by itself on the PR.
@@ -90,7 +91,13 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$branch"
 
-          if ! git merge --no-ff "refs/upstream/$TAG" "${msg[@]}"; then
+          git merge --no-ff --no-commit "refs/upstream/$TAG" || true
+          if ! git rev-parse -q --verify MERGE_HEAD > /dev/null; then
+            echo "::error::Merging $TAG failed"; exit 1
+          fi
+          # The fork runs only its own workflows: upstream's, new or changed, are dropped.
+          git ls-files -z -- .github/workflows ':!:.github/workflows/fork-*' | sort -zu | xargs -0r git rm -qf --
+          if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
             conflicts=$(git diff --name-only --diff-filter=U | sed 's/^/- `/; s/$/`/')
             git merge --abort
             title="Upstream $TAG does not merge cleanly"
@@ -105,8 +112,10 @@ jobs:
           \`\`\`bash
           git fetch --no-tags $UPSTREAM refs/tags/$TAG:refs/upstream/$TAG
           git switch -c $branch origin/main
-          git merge --no-ff refs/upstream/$TAG $manual_msg
-          # fix the conflicts, git add, git commit
+          git merge --no-ff --no-commit refs/upstream/$TAG
+          git ls-files -z -- .github/workflows ':!:.github/workflows/fork-*' | sort -zu | xargs -0r git rm -qf --
+          # fix the conflicts, git add
+          git commit $manual_msg
           git push -u origin $branch
           \`\`\`
 
@@ -117,6 +126,7 @@ jobs:
             echo "::warning::$title"
             exit 0
           fi
+          git commit "${msg[@]}"
 
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
           cat > "$RUNNER_TEMP/pr.md" <<EOF
@@ -130,7 +140,7 @@ jobs:
             echo "- No \`Release-As\`: the fork's version is not below $TAG, so release-please bumps it as usual." >> "$RUNNER_TEMP/pr.md"
           fi
           if [ "$HAS_RELEASE_TOKEN" != "true" ]; then
-            echo "- Opened with the built-in token, so no workflow ran: run **Fork CI** and **Tests** on \`$branch\` by hand before merging." >> "$RUNNER_TEMP/pr.md"
+            echo "- Opened with the built-in token, so no workflow ran: run **CI** on \`$branch\` by hand before merging." >> "$RUNNER_TEMP/pr.md"
           fi
           gh pr create --base main --head "$branch" \
             --title "chore(upstream): sync $TAG" --body-file "$RUNNER_TEMP/pr.md"
