@@ -17,6 +17,7 @@ import { getExternalLinks, getRatingLinks } from '@/utils/externalLinks'
 import { secondsToTime } from '@/utils/formatting'
 import { getImageProxyUrl } from '@/utils/imageProxy'
 import { countdownRow, slideDown } from '@/utils/motion'
+import { isTmdbImageUrl } from '@/utils/tmdbImage'
 import { TrashIcon, UserIcon } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
 import { motion } from 'motion/react'
@@ -67,7 +68,7 @@ export default function MediaItem({
   const isUsers = type === 'users'
   const posterSrc = !data.thumb
     ? null
-    : data.thumb.startsWith('https://image.tmdb.org')
+    : isTmdbImageUrl(data.thumb)
       ? data.thumb
       : getImageProxyUrl(data.thumb)
   const isAnonymized = !!data.is_anonymous

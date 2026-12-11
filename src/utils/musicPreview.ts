@@ -5,6 +5,7 @@ import path from 'path'
 import { REWIND_MUSIC_TYPES } from './constants'
 import fetchTmdb from './fetchTmdb'
 import { getErrorCode, replaceFile } from './files'
+import { toLogValue } from './logValue'
 import { normalizeTitle, SoundtrackTitle } from './musicPreviewMatch'
 import {
   fetchDeezerPreview,
@@ -437,7 +438,8 @@ function warn(key: string, error: unknown): void {
 
   state.warnedAt = Date.now()
   console.warn(
-    `[PREVIEW] - Couldn't search for the music of '${key}'! It's searched for again the next time.`,
+    "[PREVIEW] - Couldn't search for the music of '%s'! It's searched for again the next time.",
+    toLogValue(key),
     error,
   )
 }

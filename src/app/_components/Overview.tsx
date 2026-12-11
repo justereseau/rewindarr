@@ -29,6 +29,7 @@ import { toPublicSettings } from '@/utils/publicSettings'
 import { getNewEditionYear, getRewindPeriodType } from '@/utils/rewindPeriod'
 import { getHistoryProgress } from '@/utils/statsSource'
 import { toTimeZone } from '@/utils/timeZone'
+import { isTmdbImageUrl } from '@/utils/tmdbImage'
 import {
   BackwardIcon,
   ChevronRightIcon,
@@ -411,9 +412,7 @@ function getPoster(item: ItemRow) {
     return undefined
   }
 
-  return item.thumb.startsWith('https://image.tmdb.org')
-    ? item.thumb
-    : getImageProxyUrl(item.thumb)
+  return isTmdbImageUrl(item.thumb) ? item.thumb : getImageProxyUrl(item.thumb)
 }
 
 type TileHeadingProps = {

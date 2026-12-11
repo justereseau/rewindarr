@@ -2,6 +2,7 @@ import qs from 'qs'
 import { isTimeoutError } from './connectionErrors'
 import { TMDB_API_KEY } from './constants'
 import { isGatewayError, isHostDown, markHostDown } from './hostBackoff'
+import { toLogValue } from './logValue'
 
 type QueryParams = {
   [key: string]: string | number
@@ -43,13 +44,14 @@ export default async function fetchTmdb<T>(
       // TMDB removes titles, such as duplicates it merges, so an ID it
       // doesn't know is an answer rather than a failure
       if (res.status === 404) {
-        console.warn(`[TMDB] - Nothing found for '${endpoint}'.`)
+        console.warn("[TMDB] - Nothing found for '%s'.", toLogValue(endpoint))
 
         return null
       }
 
       console.error(
-        `[TMDB] - API request failed. The endpoint was '${endpoint}'.\n`,
+        "[TMDB] - API request failed. The endpoint was '%s'.\n",
+        toLogValue(endpoint),
         res.status,
         res.statusText,
       )
@@ -66,11 +68,14 @@ export default async function fetchTmdb<T>(
 
     if (isTimeoutError(error)) {
       console.error(
-        `[TMDB] - API request timed out after ${REQUEST_TIMEOUT_MS / 1000}s! The endpoint was '${endpoint}'.`,
+        "[TMDB] - API request timed out after %ss! The endpoint was '%s'.",
+        REQUEST_TIMEOUT_MS / 1000,
+        toLogValue(endpoint),
       )
     } else {
       console.error(
-        `[TMDB] - Error fetching from API! The endpoint was '${endpoint}'.\n`,
+        "[TMDB] - Error fetching from API! The endpoint was '%s'.\n",
+        toLogValue(endpoint),
         error,
       )
     }

@@ -6,6 +6,7 @@ import { PLAY_LIBRARY_TYPES } from '@/utils/constants'
 import { getRowDeeplink, getSeerrUrl } from '@/utils/deeplink'
 import { secondsToTime } from '@/utils/formatting'
 import { getImageProxyUrl } from '@/utils/imageProxy'
+import { isTmdbImageUrl } from '@/utils/tmdbImage'
 import { CalendarIcon, FireIcon } from '@heroicons/react/24/outline'
 import { useFormatter, useTranslations } from 'next-intl'
 import { DAY_FORMAT, formatMomentDate, SHORT_DAY_FORMAT } from '../momentDate'
@@ -17,9 +18,7 @@ function getPoster(item: ItemRow) {
     return undefined
   }
 
-  return item.thumb.startsWith('https://image.tmdb.org')
-    ? item.thumb
-    : getImageProxyUrl(item.thumb)
+  return isTmdbImageUrl(item.thumb) ? item.thumb : getImageProxyUrl(item.thumb)
 }
 
 export default function StoryBiggestDay({ userRewind, settings }: RewindStory) {

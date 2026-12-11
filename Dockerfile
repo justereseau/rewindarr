@@ -44,6 +44,10 @@ WORKDIR /app
 # su-exec lets the entrypoint drop root privileges
 RUN apk add --no-cache su-exec
 
+# Fork: the app runs with node alone, so npm and the advisories in the
+# packages it bundles (tar, glob, minimatch) stay out of the image
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+
 ENV NODE_ENV=production
 # Uncomment the following line in case you want to disable telemetry during runtime.
 ENV NEXT_TELEMETRY_DISABLED=1

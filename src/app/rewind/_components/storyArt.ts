@@ -1,6 +1,7 @@
 import { UserRewind } from '@/types/rewind'
 import { ItemRow } from '@/types/statsSource'
 import { getImageProxyUrl } from '@/utils/imageProxy'
+import { isTmdbImageUrl } from '@/utils/tmdbImage'
 
 function toLinear(channel: number) {
   const value = channel / 255
@@ -359,9 +360,7 @@ function getPoster(item: ItemRow) {
     return undefined
   }
 
-  return item.thumb.startsWith('https://image.tmdb.org')
-    ? item.thumb
-    : getImageProxyUrl(item.thumb)
+  return isTmdbImageUrl(item.thumb) ? item.thumb : getImageProxyUrl(item.thumb)
 }
 
 // The artist of the music story's top track, when they're among the top
