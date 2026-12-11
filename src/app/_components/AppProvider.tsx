@@ -41,6 +41,8 @@ const SIDEBAR_ROUTES = [
   '/history',
   '/settings',
 ]
+// Shows the stories alone, without the sidebar or the header controls
+const PLAYER_ROUTE = '/rewind/play'
 
 export default function AppProvider({
   children,
@@ -55,10 +57,13 @@ export default function AppProvider({
   const [queryClient] = useState(() => new QueryClient())
   const pathname = usePathname()
   const router = useRouter()
+  const isPlayer =
+    pathname === PLAYER_ROUTE || pathname.startsWith(`${PLAYER_ROUTE}/`)
   // Not during setup or before logging in, when there's nothing to browse yet
   const isBrowsing =
     !missingSetting &&
     canBrowse &&
+    !isPlayer &&
     (pathname === '/' ||
       SIDEBAR_ROUTES.some((route) => pathname.startsWith(route)))
   const hasSidebar = isBrowsing && !isRewindOnly
@@ -132,7 +137,9 @@ export default function AppProvider({
               </div>
 
               {/* The sidebar, or a page's header on smaller screens, shows these controls instead. A page can also show them itself. */}
-              <HeaderControls className='absolute top-(--page-top) right-4 z-10 group-has-[[data-own-controls]]/main:hidden max-lg:group-has-[[data-page-header]]/main:hidden lg:group-data-[sidebar]/app:hidden' />
+              {!isPlayer && (
+                <HeaderControls className='absolute top-(--page-top) right-4 z-10 group-has-[[data-own-controls]]/main:hidden max-lg:group-has-[[data-page-header]]/main:hidden lg:group-data-[sidebar]/app:hidden' />
+              )}
 
               {isBrowsing && (
                 <SourceOutageNotice

@@ -77,27 +77,18 @@ import { toDateKey, toTimeZone } from '@/utils/timeZone'
 import { getTitleMoments, getTopHeadlines } from '@/utils/titleMoments'
 import { getYearOverYear } from '@/utils/yearOverYear'
 import { sumBy } from 'lodash'
-import { Metadata } from 'next'
 import { getServerSession } from 'next-auth'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
 import RewindStories, {
   RewindData,
   RewindThemes,
-} from './_components/RewindStories'
-import Loading from './loading'
+} from './RewindStories'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('Rewind')
-
-  return {
-    title: t('title'),
-  }
-}
-
-async function RewindContent({
+// The viewer's Rewind, or with an admin's userId or a shared link's key
+// another user's. Shared by the Rewind page and the player page.
+export default async function RewindContent({
   userId,
   shareKey,
   year,
@@ -596,24 +587,4 @@ async function getRewind(
   warmPreviews(previewItems)
 
   return { userRewind, themes }
-}
-
-type Props = {
-  searchParams: Promise<{
-    userId?: string
-    // Signs a shared link to the user's Rewind
-    key?: string
-    // A calendar year's edition, the latest without one
-    year?: string
-  }>
-}
-
-export default async function RewindPage({ searchParams }: Props) {
-  const { userId, key, year } = await searchParams
-
-  return (
-    <Suspense fallback={<Loading />} key={`${userId}|${key}|${year}`}>
-      <RewindContent userId={userId} shareKey={key} year={year} />
-    </Suspense>
-  )
 }
