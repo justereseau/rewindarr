@@ -4,3 +4,10 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+
+# Fork: patched versions of dev-only tools' dependencies, which upstream hasn't
+# updated yet (Dependabot alerts). Drop each line once upstream's lockfile has it.
+overrides:
+  'cross-spawn@<7.1.1': '^7.1.1'
+  'minimatch@>=11.0.6 <11.0.10': '^11.0.10'
+  'tmp@<0.2.6': '^0.2.6'
