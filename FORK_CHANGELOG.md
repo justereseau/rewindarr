@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.22.0](https://github.com/justereseau/rewindarr/compare/v5.21.0...v5.22.0) (2026-12-11)
+
+
+### Features
+
+* **email:** show the reader's own values in the Rewind invite ([#10](https://github.com/justereseau/rewindarr/issues/10)) ([cb1edd1](https://github.com/justereseau/rewindarr/commit/cb1edd173ab8c590951df8c81e1ed9343399aeb1))
+
 ## [5.21.0](https://github.com/justereseau/rewindarr/compare/v5.20.0...v5.21.0) (2026-12-11)
 
 
