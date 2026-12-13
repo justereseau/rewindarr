@@ -8,6 +8,10 @@ its releases and adds:
 - **Shared links to the player**: a user's shared link also opens
   `/rewind/play`, with or without a login as the share links are set, and the
   email settings pick which page the Rewind invites open.
+- **OpenTelemetry traces**: with `OTEL_EXPORTER_OTLP_ENDPOINT` (or
+  `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`) set, Next.js's own spans go out over
+  OTLP/HTTP through `@vercel/otel` (`src/instrumentation.ts`); the other
+  `OTEL_*` variables apply. Unset, nothing is sent.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 
