@@ -22,6 +22,15 @@
       "heading": "Kas sul on midagi vaadata puudu?",
       "text": "Telli Seerrist filmid ja sarjad, mida soovid näha, et need serverisse lisataks.",
       "button": "Ava Seerr"
+    },
+    "TestServer": {
+      "heading": "Testserver",
+      "active": "Saada e-kirjad testserverisse",
+      "activeDescription": "Sees saadetakse iga e-kiri postiserveri asemel testserverisse, ka automaatsed, ja miski ei jõua sinu kasutajateni. Selle saadetisi loetakse eraldi: kutsed ja uudiskiri jäävad postiserveri jaoks ootele.",
+      "host": "Testserveri host",
+      "port": "Testserveri port",
+      "portDescription": "Ilma krüptimise ja sisselogimiseta, nagu mailcatcher kirju vastu võtab.",
+      "hostMissing": "Sisesta esmalt testserveri host"
     }
   }
 }

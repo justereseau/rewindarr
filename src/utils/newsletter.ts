@@ -11,6 +11,7 @@ import {
   NewsletterSchedule,
 } from './newsletterSchedule'
 import { checkRewindRelease } from './rewindRelease'
+import { getActiveMailServer, getStatePath } from './testMailServer'
 
 export const NEWSLETTER_STATE_PATH = path.join(
   process.cwd(),
@@ -43,7 +44,7 @@ const FIRST_CHECK_MS = 60 * 1000
 
 export async function readNewsletterState(): Promise<NewsletterState> {
   try {
-    const saved = JSON.parse(await fs.readFile(NEWSLETTER_STATE_PATH, 'utf-8'))
+    const saved = JSON.parse(await fs.readFile(getStateFile(), 'utf-8'))
 
     return { ...EMPTY_STATE, ...saved }
   } catch (error) {
@@ -59,10 +60,12 @@ export async function readNewsletterState(): Promise<NewsletterState> {
 }
 
 async function writeNewsletterState(state: NewsletterState): Promise<void> {
-  await replaceFile(
-    NEWSLETTER_STATE_PATH,
-    `${JSON.stringify(state, undefined, 2)}\n`,
-  )
+  await replaceFile(getStateFile(), `${JSON.stringify(state, undefined, 2)}\n`)
+}
+
+// Fork: the test server's runs are kept apart from the real ones
+function getStateFile(): string {
+  return getStatePath(NEWSLETTER_STATE_PATH, getSettings().email)
 }
 
 // A newsletter that was due before it was turned on or moved isn't sent
@@ -101,7 +104,7 @@ export async function checkNewsletter(now: Date = new Date()): Promise<void> {
   if (
     !settings.setupComplete ||
     !settings.email.isNewsletterActive ||
-    !isMailServerSet(settings.email)
+    !isMailServerSet(getActiveMailServer(settings.email))
   ) {
     return
   }

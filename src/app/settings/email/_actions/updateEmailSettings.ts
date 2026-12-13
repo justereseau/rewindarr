@@ -113,6 +113,14 @@ async function validateAndSave(
     }
   }
 
+  if (data.isTestServerActive && !data.testServerHost) {
+    return {
+      message: (await getTranslations('Fork.TestServer'))('hostMissing'),
+      status: 'error',
+      fields: data,
+    }
+  }
+
   const schema = z.object({
     smtpHost: z.string(),
     smtpPort: z
@@ -147,6 +155,13 @@ async function validateAndSave(
         message: (await getTranslations('Fork.SeerrReminder'))('urlError'),
       })
       .optional(),
+    isTestServerActive: z.boolean(),
+    testServerHost: z.string(),
+    testServerPort: z
+      .number()
+      .int()
+      .min(1)
+      .max(65535, { message: t('portError') }),
     isNewsletterActive: z.boolean(),
     newsletterFrequency: z.enum(NEWSLETTER_FREQUENCIES).optional(),
     newsletterWeekday: z.number().int().min(0).max(6).optional(),

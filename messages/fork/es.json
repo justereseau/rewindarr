@@ -22,6 +22,15 @@
       "heading": "¿Te falta algo que ver?",
       "text": "Solicita en Seerr las películas y series que te gustaría ver para que se añadan al servidor.",
       "button": "Abrir Seerr"
+    },
+    "TestServer": {
+      "heading": "Servidor de prueba",
+      "active": "Enviar los correos al servidor de prueba",
+      "activeDescription": "Activado, todos los correos van al servidor de prueba en lugar del servidor de correo, también los envíos automáticos, y nada llega a tus usuarios. Sus envíos se cuentan aparte: las invitaciones y el boletín siguen pendientes para el servidor de correo.",
+      "host": "Host del servidor de prueba",
+      "port": "Puerto del servidor de prueba",
+      "portDescription": "Sin cifrado ni inicio de sesión, como mailcatcher recibe el correo.",
+      "hostMissing": "Indica primero el host del servidor de prueba"
     }
   }
 }

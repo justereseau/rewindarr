@@ -22,6 +22,15 @@
       "heading": "Fehlt dir etwas zum Schauen?",
       "text": "Frag in Seerr die Filme und Serien an, die du sehen möchtest, damit sie zum Server hinzugefügt werden.",
       "button": "Seerr öffnen"
+    },
+    "TestServer": {
+      "heading": "Testserver",
+      "active": "E-Mails an den Testserver senden",
+      "activeDescription": "Solange aktiv, geht jede E-Mail an den Testserver statt an den Mailserver, auch die automatischen, und nichts erreicht deine Nutzer. Seine Sendungen werden getrennt gezählt: Einladungen und Newsletter bleiben für den Mailserver fällig.",
+      "host": "Host des Testservers",
+      "port": "Port des Testservers",
+      "portDescription": "Ohne Verschlüsselung und Anmeldung, wie mailcatcher Mails annimmt.",
+      "hostMissing": "Gib zuerst den Host des Testservers an"
     }
   }
 }

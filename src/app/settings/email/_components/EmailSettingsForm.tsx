@@ -95,6 +95,7 @@ export default function EmailSettingsForm({
   const tCommon = useTranslations('Common')
   const tFork = useTranslations('Fork.InviteLink')
   const tSeerr = useTranslations('Fork.SeerrReminder')
+  const tTest = useTranslations('Fork.TestServer')
   const format = useFormatter()
   const initialState: EmailFormState = {
     message: '',
@@ -242,6 +243,51 @@ export default function EmailSettingsForm({
           </span>
         </label>
         <EmailTest defaultAddress={adminAddress} />
+      </section>
+      {/* Fork: a test mail server the emails go to instead, such as
+          mailcatcher */}
+      <section className='group-settings group'>
+        <h2 className='heading-settings'>{tTest('heading')}</h2>
+        <Switch
+          key={`test-server-${emailSettings.isTestServerActive}`}
+          className='switch'
+          name='isTestServerActive'
+          defaultSelected={emailSettings.isTestServerActive}
+        >
+          <div className='indicator' />
+          <span className='label'>
+            <span className='label-wrapper'>{tTest('active')}</span>
+            <small>{tTest('activeDescription')}</small>
+          </span>
+        </Switch>
+        <label className='input-wrapper'>
+          <input
+            key={`test-server-host-${emailSettings.testServerHost}`}
+            type='text'
+            className='input'
+            name='testServerHost'
+            placeholder='mailcatcher.example.com'
+            defaultValue={emailSettings.testServerHost}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{tTest('host')}</span>
+          </span>
+        </label>
+        <label className='input-wrapper'>
+          <input
+            key={`test-server-port-${emailSettings.testServerPort}`}
+            type='number'
+            className='input'
+            name='testServerPort'
+            min={1}
+            max={65535}
+            defaultValue={emailSettings.testServerPort}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{tTest('port')}</span>
+            <small>{tTest('portDescription')}</small>
+          </span>
+        </label>
       </section>
       <section className='group-settings group'>
         <h2 className='heading-settings'>{t('emails')}</h2>

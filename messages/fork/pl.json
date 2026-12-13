@@ -22,6 +22,15 @@
       "heading": "Brakuje ci czegoś do obejrzenia?",
       "text": "Zamów w Seerr filmy i seriale, które chcesz zobaczyć, aby zostały dodane na serwer.",
       "button": "Otwórz Seerr"
+    },
+    "TestServer": {
+      "heading": "Serwer testowy",
+      "active": "Wysyłaj e-maile na serwer testowy",
+      "activeDescription": "Gdy włączone, każdy e-mail trafia na serwer testowy zamiast na serwer poczty, także wysyłki automatyczne, i nic nie dociera do użytkowników. Jego wysyłki są liczone osobno: zaproszenia i newsletter nadal czekają na serwer poczty.",
+      "host": "Host serwera testowego",
+      "port": "Port serwera testowego",
+      "portDescription": "Bez szyfrowania i logowania, tak jak mailcatcher przyjmuje pocztę.",
+      "hostMissing": "Najpierw podaj host serwera testowego"
     }
   }
 }
