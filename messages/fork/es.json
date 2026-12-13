@@ -31,6 +31,16 @@
       "port": "Puerto del servidor de prueba",
       "portDescription": "Sin cifrado ni inicio de sesión, como mailcatcher recibe el correo.",
       "hostMissing": "Indica primero el host del servidor de prueba"
+    },
+    "MarkNotSent": {
+      "button": "Marcar las invitaciones como no enviadas",
+      "status": "Las invitaciones de {year} están marcadas como enviadas.",
+      "confirmQuestion": "¿Marcar las invitaciones de Rewind {year} como no enviadas? Si ya pasó el día del lanzamiento, se envían de nuevo a todos los usuarios invitados en los próximos 5 minutos, por el servidor de correo.",
+      "confirmQuestionTest": "¿Marcar las invitaciones de Rewind {year} como no enviadas? Si ya pasó el día del lanzamiento, se envían de nuevo a todos los usuarios invitados en los próximos 5 minutos, por el servidor de prueba.",
+      "confirm": "Sí, marcar como no enviadas",
+      "cancel": "Cancelar",
+      "done": "Las invitaciones de {year} están marcadas como no enviadas.",
+      "notAllowed": "Solo un administrador puede hacerlo."
     }
   }
 }

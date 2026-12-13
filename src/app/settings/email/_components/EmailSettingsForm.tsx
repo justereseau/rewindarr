@@ -25,6 +25,7 @@ import saveEmailSettings from '../_actions/updateEmailSettings'
 import EmailTest from './EmailTest'
 import EmailTryIt from './EmailTryIt'
 import EmailUsers from './EmailUsers'
+import MarkRewindNotSent from './MarkRewindNotSent'
 import SendRewindNow from './SendRewindNow'
 
 export type EmailFormSettings = Omit<
@@ -42,6 +43,10 @@ export type InviteStatus = {
   // ISO 8601
   nextTime: string
   lastRun: RewindEmailsRun | null
+  // Fork: the latest edition, when its invites are marked as sent
+  sentYear: number | null
+  // Fork: whether the emails go to the test server
+  isTestServer: boolean
 }
 
 type Props = {
@@ -601,11 +606,18 @@ export default function EmailSettingsForm({
             </label>
             {/* Fork: a preview, and the invites sent now rather than on the
                 release day */}
-            <div className='sm:pl-50'>
+            <div className='grid gap-4 sm:pl-50'>
               <SendRewindNow
                 previewHref={`/api/settings/email-preview?${new URLSearchParams({ type: 'rewind', userId: adminId })}`}
                 isDisabled={!invite.isMailServerSet}
               />
+              {/* Fork: the edition's send marked as not done */}
+              {invite.sentYear !== null && (
+                <MarkRewindNotSent
+                  year={invite.sentYear}
+                  isTestServer={invite.isTestServer}
+                />
+              )}
             </div>
           </>
         ) : (

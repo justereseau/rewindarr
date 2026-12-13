@@ -31,6 +31,16 @@
       "port": "Port serwera testowego",
       "portDescription": "Bez szyfrowania i logowania, tak jak mailcatcher przyjmuje pocztę.",
       "hostMissing": "Najpierw podaj host serwera testowego"
+    },
+    "MarkNotSent": {
+      "button": "Oznacz zaproszenia jako niewysłane",
+      "status": "Zaproszenia {year} są oznaczone jako wysłane.",
+      "confirmQuestion": "Oznaczyć zaproszenia do Rewind {year} jako niewysłane? Jeśli dzień premiery już minął, zostaną ponownie wysłane do wszystkich zaproszonych użytkowników w ciągu 5 minut, przez serwer poczty.",
+      "confirmQuestionTest": "Oznaczyć zaproszenia do Rewind {year} jako niewysłane? Jeśli dzień premiery już minął, zostaną ponownie wysłane do wszystkich zaproszonych użytkowników w ciągu 5 minut, przez serwer testowy.",
+      "confirm": "Tak, oznacz jako niewysłane",
+      "cancel": "Anuluj",
+      "done": "Zaproszenia {year} są oznaczone jako niewysłane.",
+      "notAllowed": "Tylko administrator może to zrobić."
     }
   }
 }

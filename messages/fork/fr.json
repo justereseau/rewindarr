@@ -31,6 +31,16 @@
       "port": "Port du serveur de test",
       "portDescription": "Sans chiffrement ni identifiant, comme mailcatcher reçoit le courrier.",
       "hostMissing": "Indiquez d'abord l'hôte du serveur de test"
+    },
+    "MarkNotSent": {
+      "button": "Marquer les invitations comme non envoyées",
+      "status": "Les invitations {year} sont marquées comme envoyées.",
+      "confirmQuestion": "Marquer les invitations Rewind {year} comme non envoyées ? Si le jour de la sortie est passé, elles repartent à tous les utilisateurs invités d'ici 5 minutes, par le serveur de messagerie.",
+      "confirmQuestionTest": "Marquer les invitations Rewind {year} comme non envoyées ? Si le jour de la sortie est passé, elles repartent à tous les utilisateurs invités d'ici 5 minutes, par le serveur de test.",
+      "confirm": "Oui, marquer comme non envoyées",
+      "cancel": "Annuler",
+      "done": "Les invitations {year} sont marquées comme non envoyées.",
+      "notAllowed": "Seul un admin peut faire ça."
     }
   }
 }

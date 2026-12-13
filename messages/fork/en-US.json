@@ -31,6 +31,16 @@
       "port": "Test server port",
       "portDescription": "Without encryption or login, as mailcatcher takes mail.",
       "hostMissing": "Set the test server's host first"
+    },
+    "MarkNotSent": {
+      "button": "Mark the invites as not sent",
+      "status": "The {year} invites are marked as sent.",
+      "confirmQuestion": "Mark the {year} Rewind invites as not sent? If the release day has passed, they go out again to every invited user within 5 minutes, through the mail server.",
+      "confirmQuestionTest": "Mark the {year} Rewind invites as not sent? If the release day has passed, they go out again to every invited user within 5 minutes, through the test server.",
+      "confirm": "Yes, mark as not sent",
+      "cancel": "Cancel",
+      "done": "The {year} invites are marked as not sent.",
+      "notAllowed": "Only an admin can do this."
     }
   }
 }
