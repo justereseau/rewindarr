@@ -5,6 +5,7 @@ import {
   NewsletterSection,
   RewindStoryId,
 } from '@/utils/constants'
+import { RewindSharePathname } from '@/utils/rewindShare'
 
 export type SettingsFormInitialState<T> = {
   message: string
@@ -201,6 +202,8 @@ export type EmailSettings = {
   unsubscribed: string[]
   // Users who don't get the Rewind invites on the release day, by user ID
   inviteUnsubscribed: string[]
+  // Fork: the page the invites' link opens, the Rewind page or the player
+  inviteLinkPathname: RewindSharePathname
   isNewsletterActive: boolean
   newsletterFrequency: NewsletterFrequency
   // A weekly one's day, where 0 is Sunday

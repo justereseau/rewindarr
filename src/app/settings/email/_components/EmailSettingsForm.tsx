@@ -93,6 +93,7 @@ export default function EmailSettingsForm({
 }: Props) {
   const t = useTranslations('Settings.Email')
   const tCommon = useTranslations('Common')
+  const tFork = useTranslations('Fork.InviteLink')
   const format = useFormatter()
   const initialState: EmailFormState = {
     message: '',
@@ -518,6 +519,24 @@ export default function EmailSettingsForm({
                 )}
               </div>
             )}
+            {/* Fork: the page the invites' link opens */}
+            <label className='input-wrapper'>
+              <span className='select-wrapper'>
+                <select
+                  key={`invite-link-${emailSettings.inviteLinkPathname}`}
+                  className='input'
+                  name='inviteLinkPathname'
+                  defaultValue={emailSettings.inviteLinkPathname}
+                >
+                  <option value='/rewind'>{tFork('page')}</option>
+                  <option value='/rewind/play'>{tFork('player')}</option>
+                </select>
+              </span>
+              <span className='label'>
+                <span className='label-wrapper'>{tFork('label')}</span>
+                <small>{tFork('description')}</small>
+              </span>
+            </label>
             {/* Fork: a preview, and the invites sent now rather than on the
                 release day */}
             <div className='sm:pl-50'>

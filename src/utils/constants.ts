@@ -157,6 +157,7 @@ export const DEFAULT_SETTINGS: Settings = {
     addresses: {},
     unsubscribed: [],
     inviteUnsubscribed: [],
+    inviteLinkPathname: '/rewind',
     isNewsletterActive: false,
     newsletterFrequency: 'weekly',
     newsletterWeekday: 1,

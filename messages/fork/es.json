@@ -8,6 +8,12 @@
       "notAllowed": "Solo un administrador puede enviar las invitaciones.",
       "alreadyRunning": "Las invitaciones ya se están enviando.",
       "nobody": "No hay nadie a quien invitar: ningún usuario tiene una dirección con las invitaciones activadas."
+    },
+    "InviteLink": {
+      "label": "Enlace de la invitación",
+      "description": "La página que abre el botón de la invitación. El reproductor muestra solo las historias, ocupando toda la ventana.",
+      "page": "Página de Rewind",
+      "player": "Reproductor"
     }
   }
 }

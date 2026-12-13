@@ -10,6 +10,18 @@ export const REWIND_SHARE_HEADER = 'x-rewind-share'
 // 128 bits of the signature, so the links stay short
 const KEY_BYTES = 16
 
+// Fork: a link opens the Rewind page, or the player with the stories alone.
+// Same key for both.
+export const REWIND_SHARE_PATHNAMES = ['/rewind', '/rewind/play'] as const
+
+export type RewindSharePathname = (typeof REWIND_SHARE_PATHNAMES)[number]
+
+export function isRewindSharePathname(
+  pathname: string,
+): pathname is RewindSharePathname {
+  return (REWIND_SHARE_PATHNAMES as readonly string[]).includes(pathname)
+}
+
 type ShareSettings = Pick<Settings, 'rewind' | 'general'>
 
 // Signed with the version, so resetting the links stops the old ones working
@@ -35,6 +47,7 @@ export function canShareRewind(settings: ShareSettings): boolean {
 export function getRewindSharePath(
   settings: ShareSettings,
   userId: string,
+  pathname: RewindSharePathname = '/rewind',
 ): string | null {
   const key = canShareRewind(settings) && signUser(settings, userId)
 
@@ -42,7 +55,7 @@ export function getRewindSharePath(
     return null
   }
 
-  return `/rewind?${new URLSearchParams({ userId, key: key.toString('base64url') })}`
+  return `${pathname}?${new URLSearchParams({ userId, key: key.toString('base64url') })}`
 }
 
 // A link opens for anyone who has it, or only once they've signed in

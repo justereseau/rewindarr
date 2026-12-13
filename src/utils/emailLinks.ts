@@ -190,13 +190,18 @@ export function isUnsubscribeKey(
   return given.length === expected.length && timingSafeEqual(given, expected)
 }
 
-// Null while users can't open their own Rewind
+// Null while users can't open their own Rewind. Fork: to the page the
+// invites are set to open.
 export function getRewindShareUrl(
   settings: Settings,
   appUrl: string,
   userId: string,
 ): string | null {
-  const path = getRewindSharePath(settings, userId)
+  const path = getRewindSharePath(
+    settings,
+    userId,
+    settings.email.inviteLinkPathname,
+  )
 
   return path ? toAppUrl(appUrl, path) : null
 }

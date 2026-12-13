@@ -15,8 +15,8 @@ type Props = {
 
 // The stories alone, filling the window,
 // for a link that opens straight into the viewer's Rewind.
-// The parent layout has already checked the viewer can see Rewind,
-// and the proxy sends a logged-out visitor to log in first.
+// The parent layout has already checked the viewer can see Rewind, or that
+// the proxy found a shared link's key.
 export default async function RewindPlayLayout({ children }: Props) {
   const session = await getServerSession(authOptions)
   const t = await getTranslations('Rewind')
