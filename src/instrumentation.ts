@@ -9,6 +9,16 @@ export async function register() {
     return
   }
 
+  // Traces only when an OTLP endpoint is set; OTEL_* variables configure the rest
+  if (
+    process.env.OTEL_EXPORTER_OTLP_ENDPOINT ||
+    process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+  ) {
+    const { registerOTel } = await import('@vercel/otel')
+
+    registerOTel({ serviceName: 'rewindarr' })
+  }
+
   const { prepareAuthEnv } = await import('./lib/authEnv')
 
   prepareAuthEnv()
