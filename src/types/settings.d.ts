@@ -204,6 +204,9 @@ export type EmailSettings = {
   inviteUnsubscribed: string[]
   // Fork: the page the invites' link opens, the Rewind page or the player
   inviteLinkPathname: RewindSharePathname
+  // Fork: Seerr's address for the readers, which the emails remind them of.
+  // Empty leaves the reminder out.
+  seerrPublicUrl: string
   isNewsletterActive: boolean
   newsletterFrequency: NewsletterFrequency
   // A weekly one's day, where 0 is Sunday

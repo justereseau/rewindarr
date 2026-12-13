@@ -14,6 +14,14 @@
       "description": "Die Seite, die der Button der Einladung öffnet. Der Player zeigt nur die Stories im ganzen Fenster.",
       "page": "Rewind-Seite",
       "player": "Player"
+    },
+    "SeerrReminder": {
+      "label": "Seerr-Adresse für Leser",
+      "description": "Unter den Einladungen und dem Newsletter verweist eine Erinnerung, Filme und Serien anzufragen, hierher, solange Seerr verbunden ist. Deine Nutzer müssen sie öffnen können. Leer lassen, um die Erinnerung wegzulassen.",
+      "urlError": "Die Seerr-Adresse ist keine gültige URL",
+      "heading": "Fehlt dir etwas zum Schauen?",
+      "text": "Frag in Seerr die Filme und Serien an, die du sehen möchtest, damit sie zum Server hinzugefügt werden.",
+      "button": "Seerr öffnen"
     }
   }
 }

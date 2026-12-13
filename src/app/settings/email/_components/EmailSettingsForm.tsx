@@ -94,6 +94,7 @@ export default function EmailSettingsForm({
   const t = useTranslations('Settings.Email')
   const tCommon = useTranslations('Common')
   const tFork = useTranslations('Fork.InviteLink')
+  const tSeerr = useTranslations('Fork.SeerrReminder')
   const format = useFormatter()
   const initialState: EmailFormState = {
     message: '',
@@ -275,6 +276,21 @@ export default function EmailSettingsForm({
           </span>
           <span className='label'>
             <span className='label-wrapper'>{t('language')}</span>
+          </span>
+        </label>
+        {/* Fork: Seerr's address in the emails' reminder */}
+        <label className='input-wrapper'>
+          <input
+            key={`seerr-public-url-${emailSettings.seerrPublicUrl}`}
+            type='url'
+            className='input'
+            name='seerrPublicUrl'
+            placeholder='https://seerr.example.com'
+            defaultValue={emailSettings.seerrPublicUrl}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{tSeerr('label')}</span>
+            <small>{tSeerr('description')}</small>
           </span>
         </label>
       </section>

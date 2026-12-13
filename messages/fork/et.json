@@ -14,6 +14,14 @@
       "description": "Leht, mille kutse nupp avab. Mängija näitab ainult lugusid, kogu akna ulatuses.",
       "page": "Rewindi leht",
       "player": "Mängija"
+    },
+    "SeerrReminder": {
+      "label": "Seerri aadress lugejatele",
+      "description": "Kutsete ja uudiskirja all viitab siia meeldetuletus filme ja sarju tellida, kuni Seerr on ühendatud. Sinu kasutajad peavad saama seda avada. Jäta tühjaks, et meeldetuletust ei näidataks.",
+      "urlError": "Seerri aadress pole kehtiv URL",
+      "heading": "Kas sul on midagi vaadata puudu?",
+      "text": "Telli Seerrist filmid ja sarjad, mida soovid näha, et need serverisse lisataks.",
+      "button": "Ava Seerr"
     }
   }
 }

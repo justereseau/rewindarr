@@ -158,6 +158,7 @@ export const DEFAULT_SETTINGS: Settings = {
     unsubscribed: [],
     inviteUnsubscribed: [],
     inviteLinkPathname: '/rewind',
+    seerrPublicUrl: '',
     isNewsletterActive: false,
     newsletterFrequency: 'weekly',
     newsletterWeekday: 1,

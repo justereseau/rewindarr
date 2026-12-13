@@ -14,6 +14,14 @@
       "description": "The page the invite's button opens. The player shows the stories alone, filling the window.",
       "page": "Rewind page",
       "player": "Player"
+    },
+    "SeerrReminder": {
+      "label": "Seerr address for readers",
+      "description": "Under the invites and the newsletter, a reminder to request movies and shows links here, while Seerr is connected. Your users have to be able to open it. Leave it empty to leave the reminder out.",
+      "urlError": "Seerr's address isn't a valid URL",
+      "heading": "Missing something to watch?",
+      "text": "Request the movies and shows you'd like in Seerr to have them added to the server.",
+      "button": "Open Seerr"
     }
   }
 }

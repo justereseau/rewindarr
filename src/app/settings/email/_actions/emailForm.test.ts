@@ -68,6 +68,19 @@ describe('readEmailForm', () => {
     )
   })
 
+  // Fork
+  it("reads Seerr's address for readers without its trailing slash", () => {
+    expect(
+      readEmailForm(
+        toFormData([
+          ...SERVER_FIELDS,
+          ['seerrPublicUrl', ' https://seerr.example.com/ '],
+        ]),
+        SAVED,
+      ),
+    ).toMatchObject({ seerrPublicUrl: 'https://seerr.example.com' })
+  })
+
   it("keeps the newsletter's settings while it's off", () => {
     const data = readEmailForm(toFormData(SERVER_FIELDS), SAVED)
 

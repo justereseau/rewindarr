@@ -14,6 +14,14 @@
       "description": "Strona, którą otwiera przycisk zaproszenia. Odtwarzacz pokazuje same relacje na całe okno.",
       "page": "Strona Rewind",
       "player": "Odtwarzacz"
+    },
+    "SeerrReminder": {
+      "label": "Adres Seerr dla czytelników",
+      "description": "Pod zaproszeniami i newsletterem przypomnienie o zamawianiu filmów i seriali prowadzi tutaj, dopóki Seerr jest połączony. Twoi użytkownicy muszą móc go otworzyć. Zostaw puste, aby pominąć przypomnienie.",
+      "urlError": "Adres Seerr nie jest prawidłowym adresem URL",
+      "heading": "Brakuje ci czegoś do obejrzenia?",
+      "text": "Zamów w Seerr filmy i seriale, które chcesz zobaczyć, aby zostały dodane na serwer.",
+      "button": "Otwórz Seerr"
     }
   }
 }
