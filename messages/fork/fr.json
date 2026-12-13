@@ -20,7 +20,7 @@
       "description": "Sous les invitations et la newsletter, un rappel pour demander des films et des séries renvoie ici, tant que Seerr est connecté. Vos utilisateurs doivent pouvoir l'ouvrir. Laissez-la vide pour ne pas afficher le rappel.",
       "urlError": "L'adresse de Seerr n'est pas une URL valide",
       "heading": "Il vous manque quelque chose à regarder ?",
-      "text": "Demandez dans Seerr les films et les séries qui vous font envie pour qu'ils soient ajoutés au serveur.",
+      "text": "Seerr, anciennement Ombi : demandez les films et les séries qui vous font envie pour qu'ils soient ajoutés au serveur.",
       "button": "Ouvrir Seerr"
     },
     "TestServer": {
