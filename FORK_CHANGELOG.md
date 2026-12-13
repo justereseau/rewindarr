@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.27.0](https://github.com/justereseau/rewindarr/compare/v5.26.0...v5.27.0) (2026-12-13)
+
+
+### Features
+
+* **email:** switch between the mail server and a test server ([#24](https://github.com/justereseau/rewindarr/issues/24)) ([2303962](https://github.com/justereseau/rewindarr/commit/2303962702253628a665552b2888360214a48919))
+
 ## [5.26.0](https://github.com/justereseau/rewindarr/compare/v5.25.0...v5.26.0) (2026-12-13)
 
 
