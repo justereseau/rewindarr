@@ -1,6 +1,10 @@
 import { LoginErrorCode, toLoginErrorCode } from '@/lib/loginError'
 import { createPlexAuthUrl, getPlexAuthToken } from '@/lib/plexAuth'
 import { CALLBACK_URL_PARAM, getCallbackPath } from '@/utils/callbackUrl'
+import {
+  clearAutoLoginAttempt,
+  markAutoLoginAttempted,
+} from '@/utils/plexAutoLogin'
 import { signIn } from 'next-auth/react'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -90,6 +94,7 @@ export default function usePlexAuth(siteUrl?: string) {
         // A full load, as the layout also renders from the session. Replacing
         // keeps the used PIN out of the history. Not `res.url`, as that's on
         // next-auth's own idea of the address, which a proxy can change.
+        clearAutoLoginAttempt()
         window.location.replace(callbackPath)
       } catch (error) {
         if (authAttemptRef.current !== attemptId) {
@@ -110,6 +115,8 @@ export default function usePlexAuth(siteUrl?: string) {
       return
     }
 
+    // Any try, by hand or not, uses up the automatic one until a sign-in works
+    markAutoLoginAttempted()
     setIsLoading(true)
     setError(null)
 

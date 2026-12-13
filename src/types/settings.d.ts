@@ -77,6 +77,8 @@ export type GeneralSettings = {
   minPlayPercent: number
   googleAnalyticsId: string
   isOutsideAccess: boolean
+  // Sends a signed-out visitor to Plex from the home page by itself
+  isPlexAutoLoginActive: boolean
   isAnonymized: boolean
   complete: boolean
 }

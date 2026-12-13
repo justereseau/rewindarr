@@ -48,6 +48,7 @@ export default async function saveGeneralSettings(
       .regex(GOOGLE_ANALYTICS_ID_PATTERN)
       .or(z.literal('')),
     isOutsideAccess: z.boolean(),
+    isPlexAutoLoginActive: z.boolean(),
     isAnonymized: z.boolean(),
     complete: z.boolean(),
   })
@@ -67,6 +68,7 @@ export default async function saveGeneralSettings(
       (formData.get('googleAnalyticsId') as string) ?? ''
     ).trim(),
     isOutsideAccess: formData.get('isOutsideAccess') === 'on',
+    isPlexAutoLoginActive: formData.get('isPlexAutoLoginActive') === 'on',
     isAnonymized: formData.get('isAnonymized') === 'on',
     complete: true,
   }

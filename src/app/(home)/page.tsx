@@ -36,6 +36,7 @@ export default async function HomePage() {
           missingSetting={missingSetting}
           siteUrl={getSiteUrl()}
           hasRewind={hasRewind}
+          isPlexAutoLoginActive={settings.general.isPlexAutoLoginActive}
           hasStats={pages.some((page) => page !== 'rewind')}
           newRewindYear={
             hasRewind ? getNewEditionYear(settings, timeZone) : null

@@ -99,6 +99,7 @@ export const DEFAULT_SETTINGS: Settings = {
     minPlayPercent: 50,
     googleAnalyticsId: '',
     isOutsideAccess: false,
+    isPlexAutoLoginActive: false,
     isAnonymized: false,
     complete: false,
   },
