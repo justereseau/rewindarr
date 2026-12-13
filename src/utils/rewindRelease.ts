@@ -11,6 +11,7 @@ import {
   isReleaseEmailOn,
   ReleaseSettings,
 } from './rewindReleaseSchedule'
+import { getActiveMailServer, getStatePath } from './testMailServer'
 
 export const REWIND_EMAILS_STATE_PATH = path.join(
   process.cwd(),
@@ -39,9 +40,7 @@ const EMPTY_STATE: RewindEmailsState = { handledYear: null, lastRun: null }
 
 export async function readRewindEmailsState(): Promise<RewindEmailsState> {
   try {
-    const saved = JSON.parse(
-      await fs.readFile(REWIND_EMAILS_STATE_PATH, 'utf-8'),
-    )
+    const saved = JSON.parse(await fs.readFile(getStateFile(), 'utf-8'))
 
     return { ...EMPTY_STATE, ...saved }
   } catch (error) {
@@ -63,10 +62,13 @@ function laterYear(a: number | null, b: number | null): number | null {
 }
 
 async function writeRewindEmailsState(state: RewindEmailsState) {
-  await replaceFile(
-    REWIND_EMAILS_STATE_PATH,
-    `${JSON.stringify(state, undefined, 2)}\n`,
-  )
+  await replaceFile(getStateFile(), `${JSON.stringify(state, undefined, 2)}\n`)
+}
+
+// Fork: the test server's runs are kept apart from the real ones, so an
+// edition sent to it is still due for the real server
+function getStateFile(): string {
+  return getStatePath(REWIND_EMAILS_STATE_PATH, getSettings().email)
 }
 
 // An edition that came out before they were turned on isn't sent late, so the
@@ -96,7 +98,7 @@ export async function checkRewindRelease(now: Date = new Date()) {
   if (
     !settings.setupComplete ||
     !isReleaseEmailOn(settings) ||
-    !isMailServerSet(settings.email)
+    !isMailServerSet(getActiveMailServer(settings.email))
   ) {
     return
   }

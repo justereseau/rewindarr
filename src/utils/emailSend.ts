@@ -14,6 +14,7 @@ import { isMailServerSet, MailErrorKey, sendEmails } from './mailer'
 import { getRewindPeriod } from './rewindPeriod'
 import { canShareRewind } from './rewindShare'
 import { getHistoryProgress, getLibraries } from './statsSource'
+import { getActiveMailServer, isTestServerOn } from './testMailServer'
 
 // What happened to each user's email
 export type SendOutcome = {
@@ -47,7 +48,7 @@ async function prepare(
   settings: Settings,
   since: string,
 ): Promise<Context | SendError> {
-  if (!isMailServerSet(settings.email)) {
+  if (!isMailServerSet(getActiveMailServer(settings.email))) {
     return 'mailServerMissing'
   }
 
@@ -83,7 +84,14 @@ async function buildAndSend(
   const ready = built.flatMap(({ result }) =>
     result.status === 'ready' ? [result.email] : [],
   )
-  const results = ready.length ? await sendEmails(settings.email, ready) : []
+  // Fork: the test server while it's on
+  const results = ready.length
+    ? await sendEmails(getActiveMailServer(settings.email), ready)
+    : []
+
+  if (isTestServerOn(settings.email)) {
+    console.log(`[EMAIL] - ${ready.length} sent through the test server.`)
+  }
 
   let sentIndex = 0
 

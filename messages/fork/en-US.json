@@ -22,6 +22,15 @@
       "heading": "Missing something to watch?",
       "text": "Request the movies and shows you'd like in Seerr to have them added to the server.",
       "button": "Open Seerr"
+    },
+    "TestServer": {
+      "heading": "Test server",
+      "active": "Send the emails to the test server",
+      "activeDescription": "While on, every email goes to the test server instead of the mail server, the automatic sends too, and nothing reaches your users. Its sends are kept apart: the invites and the newsletter stay due for the mail server.",
+      "host": "Test server host",
+      "port": "Test server port",
+      "portDescription": "Without encryption or login, as mailcatcher takes mail.",
+      "hostMissing": "Set the test server's host first"
     }
   }
 }

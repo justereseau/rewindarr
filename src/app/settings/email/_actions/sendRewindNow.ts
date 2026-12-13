@@ -11,6 +11,7 @@ import { isMailServerSet } from '@/utils/mailer'
 import { getLatestEditionYear } from '@/utils/rewindPeriod'
 import { recordRewindEmailsRun, RewindEmailsRun } from '@/utils/rewindRelease'
 import { canSendReleaseEmails } from '@/utils/rewindReleaseSchedule'
+import { getActiveMailServer } from '@/utils/testMailServer'
 import { getTranslations } from 'next-intl/server'
 import { SendActionResult } from './sendEmails'
 
@@ -36,7 +37,7 @@ export async function sendRewindNow(): Promise<SendActionResult> {
     return { status: 'error', message: tEmail('rewindNotShared') }
   }
 
-  if (!isMailServerSet(settings.email)) {
+  if (!isMailServerSet(getActiveMailServer(settings.email))) {
     return { status: 'error', message: tEmail('mailServerMissing') }
   }
 

@@ -81,6 +81,27 @@ describe('readEmailForm', () => {
     ).toMatchObject({ seerrPublicUrl: 'https://seerr.example.com' })
   })
 
+  it('reads the test server, off when its switch is not sent', () => {
+    expect(
+      readEmailForm(
+        toFormData([
+          ...SERVER_FIELDS,
+          ['isTestServerActive', 'on'],
+          ['testServerHost', ' mailcatcher.local '],
+          ['testServerPort', '1025'],
+        ]),
+        SAVED,
+      ),
+    ).toMatchObject({
+      isTestServerActive: true,
+      testServerHost: 'mailcatcher.local',
+      testServerPort: 1025,
+    })
+    expect(readEmailForm(toFormData(SERVER_FIELDS), SAVED)).toMatchObject({
+      isTestServerActive: false,
+    })
+  })
+
   it("keeps the newsletter's settings while it's off", () => {
     const data = readEmailForm(toFormData(SERVER_FIELDS), SAVED)
 

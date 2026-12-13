@@ -15,6 +15,10 @@ its releases and adds:
 - **Seerr reminder in the emails**: with Seerr connected and its address for
   readers set in the email settings, the Rewind invites and the newsletter end
   with a reminder to request movies and shows there.
+- **Test mail server**: a second server in the email settings, in the clear and
+  without a login (mailcatcher). While its switch is on, every email goes to it,
+  the automatic sends too. Its runs are kept in `config/*.test.json`, so they
+  never count as an edition or a newsletter that went out.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 

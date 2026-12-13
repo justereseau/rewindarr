@@ -207,6 +207,11 @@ export type EmailSettings = {
   // Fork: Seerr's address for the readers, which the emails remind them of.
   // Empty leaves the reminder out.
   seerrPublicUrl: string
+  // Fork: while on, the emails go to the test server, in the clear and
+  // without a login, instead of the mail server
+  isTestServerActive: boolean
+  testServerHost: string
+  testServerPort: number
   isNewsletterActive: boolean
   newsletterFrequency: NewsletterFrequency
   // A weekly one's day, where 0 is Sunday
