@@ -8,6 +8,12 @@
       "notAllowed": "Solo un amministratore può inviare gli inviti.",
       "alreadyRunning": "Gli inviti sono già in corso di invio.",
       "nobody": "Nessuno da invitare: nessun utente ha un indirizzo con gli inviti attivi."
+    },
+    "InviteLink": {
+      "label": "Link dell'invito",
+      "description": "La pagina che apre il pulsante dell'invito. Il player mostra solo le storie, a tutta finestra.",
+      "page": "Pagina Rewind",
+      "player": "Player"
     }
   }
 }

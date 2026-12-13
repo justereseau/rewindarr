@@ -18,6 +18,7 @@ import {
 import {
   canOpenRewindShare,
   isRewindShareKey,
+  isRewindSharePathname,
   REWIND_SHARE_COOKIE,
   REWIND_SHARE_HEADER,
   toShareCookie,
@@ -118,7 +119,7 @@ function getRewindShare(
   const [key, ...otherKeys] = searchParams.getAll('key')
 
   if (
-    pathname !== '/rewind' ||
+    !isRewindSharePathname(pathname) ||
     !settings ||
     !userId ||
     !key ||

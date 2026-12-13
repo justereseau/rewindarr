@@ -8,6 +8,12 @@
       "notAllowed": "Tylko administrator może wysłać zaproszenia.",
       "alreadyRunning": "Zaproszenia są już wysyłane.",
       "nobody": "Nie ma kogo zaprosić: żaden użytkownik nie ma adresu z włączonymi zaproszeniami."
+    },
+    "InviteLink": {
+      "label": "Link zaproszenia",
+      "description": "Strona, którą otwiera przycisk zaproszenia. Odtwarzacz pokazuje same relacje na całe okno.",
+      "page": "Strona Rewind",
+      "player": "Odtwarzacz"
     }
   }
 }

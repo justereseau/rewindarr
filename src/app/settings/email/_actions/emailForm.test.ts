@@ -55,6 +55,19 @@ describe('readEmailForm', () => {
     })
   })
 
+  // Fork
+  it('reads the invite link only while its section shows', () => {
+    expect(
+      readEmailForm(
+        toFormData([...SERVER_FIELDS, ['inviteLinkPathname', '/rewind/play']]),
+        SAVED,
+      ),
+    ).toMatchObject({ inviteLinkPathname: '/rewind/play' })
+    expect(readEmailForm(toFormData(SERVER_FIELDS), SAVED)).not.toHaveProperty(
+      'inviteLinkPathname',
+    )
+  })
+
   it("keeps the newsletter's settings while it's off", () => {
     const data = readEmailForm(toFormData(SERVER_FIELDS), SAVED)
 

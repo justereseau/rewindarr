@@ -121,6 +121,15 @@ describe('getRewindShareUrl', () => {
     ).toMatch(/^https:\/\/rewind\.example\.com\/rewind\?userId=42&key=/)
   })
 
+  // Fork
+  it('leads to the player when the invites are set to open it', () => {
+    settings.email.inviteLinkPathname = '/rewind/play'
+
+    expect(
+      getRewindShareUrl(settings, 'https://rewind.example.com', '42'),
+    ).toMatch(/^https:\/\/rewind\.example\.com\/rewind\/play\?userId=42&key=/)
+  })
+
   it("is null while users can't open their own", () => {
     settings.rewind.isAdminOnly = true
 

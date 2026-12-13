@@ -8,6 +8,12 @@
       "notAllowed": "Nur ein Admin kann die Einladungen senden.",
       "alreadyRunning": "Die Einladungen werden bereits verschickt.",
       "nobody": "Niemand einzuladen: Kein Nutzer hat eine Adresse mit aktivierten Einladungen."
+    },
+    "InviteLink": {
+      "label": "Einladungslink",
+      "description": "Die Seite, die der Button der Einladung öffnet. Der Player zeigt nur die Stories im ganzen Fenster.",
+      "page": "Rewind-Seite",
+      "player": "Player"
     }
   }
 }

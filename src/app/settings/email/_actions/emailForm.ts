@@ -147,5 +147,14 @@ export function readEmailForm(
     data.inviteUnsubscribed = inviteUnsubscribed
   }
 
+  // Fork: only sent while the invites' section shows
+  const inviteLinkPathname = formData.get('inviteLinkPathname')
+
+  if (inviteLinkPathname !== null) {
+    data.inviteLinkPathname = String(
+      inviteLinkPathname,
+    ) as EmailSettings['inviteLinkPathname']
+  }
+
   return data
 }

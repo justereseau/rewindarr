@@ -8,6 +8,12 @@
       "notAllowed": "Kutseid saab saata ainult administraator.",
       "alreadyRunning": "Kutseid juba saadetakse.",
       "nobody": "Pole kedagi kutsuda: ühelgi kasutajal pole aadressi koos lubatud kutsetega."
+    },
+    "InviteLink": {
+      "label": "Kutse link",
+      "description": "Leht, mille kutse nupp avab. Mängija näitab ainult lugusid, kogu akna ulatuses.",
+      "page": "Rewindi leht",
+      "player": "Mängija"
     }
   }
 }

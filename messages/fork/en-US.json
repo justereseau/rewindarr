@@ -8,6 +8,12 @@
       "notAllowed": "Only an admin can send the invites.",
       "alreadyRunning": "The invites are already going out.",
       "nobody": "Nobody to invite: no user has an address with the invites on."
+    },
+    "InviteLink": {
+      "label": "Invite link",
+      "description": "The page the invite's button opens. The player shows the stories alone, filling the window.",
+      "page": "Rewind page",
+      "player": "Player"
     }
   }
 }

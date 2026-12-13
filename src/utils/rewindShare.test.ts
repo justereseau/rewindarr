@@ -41,6 +41,13 @@ describe('rewind share links', () => {
     expect(isRewindShareKey(settings, '43', key)).toBe(false)
   })
 
+  // Fork
+  it('opens the player with the same key', () => {
+    expect(getRewindSharePath(settings, '42', '/rewind/play')).toBe(
+      `/rewind/play?userId=42&key=${getKey('42')}`,
+    )
+  })
+
   it('takes only the exact key', () => {
     const key = getKey('42')!
     // The last character's unused bits, which decoding would ignore

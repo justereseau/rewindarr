@@ -5,6 +5,9 @@ its releases and adds:
 
 - **`/rewind/play`**: the viewer's own Rewind alone, filling the window, for a
   link sent to every user (proposed upstream in RaunoT/rewindarr#543).
+- **Shared links to the player**: a user's shared link also opens
+  `/rewind/play`, with or without a login as the share links are set, and the
+  email settings pick which page the Rewind invites open.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 

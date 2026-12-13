@@ -8,6 +8,12 @@
       "notAllowed": "Seul un admin peut envoyer les invitations.",
       "alreadyRunning": "Les invitations sont déjà en cours d'envoi.",
       "nobody": "Personne à inviter : aucun utilisateur n'a d'adresse avec les invitations activées."
+    },
+    "InviteLink": {
+      "label": "Lien de l'invitation",
+      "description": "La page qu'ouvre le bouton de l'invitation. Le lecteur montre les stories seules, en plein écran.",
+      "page": "Page Rewind",
+      "player": "Lecteur"
     }
   }
 }

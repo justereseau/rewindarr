@@ -20,6 +20,7 @@ import { passOverDueNewsletter } from '@/utils/newsletter'
 import { isSameSchedule, MAX_MONTH_DAY } from '@/utils/newsletterSchedule'
 import { passOverReleasedRewind } from '@/utils/rewindRelease'
 import { canSendReleaseEmails } from '@/utils/rewindReleaseSchedule'
+import { REWIND_SHARE_PATHNAMES } from '@/utils/rewindShare'
 import { getTranslations } from 'next-intl/server'
 import { z } from 'zod'
 import updateSettings from '../../_actions/updateSettings'
@@ -138,6 +139,7 @@ async function validateAndSave(
       .optional(),
     unsubscribed: z.array(z.string()).optional(),
     inviteUnsubscribed: z.array(z.string()).optional(),
+    inviteLinkPathname: z.enum(REWIND_SHARE_PATHNAMES).optional(),
     isNewsletterActive: z.boolean(),
     newsletterFrequency: z.enum(NEWSLETTER_FREQUENCIES).optional(),
     newsletterWeekday: z.number().int().min(0).max(6).optional(),

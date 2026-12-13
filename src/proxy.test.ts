@@ -280,6 +280,40 @@ describe('proxy', () => {
       expect(res?.cookies.get(REWIND_SHARE_COOKIE)?.value).toMatch(/^42:/)
     })
 
+    // Fork: the same link to the player
+    it("opens a user's shared Rewind in the player without a login", async () => {
+      const path = getRewindSharePath(getSettings(), '42', '/rewind/play')!
+      const res = await request('', path)
+
+      expect(path).toMatch(/^\/rewind\/play\?userId=42&key=/)
+      expect(res?.headers.get('location')).toBeNull()
+      expect(
+        res?.headers.get(`x-middleware-request-${REWIND_SHARE_HEADER}`),
+      ).toBe('42')
+      expect(res?.cookies.get(REWIND_SHARE_COOKIE)?.value).toMatch(/^42:/)
+    })
+
+    it('sends a shared Rewind in the player to log in and back when its links ask for it', async () => {
+      const settings = getSettings()
+      const path = getRewindSharePath(settings, '42', '/rewind/play')!
+
+      settings.rewind.isShareLoginRequired = true
+
+      const res = await request('', path)
+
+      expect(res?.headers.get('location')).toBe(
+        `http://localhost:3000/?callbackUrl=${encodeURIComponent(path)}`,
+      )
+      expect(res?.cookies.get(REWIND_SHARE_COOKIE)).toBeUndefined()
+    })
+
+    it("doesn't open a shared link's key on other Rewind paths", async () => {
+      const query = getRewindSharePath(getSettings(), '42')!.split('?')[1]
+      const res = await request('', `/rewind/other?${query}`)
+
+      expect(res?.headers.get('location')).toContain('callbackUrl=')
+    })
+
     it('sends a shared Rewind to log in and back when its links ask for it', async () => {
       const settings = getSettings()
       const path = getRewindSharePath(settings, '42')!
