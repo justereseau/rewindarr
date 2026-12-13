@@ -31,6 +31,16 @@
       "port": "Porta del server di prova",
       "portDescription": "Senza cifratura né accesso, come mailcatcher riceve la posta.",
       "hostMissing": "Indica prima l'host del server di prova"
+    },
+    "MarkNotSent": {
+      "button": "Segna gli inviti come non inviati",
+      "status": "Gli inviti {year} sono segnati come inviati.",
+      "confirmQuestion": "Segnare gli inviti Rewind {year} come non inviati? Se il giorno dell'uscita è passato, ripartono per tutti gli utenti invitati entro 5 minuti, tramite il server di posta.",
+      "confirmQuestionTest": "Segnare gli inviti Rewind {year} come non inviati? Se il giorno dell'uscita è passato, ripartono per tutti gli utenti invitati entro 5 minuti, tramite il server di prova.",
+      "confirm": "Sì, segna come non inviati",
+      "cancel": "Annulla",
+      "done": "Gli inviti {year} sono segnati come non inviati.",
+      "notAllowed": "Solo un amministratore può farlo."
     }
   }
 }

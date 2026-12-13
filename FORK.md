@@ -19,6 +19,9 @@ its releases and adds:
   without a login (mailcatcher). While its switch is on, every email goes to it,
   the automatic sends too. Its runs are kept in `config/*.test.json`, so they
   never count as an edition or a newsletter that went out.
+- **Invites marked as not sent**: once the latest edition's invites count as
+  sent, the email settings offer to mark them as not sent, after a
+  confirmation. The release day's send is then due again at the next check.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 

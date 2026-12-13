@@ -31,6 +31,16 @@
       "port": "Port des Testservers",
       "portDescription": "Ohne Verschlüsselung und Anmeldung, wie mailcatcher Mails annimmt.",
       "hostMissing": "Gib zuerst den Host des Testservers an"
+    },
+    "MarkNotSent": {
+      "button": "Einladungen als nicht gesendet markieren",
+      "status": "Die Einladungen {year} sind als gesendet markiert.",
+      "confirmQuestion": "Die Rewind-Einladungen {year} als nicht gesendet markieren? Ist der Veröffentlichungstag vorbei, gehen sie innerhalb von 5 Minuten erneut an alle eingeladenen Nutzer, über den Mailserver.",
+      "confirmQuestionTest": "Die Rewind-Einladungen {year} als nicht gesendet markieren? Ist der Veröffentlichungstag vorbei, gehen sie innerhalb von 5 Minuten erneut an alle eingeladenen Nutzer, über den Testserver.",
+      "confirm": "Ja, als nicht gesendet markieren",
+      "cancel": "Abbrechen",
+      "done": "Die Einladungen {year} sind als nicht gesendet markiert.",
+      "notAllowed": "Das kann nur ein Admin."
     }
   }
 }

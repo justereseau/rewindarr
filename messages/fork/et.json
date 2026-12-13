@@ -31,6 +31,16 @@
       "port": "Testserveri port",
       "portDescription": "Ilma krüptimise ja sisselogimiseta, nagu mailcatcher kirju vastu võtab.",
       "hostMissing": "Sisesta esmalt testserveri host"
+    },
+    "MarkNotSent": {
+      "button": "Märgi kutsed saatmata",
+      "status": "{year}. aasta kutsed on märgitud saadetuks.",
+      "confirmQuestion": "Kas märkida Rewindi {year}. aasta kutsed saatmata? Kui avaldamise päev on möödas, saadetakse need 5 minuti jooksul uuesti kõigile kutsutud kasutajatele, postiserveri kaudu.",
+      "confirmQuestionTest": "Kas märkida Rewindi {year}. aasta kutsed saatmata? Kui avaldamise päev on möödas, saadetakse need 5 minuti jooksul uuesti kõigile kutsutud kasutajatele, testserveri kaudu.",
+      "confirm": "Jah, märgi saatmata",
+      "cancel": "Tühista",
+      "done": "{year}. aasta kutsed on märgitud saatmata.",
+      "notAllowed": "Seda saab teha ainult administraator."
     }
   }
 }

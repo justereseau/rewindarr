@@ -196,6 +196,14 @@ export async function checkRewindRelease(now: Date = new Date()) {
   }
 }
 
+// Fork: the last edition no longer counts as sent, so its invites are due
+// again at the next check, if its release day has passed
+export async function forgetRewindEmailsHandled(): Promise<void> {
+  const state = await readRewindEmailsState()
+
+  await writeRewindEmailsState({ ...state, handledYear: null })
+}
+
 // Fork: what a send from the settings records, like the release day's: its
 // run shows as the last one, and an edition that reached someone isn't sent
 // again on its release day

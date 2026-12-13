@@ -12,6 +12,7 @@ import {
   getLatestReleaseYear,
   getNextReleaseEmailTime,
 } from '@/utils/rewindReleaseSchedule'
+import { isTestServerOn } from '@/utils/testMailServer'
 import { Metadata } from 'next'
 import { getServerSession } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
@@ -55,6 +56,12 @@ async function getInviteStatus(): Promise<InviteStatus> {
       now,
     ).toISOString(),
     lastRun,
+    // Fork: the latest edition, once its invites are marked as sent
+    sentYear:
+      handledYear !== null && handledYear >= getLatestReleaseYear(settings, now)
+        ? handledYear
+        : null,
+    isTestServer: isTestServerOn(settings.email),
   }
 }
 
