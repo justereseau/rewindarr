@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.26.0](https://github.com/justereseau/rewindarr/compare/v5.25.0...v5.26.0) (2026-12-13)
+
+
+### Features
+
+* **email:** remind readers that Seerr takes requests ([#22](https://github.com/justereseau/rewindarr/issues/22)) ([4782142](https://github.com/justereseau/rewindarr/commit/4782142e745977228a82382f91d30a3ed92ebf5b))
+
 ## [5.25.0](https://github.com/justereseau/rewindarr/compare/v5.24.0...v5.25.0) (2026-12-13)
 
 
