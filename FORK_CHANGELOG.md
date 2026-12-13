@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.23.0](https://github.com/justereseau/rewindarr/compare/v5.22.1...v5.23.0) (2026-12-13)
+
+
+### Features
+
+* **i18n:** add Arabic translation ([#639](https://github.com/justereseau/rewindarr/issues/639)) ([0e6e8d3](https://github.com/justereseau/rewindarr/commit/0e6e8d3c60da1892565b2669adcb11e290886621))
+
+
+### Bug Fixes
+
+* **i18n:** add the fork's Arabic messages ([c082671](https://github.com/justereseau/rewindarr/commit/c082671c62c4b2a46574373f3be1fc919d0e2792))
+
 ## [5.22.1](https://github.com/justereseau/rewindarr/compare/v5.22.0...v5.22.1) (2026-12-11)
 
 
