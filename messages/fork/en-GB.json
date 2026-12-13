@@ -20,7 +20,7 @@
       "description": "Under the invites and the newsletter, a reminder to request movies and shows links here, while Seerr is connected. Your users have to be able to open it. Leave it empty to leave the reminder out.",
       "urlError": "Seerr's address isn't a valid URL",
       "heading": "Missing something to watch?",
-      "text": "Request the movies and shows you'd like in Seerr to have them added to the server.",
+      "text": "Seerr (formerly Ombi): request the movies and shows you'd like to have them added to the server.",
       "button": "Open Seerr"
     },
     "TestServer": {

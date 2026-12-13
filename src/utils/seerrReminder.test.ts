@@ -32,6 +32,17 @@ describe('getSeerrReminder', async () => {
     })
   })
 
+  it('says that Seerr was Ombi', () => {
+    const [panel] = getSeerrReminder(settingsWith(), t)
+
+    expect(panel).toContainEqual(
+      expect.objectContaining({
+        type: 'paragraph',
+        text: expect.stringContaining('Seerr (anciennement Ombi)'),
+      }),
+    )
+  })
+
   it('is left out without a public address', () => {
     expect(getSeerrReminder(settingsWith({ seerrPublicUrl: '' }), t)).toEqual(
       [],
