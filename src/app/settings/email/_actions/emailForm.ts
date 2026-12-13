@@ -156,5 +156,8 @@ export function readEmailForm(
     ) as EmailSettings['inviteLinkPathname']
   }
 
+  // Fork
+  data.seerrPublicUrl = normalizeUrl(readText(formData, 'seerrPublicUrl'))
+
   return data
 }

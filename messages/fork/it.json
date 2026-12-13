@@ -14,6 +14,14 @@
       "description": "La pagina che apre il pulsante dell'invito. Il player mostra solo le storie, a tutta finestra.",
       "page": "Pagina Rewind",
       "player": "Player"
+    },
+    "SeerrReminder": {
+      "label": "Indirizzo di Seerr per i lettori",
+      "description": "Sotto gli inviti e la newsletter, un promemoria per richiedere film e serie rimanda qui, finché Seerr è collegato. I tuoi utenti devono poterlo aprire. Lascialo vuoto per non mostrare il promemoria.",
+      "urlError": "L'indirizzo di Seerr non è un URL valido",
+      "heading": "Ti manca qualcosa da guardare?",
+      "text": "Richiedi su Seerr i film e le serie che vorresti vedere per farli aggiungere al server.",
+      "button": "Apri Seerr"
     }
   }
 }

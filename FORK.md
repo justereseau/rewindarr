@@ -12,6 +12,9 @@ its releases and adds:
   `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`) set, Next.js's own spans go out over
   OTLP/HTTP through `@vercel/otel` (`src/instrumentation.ts`); the other
   `OTEL_*` variables apply. Unset, nothing is sent.
+- **Seerr reminder in the emails**: with Seerr connected and its address for
+  readers set in the email settings, the Rewind invites and the newsletter end
+  with a reminder to request movies and shows there.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 

@@ -140,6 +140,13 @@ async function validateAndSave(
     unsubscribed: z.array(z.string()).optional(),
     inviteUnsubscribed: z.array(z.string()).optional(),
     inviteLinkPathname: z.enum(REWIND_SHARE_PATHNAMES).optional(),
+    // Fork
+    seerrPublicUrl: z
+      .string()
+      .refine((value) => !value || isWebUrl(value), {
+        message: (await getTranslations('Fork.SeerrReminder'))('urlError'),
+      })
+      .optional(),
     isNewsletterActive: z.boolean(),
     newsletterFrequency: z.enum(NEWSLETTER_FREQUENCIES).optional(),
     newsletterWeekday: z.number().int().min(0).max(6).optional(),

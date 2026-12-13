@@ -5,7 +5,12 @@ import { DEFAULT_LOCALE, LOCALES } from './constants'
 // language is the one in the settings rather than the reader's browser's
 export async function getEmailIntl(locale: string) {
   const emailLocale = LOCALES.includes(locale) ? locale : DEFAULT_LOCALE
-  const messages = (await import(`../../messages/${emailLocale}.json`)).default
+  // Fork: with the fork's own messages, as in src/i18n/request.ts
+  const [upstream, fork] = await Promise.all([
+    import(`../../messages/${emailLocale}.json`),
+    import(`../../messages/fork/${emailLocale}.json`),
+  ])
+  const messages = { ...upstream.default, ...fork.default }
   // The server's, which the schedule also keeps to
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 

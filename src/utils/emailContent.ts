@@ -21,6 +21,7 @@ import { getInitials, secondsToTime } from './formatting'
 import { OutgoingEmail } from './mailer'
 import { getRewindPeriod } from './rewindPeriod'
 import { TeaserValues, getRewindTeaserValues } from './rewindTeaser'
+import { getSeerrReminder } from './seerrReminder'
 import { getStatsSource } from './statsSource'
 
 // Why a user got no email, as a key of the Settings.Email messages
@@ -259,6 +260,8 @@ export async function buildRewindEmail(
         ...getRewindTeaser(settings, intl, teaserValues),
         { type: 'button', href: shareUrl, label: t('Email.Rewind.button') },
       ],
+      // Fork
+      ...getSeerrReminder(settings, t),
     ],
     footer: t(
       settings.rewind.isShareLoginRequired
@@ -567,7 +570,8 @@ export async function buildNewsletter(
     preheader: t('Email.Newsletter.preheader', { server: serverName }),
     serverName,
     logoUrl,
-    panels,
+    // Fork: with the Seerr reminder
+    panels: [...panels, ...getSeerrReminder(settings, t)],
     footerButton: {
       // The home page's overview, as each library has a dashboard of its own
       href: appUrl,
