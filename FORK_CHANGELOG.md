@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.27.1](https://github.com/justereseau/rewindarr/compare/v5.27.0...v5.27.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **email:** say that Seerr was Ombi in the reminder ([#26](https://github.com/justereseau/rewindarr/issues/26)) ([a8e75e2](https://github.com/justereseau/rewindarr/commit/a8e75e2810b546c0af420e54bbd99665ae5321c1))
+* **settings:** drop the backdrop blur on the settings forms ([#27](https://github.com/justereseau/rewindarr/issues/27)) ([1565817](https://github.com/justereseau/rewindarr/commit/15658171dce01cc04ab8285247579e0ef4cce080))
+
 ## [5.27.0](https://github.com/justereseau/rewindarr/compare/v5.26.0...v5.27.0) (2026-12-13)
 
 
