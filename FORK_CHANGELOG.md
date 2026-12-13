@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.25.0](https://github.com/justereseau/rewindarr/compare/v5.24.0...v5.25.0) (2026-12-13)
+
+
+### Features
+
+* **otel:** send Next.js traces over OTLP when an endpoint is set ([#20](https://github.com/justereseau/rewindarr/issues/20)) ([da51935](https://github.com/justereseau/rewindarr/commit/da51935114b9f9ea0c890cbc9b9e531a12ae0059))
+
 ## [5.24.0](https://github.com/justereseau/rewindarr/compare/v5.23.0...v5.24.0) (2026-12-13)
 
 
