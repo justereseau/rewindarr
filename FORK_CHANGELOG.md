@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.28.0](https://github.com/justereseau/rewindarr/compare/v5.27.1...v5.28.0) (2026-12-13)
+
+
+### Features
+
+* **email:** mark the Rewind invites as not sent ([#29](https://github.com/justereseau/rewindarr/issues/29)) ([a6350db](https://github.com/justereseau/rewindarr/commit/a6350db902d8a585872a5bbbf343f3bcfb2721e4))
+
 ## [5.27.1](https://github.com/justereseau/rewindarr/compare/v5.27.0...v5.27.1) (2026-12-13)
 
 
