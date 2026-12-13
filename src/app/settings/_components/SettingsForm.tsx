@@ -124,7 +124,9 @@ export default function SettingsForm({
     <>
       <form
         ref={formRef}
-        className='glass-sheet'
+        // Fork: no backdrop blur, which shows artefacts while the long form
+        // scrolls over the animated background
+        className='glass-sheet backdrop-filter-none!'
         action={formAction}
         // Runs before the action, with the values it's sent
         onSubmit={markSubmitted}
