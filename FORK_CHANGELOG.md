@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.24.0](https://github.com/justereseau/rewindarr/compare/v5.23.0...v5.24.0) (2026-12-13)
+
+
+### Features
+
+* **rewind:** open shared links in the player, and pick the invites' page ([#18](https://github.com/justereseau/rewindarr/issues/18)) ([45df6e8](https://github.com/justereseau/rewindarr/commit/45df6e8f91b802d0df1a0ae499b0269740dc76d4))
+
 ## [5.23.0](https://github.com/justereseau/rewindarr/compare/v5.22.1...v5.23.0) (2026-12-13)
 
 
