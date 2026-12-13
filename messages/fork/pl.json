@@ -20,7 +20,7 @@
       "description": "Pod zaproszeniami i newsletterem przypomnienie o zamawianiu filmów i seriali prowadzi tutaj, dopóki Seerr jest połączony. Twoi użytkownicy muszą móc go otworzyć. Zostaw puste, aby pominąć przypomnienie.",
       "urlError": "Adres Seerr nie jest prawidłowym adresem URL",
       "heading": "Brakuje ci czegoś do obejrzenia?",
-      "text": "Seerr (dawniej Ombi): zamów filmy i seriale, które chcesz zobaczyć, aby zostały dodane na serwer.",
+      "text": "Zamów w Seerr filmy i seriale, które chcesz zobaczyć, aby zostały dodane na serwer.",
       "button": "Otwórz Seerr"
     },
     "TestServer": {

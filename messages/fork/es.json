@@ -20,7 +20,7 @@
       "description": "Bajo las invitaciones y el boletín, un recordatorio para solicitar películas y series enlaza aquí, mientras Seerr esté conectado. Tus usuarios deben poder abrirla. Déjala vacía para no mostrar el recordatorio.",
       "urlError": "La dirección de Seerr no es una URL válida",
       "heading": "¿Te falta algo que ver?",
-      "text": "Seerr (antes Ombi): solicita las películas y series que te gustaría ver para que se añadan al servidor.",
+      "text": "Solicita en Seerr las películas y series que te gustaría ver para que se añadan al servidor.",
       "button": "Abrir Seerr"
     },
     "TestServer": {
