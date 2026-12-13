@@ -38,7 +38,7 @@ describe('getSeerrReminder', async () => {
     expect(panel).toContainEqual(
       expect.objectContaining({
         type: 'paragraph',
-        text: expect.stringContaining('anciennement Ombi'),
+        text: expect.stringContaining('Seerr (anciennement Ombi)'),
       }),
     )
   })
