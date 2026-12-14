@@ -41,6 +41,24 @@
       "cancel": "Annuler",
       "done": "Les invitations {year} sont marquées comme non envoyées.",
       "notAllowed": "Seul un admin peut faire ça."
+    },
+    "Reminder": {
+      "button": "Envoyer le rappel aux utilisateurs sans lecture",
+      "checking": "Vérification…",
+      "confirmQuestion": "Envoyer un rappel que leur accès est toujours là à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Il part par le serveur de messagerie.",
+      "confirmQuestionTest": "Envoyer un rappel que leur accès est toujours là à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Il part par le serveur de test.",
+      "confirm": "Oui, envoyer le rappel",
+      "cancel": "Annuler",
+      "nobody": "Personne à relancer : tous les utilisateurs invités ont des lectures.",
+      "done": "Rappel envoyé à {sent} utilisateurs, {failed} en échec.",
+      "notAllowed": "Seul un admin peut envoyer le rappel."
+    },
+    "ReminderEmail": {
+      "subject": "{name}, vous avez toujours accès à {server}",
+      "preheader": "Un rappel : votre accès est toujours là",
+      "title": "Votre accès est toujours là, {name}",
+      "intro": "Vous n'avez rien regardé sur {server} cette fois, donc il n'y a pas de Rewind pour vous. Votre accès est toujours là : choisissez quelque chose à regarder, et votre prochain Rewind sera le vôtre.",
+      "button": "Ouvrir {server}"
     }
   }
 }

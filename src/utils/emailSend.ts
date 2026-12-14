@@ -10,7 +10,7 @@ import {
 import { getEmailIntl } from './emailIntl'
 import { getAppUrl } from './emailLinks'
 import { EmailRecipient, getEmailRecipients } from './emailRecipients'
-import { isMailServerSet, MailErrorKey, sendEmails } from './mailer'
+import { isMailServerSet, MailErrorKey, SendResult, sendEmails } from './mailer'
 import { getRewindPeriod } from './rewindPeriod'
 import { canShareRewind } from './rewindShare'
 import { getHistoryProgress, getLibraries } from './statsSource'
@@ -74,6 +74,9 @@ async function buildAndSend(
   settings: Settings,
   recipients: EmailRecipient[],
   build: (recipient: EmailRecipient) => Promise<BuiltEmail>,
+  // Fork: nothing goes out, and the ready ones count as sent, to tell who
+  // would get one
+  isDryRun = false,
 ): Promise<SendOutcome[]> {
   const built: { recipient: EmailRecipient; result: BuiltEmail }[] = []
 
@@ -85,11 +88,13 @@ async function buildAndSend(
     result.status === 'ready' ? [result.email] : [],
   )
   // Fork: the test server while it's on
-  const results = ready.length
-    ? await sendEmails(getActiveMailServer(settings.email), ready)
-    : []
+  const results: SendResult[] = isDryRun
+    ? ready.map(() => ({ status: 'sent' }))
+    : ready.length
+      ? await sendEmails(getActiveMailServer(settings.email), ready)
+      : []
 
-  if (isTestServerOn(settings.email)) {
+  if (!isDryRun && isTestServerOn(settings.email)) {
     console.log(`[EMAIL] - ${ready.length} sent through the test server.`)
   }
 
@@ -157,6 +162,8 @@ export function pickRecipients(
 export async function sendRewindEmails(
   settings: Settings,
   userIds: string[],
+  // Fork: `inactiveOnly` is for the reminder to those who played nothing
+  options: { inactiveOnly?: boolean; isDryRun?: boolean } = {},
 ): Promise<SendReport> {
   if (!canShareRewind(settings)) {
     return { status: 'error', error: 'rewindNotShared' }
@@ -173,14 +180,19 @@ export async function sendRewindEmails(
 
     // The recipient's own libraries, as the Rewind the invite leads to has
     // only their plays in those
-    return buildAndSend(settings, recipients, async (recipient) =>
-      buildRewindEmail(
-        settings,
-        intl,
-        recipient,
-        appUrl,
-        await getLibraries(true, { userId: recipient.id }),
-      ),
+    return buildAndSend(
+      settings,
+      recipients,
+      async (recipient) =>
+        buildRewindEmail(
+          settings,
+          intl,
+          recipient,
+          appUrl,
+          await getLibraries(true, { userId: recipient.id }),
+          { inactiveOnly: options.inactiveOnly },
+        ),
+      options.isDryRun,
     )
   })
 }

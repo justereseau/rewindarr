@@ -41,6 +41,24 @@
       "cancel": "Anuluj",
       "done": "Zaproszenia {year} są oznaczone jako niewysłane.",
       "notAllowed": "Tylko administrator może to zrobić."
+    },
+    "Reminder": {
+      "button": "Wyślij przypomnienie użytkownikom bez odtworzeń",
+      "checking": "Sprawdzanie…",
+      "confirmQuestion": "Wysłać tym {count} użytkownikom, którzy nic nie odtworzyli w tej edycji, przypomnienie, że ich dostęp nadal jest? Wyjdzie przez serwer poczty.",
+      "confirmQuestionTest": "Wysłać tym {count} użytkownikom, którzy nic nie odtworzyli w tej edycji, przypomnienie, że ich dostęp nadal jest? Wyjdzie przez serwer testowy.",
+      "confirm": "Tak, wyślij przypomnienie",
+      "cancel": "Anuluj",
+      "nobody": "Nie ma komu przypominać: wszyscy zaproszeni użytkownicy mają odtworzenia.",
+      "done": "Przypomnienie wysłano do {sent} użytkowników, {failed} nieudanych.",
+      "notAllowed": "Tylko administrator może wysłać przypomnienie."
+    },
+    "ReminderEmail": {
+      "subject": "{name}, nadal masz dostęp do {server}",
+      "preheader": "Przypomnienie: twój dostęp nadal jest",
+      "title": "Twój dostęp nadal jest, {name}",
+      "intro": "Tym razem nic nie odtworzyłeś na {server}, więc nie ma dla ciebie Rewind. Twój dostęp nadal jest: wybierz coś do obejrzenia, a następny Rewind będzie twój.",
+      "button": "Otwórz {server}"
     }
   }
 }

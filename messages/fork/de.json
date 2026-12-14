@@ -41,6 +41,24 @@
       "cancel": "Abbrechen",
       "done": "Die Einladungen {year} sind als nicht gesendet markiert.",
       "notAllowed": "Das kann nur ein Admin."
+    },
+    "Reminder": {
+      "button": "Erinnerung an Nutzer ohne Wiedergabe senden",
+      "checking": "Prüfe…",
+      "confirmQuestion": "Diesen {count} Nutzern, die in dieser Ausgabe nichts abgespielt haben, eine Erinnerung senden, dass ihr Zugang noch besteht? Sie geht über den Mailserver raus.",
+      "confirmQuestionTest": "Diesen {count} Nutzern, die in dieser Ausgabe nichts abgespielt haben, eine Erinnerung senden, dass ihr Zugang noch besteht? Sie geht über den Testserver raus.",
+      "confirm": "Ja, Erinnerung senden",
+      "cancel": "Abbrechen",
+      "nobody": "Niemand zu erinnern: Alle eingeladenen Nutzer haben Wiedergaben.",
+      "done": "Erinnerung an {sent} Nutzer gesendet, {failed} fehlgeschlagen.",
+      "notAllowed": "Nur ein Admin kann die Erinnerung senden."
+    },
+    "ReminderEmail": {
+      "subject": "{name}, du hast weiterhin Zugang zu {server}",
+      "preheader": "Eine Erinnerung: Dein Zugang besteht weiterhin",
+      "title": "Dein Zugang besteht weiterhin, {name}",
+      "intro": "Du hast diesmal nichts auf {server} abgespielt, deshalb gibt es kein Rewind für dich. Dein Zugang besteht weiterhin: Such dir etwas zum Schauen aus, und dein nächstes Rewind gehört dir.",
+      "button": "{server} öffnen"
     }
   }
 }
