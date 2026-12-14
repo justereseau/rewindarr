@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.30.0](https://github.com/justereseau/rewindarr/compare/v5.29.0...v5.30.0) (2026-12-14)
+
+
+### Features
+
+* **email:** pick who gets the Rewind invite from the email settings ([#37](https://github.com/justereseau/rewindarr/issues/37)) ([ac8efce](https://github.com/justereseau/rewindarr/commit/ac8efce2a31084d2098b3bad4ce706fbde7a9c0f))
+* **email:** record the emails' activity, with a tracking pixel ([#35](https://github.com/justereseau/rewindarr/issues/35)) ([d13c0a7](https://github.com/justereseau/rewindarr/commit/d13c0a7cb2d7427f5599137532fecb40a19bfc6b))
+* **email:** send the Rewind invite to users with no plays ([#33](https://github.com/justereseau/rewindarr/issues/33)) ([d366edc](https://github.com/justereseau/rewindarr/commit/d366edc2f92f27dfc1dca48d553d0e5fa73c4d64))
+* **settings:** choose the header with the visitor's address and put it on the traces ([#36](https://github.com/justereseau/rewindarr/issues/36)) ([ca13303](https://github.com/justereseau/rewindarr/commit/ca13303ba0ff8507859de28ef70365e8028dd66d))
+
 ## [5.29.0](https://github.com/justereseau/rewindarr/compare/v5.28.0...v5.29.0) (2026-12-14)
 
 
