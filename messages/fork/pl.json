@@ -100,6 +100,10 @@
         "newsletter": "newsletter",
         "test": "test"
       }
+    },
+    "ClientIp": {
+      "label": "Nagłówek z adresem odwiedzającego",
+      "description": "Nagłówek, w którym proxy przekazuje adres odwiedzającego (Cloudflare: CF-Connecting-IP); trafia on do śladów żądań jako http.client_ip. Pozostaw puste, aby żadnego nie odczytywać. Ustaw tylko za zaufanym proxy: kto łączy się z aplikacją bezpośrednio, może podrobić nagłówek."
     }
   }
 }

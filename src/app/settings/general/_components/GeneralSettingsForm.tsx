@@ -33,6 +33,14 @@ import SettingsForm from '../../_components/SettingsForm'
 import saveGeneralSettings from '../_actions/updateGeneralSettings'
 import SortableLibrary from './SortableLibrary'
 
+// Fork: the headers proxies pass the visitor's address in
+const CLIENT_IP_HEADER_SUGGESTIONS = [
+  'cf-connecting-ip',
+  'x-forwarded-for',
+  'x-real-ip',
+  'true-client-ip',
+]
+
 type Props = {
   settings: PublicSettings
   excludedUsers: string[]
@@ -70,6 +78,7 @@ export default function GeneralSettingsForm({
   const focusAfterMoveRef = useRef<string | null>(null)
   const t = useTranslations('Settings.General')
   const tCommon = useTranslations('Common')
+  const tClientIp = useTranslations('Fork.ClientIp')
   const locale = useLocale()
   const { isSeerrActive, mediaServerType } = settings.connection
   const mediaServerName = getMediaServerName(mediaServerType)
@@ -235,6 +244,31 @@ export default function GeneralSettingsForm({
           />
           <span className='label'>
             <span className='label-wrapper'>{t('serverName')}</span>
+          </span>
+        </label>
+        <label className='input-wrapper'>
+          <input
+            key={`client-ip-header-${generalSettings.clientIpHeader}`}
+            type='text'
+            className='input'
+            name='clientIpHeader'
+            list='client-ip-headers'
+            defaultValue={generalSettings.clientIpHeader}
+            placeholder='cf-connecting-ip'
+            autoCapitalize='none'
+            autoComplete='off'
+            spellCheck={false}
+          />
+          <datalist id='client-ip-headers'>
+            {CLIENT_IP_HEADER_SUGGESTIONS.map((header) => (
+              <option key={header} value={header}>
+                {header}
+              </option>
+            ))}
+          </datalist>
+          <span className='label'>
+            <span className='label-wrapper'>{tClientIp('label')}</span>
+            <small>{tClientIp('description')}</small>
           </span>
         </label>
       </section>

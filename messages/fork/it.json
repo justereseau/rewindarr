@@ -100,6 +100,10 @@
         "newsletter": "newsletter",
         "test": "prova"
       }
+    },
+    "ClientIp": {
+      "label": "Intestazione con l'indirizzo del visitatore",
+      "description": "L'intestazione in cui un proxy passa l'indirizzo del visitatore (Cloudflare: CF-Connecting-IP), aggiunto alle tracce delle richieste come http.client_ip. Lasciala vuota per non leggerne nessuna. Impostala solo dietro un proxy fidato: chi raggiunge direttamente l'app può falsificare l'intestazione."
     }
   }
 }

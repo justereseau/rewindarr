@@ -100,6 +100,10 @@
         "newsletter": "boletín",
         "test": "prueba"
       }
+    },
+    "ClientIp": {
+      "label": "Cabecera con la dirección del visitante",
+      "description": "La cabecera en la que un proxy transmite la dirección del visitante (Cloudflare: CF-Connecting-IP), que se añade a las trazas de las solicitudes como http.client_ip. Déjela vacía para no leer ninguna. Configúrela solo detrás de un proxy de confianza: quien acceda directamente a la aplicación puede falsificar la cabecera."
     }
   }
 }
