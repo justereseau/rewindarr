@@ -100,6 +100,10 @@
         "newsletter": "uudiskiri",
         "test": "test"
       }
+    },
+    "ClientIp": {
+      "label": "Külastaja aadressi päis",
+      "description": "Päis, milles vahendaja (proxy) edastab külastaja aadressi (Cloudflare: CF-Connecting-IP); see lisatakse päringute jälgedele nimega http.client_ip. Jäta tühjaks, et ühtegi mitte lugeda. Määra see ainult usaldusväärse vahendaja taga: otse rakendusse pöörduja saab päise võltsida."
     }
   }
 }

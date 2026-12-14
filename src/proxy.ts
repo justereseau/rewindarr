@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { recheckServerUser } from './lib/auth'
 import { CALLBACK_URL_PARAM, getCallbackPath } from './utils/callbackUrl'
 import { getClientIp } from './utils/clientIp'
+import { setClientIpOnSpan } from './utils/clientIpSpan'
 import { createNonce, getContentSecurityPolicy } from './utils/csp'
 import { recordActivity } from './utils/emailActivity'
 import getSettings from './utils/getSettings'
@@ -158,6 +159,10 @@ export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
   const token = await getSessionToken(req)
   const settings = readSettings()
+
+  // Fork: the visitor's address on the request's trace
+  setClientIpOnSpan(req.headers, settings?.general.clientIpHeader)
+
   const missingSetting = settings ? checkRequiredSettings(settings) : null
 
   // Tracearr's shows library was named "TV Shows", so old links still lead

@@ -100,6 +100,10 @@
         "newsletter": "newsletter",
         "test": "test"
       }
+    },
+    "ClientIp": {
+      "label": "Header with the visitor's address",
+      "description": "The header a proxy passes the visitor's address in (Cloudflare: CF-Connecting-IP), put on the request traces as http.client_ip. Leave it empty to read none. Only set it behind a proxy you trust: anyone reaching the app directly can forge the header."
     }
   }
 }

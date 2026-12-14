@@ -159,4 +159,39 @@ describe('saveGeneralSettings', () => {
       complete: true,
     })
   })
+
+  it('saves the client IP header when sent, and keeps it when not sent', async () => {
+    const sent = await saveGeneralSettings(
+      initialState,
+      formDataFrom({ clientIpHeader: ' cf-connecting-ip ' }),
+    )
+
+    expect(sent.status).toBe('success')
+    expect(settings.general.clientIpHeader).toBe('cf-connecting-ip')
+
+    const notSent = await saveGeneralSettings(initialState, formDataFrom())
+
+    expect(notSent.status).toBe('success')
+    expect(settings.general.clientIpHeader).toBe('cf-connecting-ip')
+
+    const cleared = await saveGeneralSettings(
+      initialState,
+      formDataFrom({ clientIpHeader: '' }),
+    )
+
+    expect(cleared.status).toBe('success')
+    expect(settings.general.clientIpHeader).toBe('')
+  })
+
+  it('rejects a client IP header that is not a header name', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const result = await saveGeneralSettings(
+      initialState,
+      formDataFrom({ clientIpHeader: 'x forwarded: for' }),
+    )
+
+    expect(result.status).toBe('error')
+    expect(writeSettings).not.toHaveBeenCalled()
+    errorSpy.mockRestore()
+  })
 })

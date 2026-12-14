@@ -100,6 +100,10 @@
         "newsletter": "Newsletter",
         "test": "Test"
       }
+    },
+    "ClientIp": {
+      "label": "Header mit der Adresse des Besuchers",
+      "description": "Der Header, in dem ein Proxy die Adresse des Besuchers weitergibt (Cloudflare: CF-Connecting-IP); sie wird als http.client_ip an die Traces der Anfragen gehängt. Leer lassen, um keinen zu lesen. Nur hinter einem vertrauenswürdigen Proxy setzen: Wer die App direkt aufruft, kann den Header fälschen."
     }
   }
 }

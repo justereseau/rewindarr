@@ -100,6 +100,10 @@
         "newsletter": "newsletter",
         "test": "test"
       }
+    },
+    "ClientIp": {
+      "label": "En-tête de l'adresse du visiteur",
+      "description": "L'en-tête dans lequel un proxy transmet l'adresse du visiteur (Cloudflare : CF-Connecting-IP), ajoutée aux traces des requêtes sous http.client_ip. Laissez vide pour n'en lire aucun. À définir seulement derrière un proxy de confiance : quiconque accède directement à l'application peut falsifier l'en-tête."
     }
   }
 }

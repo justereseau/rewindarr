@@ -42,6 +42,12 @@ its releases and adds:
   `/settings/email/activity`. Opens from the addresses set in the email
   settings are left out. A mail app that loads pictures on its own can count
   an open that did not happen, and one that blocks them counts none.
+- **Visitor's address on the traces**: a general setting names the header a
+  proxy passes the visitor's address in (Cloudflare: `CF-Connecting-IP`).
+  When it holds an address, the proxy (`src/proxy.ts`) sets it as
+  `http.client_ip` on the request's `middleware` span. Empty reads none; set it
+  only behind a proxy you trust, as anyone reaching the app directly can forge
+  the header.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 
