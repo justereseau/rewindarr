@@ -80,6 +80,10 @@ export type GeneralSettings = {
   // Sends a signed-out visitor to Plex from the home page by itself
   isPlexAutoLoginActive: boolean
   isAnonymized: boolean
+  // Fork: the request header a proxy passes the visitor's address in, such as
+  // `cf-connecting-ip`. Empty reads none, which the proxy's own address would
+  // stand in for.
+  clientIpHeader: string
   complete: boolean
 }
 

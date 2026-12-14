@@ -13,6 +13,7 @@ import {
   ITEM_STATISTICS,
   SERVER_LINKS,
 } from '@/utils/constants'
+import getSettings from '@/utils/getSettings'
 import { getTranslations } from 'next-intl/server'
 import { z } from 'zod'
 import updateSettings from '../../_actions/updateSettings'
@@ -50,6 +51,8 @@ export default async function saveGeneralSettings(
     isOutsideAccess: z.boolean(),
     isPlexAutoLoginActive: z.boolean(),
     isAnonymized: z.boolean(),
+    // Fork: a header name
+    clientIpHeader: z.string().regex(/^[A-Za-z0-9-]*$/),
     complete: z.boolean(),
   })
   const minPlayPercent = formData.get('minPlayPercent')
@@ -70,6 +73,10 @@ export default async function saveGeneralSettings(
     isOutsideAccess: formData.get('isOutsideAccess') === 'on',
     isPlexAutoLoginActive: formData.get('isPlexAutoLoginActive') === 'on',
     isAnonymized: formData.get('isAnonymized') === 'on',
+    // Fork: kept as saved while the form doesn't send it
+    clientIpHeader: formData.has('clientIpHeader')
+      ? String(formData.get('clientIpHeader')).trim()
+      : getSettings().general.clientIpHeader,
     complete: true,
   }
 

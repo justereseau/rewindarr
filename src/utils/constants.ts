@@ -101,6 +101,7 @@ export const DEFAULT_SETTINGS: Settings = {
     isOutsideAccess: false,
     isPlexAutoLoginActive: false,
     isAnonymized: false,
+    clientIpHeader: '',
     complete: false,
   },
   rewind: {
