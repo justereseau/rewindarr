@@ -162,7 +162,7 @@ export function pickRecipients(
 export async function sendRewindEmails(
   settings: Settings,
   userIds: string[],
-  // Fork: `inactiveOnly` is for the reminder to those who played nothing
+  // Fork: `inactiveOnly` is for the invite alone, to those who played nothing
   options: { inactiveOnly?: boolean; isDryRun?: boolean } = {},
 ): Promise<SendReport> {
   if (!canShareRewind(settings)) {

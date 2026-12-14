@@ -43,22 +43,15 @@
       "notAllowed": "Seda saab teha ainult administraator."
     },
     "Reminder": {
-      "button": "Saada meeldetuletus kasutajatele, kes ei vaadanud midagi",
+      "button": "Saada kutse kasutajatele, kes ei vaadanud midagi",
       "checking": "Kontrollin…",
-      "confirmQuestion": "Kas saata nendele {count} kasutajale, kes selles väljaandes midagi ei esitanud, meeldetuletus, et nende ligipääs on alles? See läheb postiserveri kaudu.",
-      "confirmQuestionTest": "Kas saata nendele {count} kasutajale, kes selles väljaandes midagi ei esitanud, meeldetuletus, et nende ligipääs on alles? See läheb testserveri kaudu.",
-      "confirm": "Jah, saada meeldetuletus",
+      "confirmQuestion": "Kas saata Rewindi kutse nendele {count} kasutajale, kes selles väljaandes midagi ei esitanud? See läheb postiserveri kaudu.",
+      "confirmQuestionTest": "Kas saata Rewindi kutse nendele {count} kasutajale, kes selles väljaandes midagi ei esitanud? See läheb testserveri kaudu.",
+      "confirm": "Jah, saada kutse",
       "cancel": "Tühista",
-      "nobody": "Pole kedagi meelde tuletada: kõigil kutsutud kasutajatel on esitusi.",
-      "done": "Meeldetuletus saadeti {sent} kasutajale, {failed} ebaõnnestus.",
-      "notAllowed": "Meeldetuletust saab saata ainult administraator."
-    },
-    "ReminderEmail": {
-      "subject": "{name}, sul on endiselt ligipääs serverile {server}",
-      "preheader": "Meeldetuletus: sinu ligipääs on alles",
-      "title": "Sinu ligipääs on alles, {name}",
-      "intro": "Seekord sa ei esitanud serveris {server} midagi, nii et sinu jaoks Rewindi pole. Sinu ligipääs on alles: vali midagi vaatamiseks ja sinu järgmine Rewind on sinu oma.",
-      "button": "Ava {server}"
+      "nobody": "Pole kellele saata: kõigil kutsutud kasutajatel on esitusi.",
+      "done": "Kutse saadeti {sent} kasutajale, {failed} ebaõnnestus.",
+      "notAllowed": "Kutset saab saata ainult administraator."
     }
   }
 }

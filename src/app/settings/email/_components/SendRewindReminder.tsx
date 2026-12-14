@@ -1,7 +1,7 @@
 'use client'
 
-// Fork: a reminder, to the users who played nothing in the edition, that their
-// access is still there. Names who gets it before it goes out.
+// Fork: the Rewind invite, alone, to the users who played nothing in the
+// edition. Names who gets it before it goes out.
 
 import { toastQueue } from '@/components/Toasts'
 import { useTranslations } from 'next-intl'

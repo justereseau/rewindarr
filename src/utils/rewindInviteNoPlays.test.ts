@@ -18,7 +18,6 @@ vi.mock('./emailLinks', async (importOriginal) => ({
   getUnsubscribeUrl: () => 'https://rewind.example.com/unsubscribe',
 }))
 
-const APP_URL = 'https://rewind.example.com'
 const RECIPIENT: EmailRecipient = {
   id: '1',
   name: 'Alice',
@@ -44,7 +43,7 @@ async function build(options?: { inactiveOnly?: boolean }) {
     settings,
     await getEmailIntl('fr'),
     RECIPIENT,
-    APP_URL,
+    'https://rewind.example.com',
     [],
     options,
   )
@@ -52,58 +51,40 @@ async function build(options?: { inactiveOnly?: boolean }) {
 
 beforeEach(() => {
   settings = cloneDeep(DEFAULT_SETTINGS)
-  settings.general.serverName = 'Chez Lucas'
-  settings.email.seerrPublicUrl = 'https://seerr.example.com'
-  settings.connection.seerrUrl = 'http://seerr.local'
-  settings.connection.seerrApiKey = 'key'
 })
 
-describe('buildRewindEmail for someone who played nothing', () => {
-  beforeEach(() => playing(false))
+describe('buildRewindEmail', () => {
+  it('sends someone who played nothing the same invite, with their link', async () => {
+    playing(false)
 
-  it('reminds them of their access, and leads to the app', async () => {
-    const result = await build()
+    const withoutPlays = await build()
 
-    expect(result).toMatchObject({
-      status: 'ready',
-      email: {
-        to: 'alice@example.com',
-        subject: 'Alice, vous avez toujours accès à Chez Lucas',
-      },
-    })
+    playing(true)
 
-    if (result.status !== 'ready') {
+    const withPlays = await build()
+
+    if (withoutPlays.status !== 'ready' || withPlays.status !== 'ready') {
       throw new Error('not ready')
     }
 
-    expect(result.email.html).toContain(APP_URL)
-    expect(result.email.html).toContain('Seerr (anciennement Ombi)')
-    expect(result.email.headers?.['List-Unsubscribe']).toContain('unsubscribe')
+    expect(withoutPlays.email.subject).toBe(withPlays.email.subject)
+    expect(withoutPlays.email.html).toContain('key=SHARE')
   })
 
-  it('is the one sent when only they are asked for', async () => {
-    expect(await build({ inactiveOnly: true })).toMatchObject({
-      status: 'ready',
-    })
-  })
-})
+  it('leaves out who played when only those who played nothing are asked for', async () => {
+    playing(true)
 
-describe('buildRewindEmail for someone who played', () => {
-  beforeEach(() => playing(true))
-
-  it('sends their Rewind invite', async () => {
-    const result = await build()
-
-    expect(result).toMatchObject({
-      status: 'ready',
-      email: { subject: expect.not.stringContaining('toujours accès') },
-    })
-  })
-
-  it('leaves them out when only those who played nothing are asked for', async () => {
     expect(await build({ inactiveOnly: true })).toEqual({
       status: 'skipped',
       reason: 'hasPlays',
+    })
+  })
+
+  it('sends who played nothing when only they are asked for', async () => {
+    playing(false)
+
+    expect(await build({ inactiveOnly: true })).toMatchObject({
+      status: 'ready',
     })
   })
 })

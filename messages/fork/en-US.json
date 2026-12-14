@@ -43,22 +43,15 @@
       "notAllowed": "Only an admin can do this."
     },
     "Reminder": {
-      "button": "Send the reminder to users with no plays",
+      "button": "Send the invite to users with no plays",
       "checking": "Checking…",
-      "confirmQuestion": "Send a reminder that their access is still there to these {count} users, who played nothing this edition? It goes out through the mail server.",
-      "confirmQuestionTest": "Send a reminder that their access is still there to these {count} users, who played nothing this edition? It goes out through the test server.",
-      "confirm": "Yes, send the reminder",
+      "confirmQuestion": "Send the Rewind invite to these {count} users, who played nothing this edition? It goes out through the mail server.",
+      "confirmQuestionTest": "Send the Rewind invite to these {count} users, who played nothing this edition? It goes out through the test server.",
+      "confirm": "Yes, send the invite",
       "cancel": "Cancel",
-      "nobody": "Nobody to remind: every invited user has plays.",
-      "done": "Reminder sent to {sent} users, {failed} failed.",
-      "notAllowed": "Only an admin can send the reminder."
-    },
-    "ReminderEmail": {
-      "subject": "{name}, you still have access to {server}",
-      "preheader": "A reminder that your access is still there",
-      "title": "Your access is still there, {name}",
-      "intro": "You didn't play anything on {server} this time, so there is no Rewind for you. Your access is still there: pick something to watch, and your next Rewind will be yours.",
-      "button": "Open {server}"
+      "nobody": "Nobody to send to: every invited user has plays.",
+      "done": "Invite sent to {sent} users, {failed} failed.",
+      "notAllowed": "Only an admin can send the invite."
     }
   }
 }

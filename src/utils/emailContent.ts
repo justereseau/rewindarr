@@ -20,7 +20,6 @@ import { EmailRecipient } from './emailRecipients'
 import { getInitials, secondsToTime } from './formatting'
 import { OutgoingEmail } from './mailer'
 import { getRewindPeriod } from './rewindPeriod'
-import { buildAccessReminderEmail } from './rewindReminder'
 import { TeaserValues, getRewindTeaserValues } from './rewindTeaser'
 import { getSeerrReminder } from './seerrReminder'
 import { getStatsSource } from './statsSource'
@@ -30,7 +29,7 @@ export type SkipReason =
   | 'noAddress'
   | 'noPlays'
   | 'nothingToShow'
-  // Fork: for a reminder alone, to those who played nothing
+  // Fork: for the invite to those who played nothing, alone
   | 'hasPlays'
 
 export type BuiltEmail =
@@ -205,7 +204,7 @@ export async function buildRewindEmail(
   recipient: EmailRecipient,
   appUrl: string,
   libraries: Library[],
-  // Fork: only those who played nothing, for their reminder alone
+  // Fork: only those who played nothing, for their invite alone
   options: { inactiveOnly?: boolean } = {},
 ): Promise<BuiltEmail> {
   if (!recipient.address) {
@@ -225,28 +224,12 @@ export async function buildRewindEmail(
     libraries,
     period,
   )
-  // Only whether they played anything, as the Rewind itself is the reveal
-  const hasPlays = !!getTotals(stats).plays
 
-  // Fork: who played nothing gets a reminder of their access in place of the
-  // invite, and alone when only they are asked for
-  if (options.inactiveOnly && hasPlays) {
+  // Fork: someone who played nothing gets the same invite as the others, which
+  // reminds them of their access without saying so. It is sent alone when
+  // only they are asked for.
+  if (options.inactiveOnly && getTotals(stats).plays) {
     return { status: 'skipped', reason: 'hasPlays' }
-  }
-
-  if (!hasPlays) {
-    const unsubscribeUrl = getUnsubscribeUrl(appUrl, recipient.id, 'invite')
-
-    return buildAccessReminderEmail({
-      settings,
-      intl,
-      recipient,
-      appUrl,
-      branding: getBranding(settings),
-      unsubscribeUrl,
-      headers: getUnsubscribeHeaders(unsubscribeUrl),
-      year: period.year,
-    })
   }
 
   const teaserValues = await getRewindTeaserValues(

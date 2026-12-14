@@ -43,22 +43,15 @@
       "notAllowed": "Solo un administrador puede hacerlo."
     },
     "Reminder": {
-      "button": "Enviar el recordatorio a usuarios sin reproducciones",
+      "button": "Enviar la invitación a usuarios sin reproducciones",
       "checking": "Comprobando…",
-      "confirmQuestion": "¿Enviar a estos {count} usuarios, que no reprodujeron nada en esta edición, un recordatorio de que su acceso sigue ahí? Sale por el servidor de correo.",
-      "confirmQuestionTest": "¿Enviar a estos {count} usuarios, que no reprodujeron nada en esta edición, un recordatorio de que su acceso sigue ahí? Sale por el servidor de prueba.",
-      "confirm": "Sí, enviar el recordatorio",
+      "confirmQuestion": "¿Enviar la invitación de Rewind a estos {count} usuarios, que no reprodujeron nada en esta edición? Sale por el servidor de correo.",
+      "confirmQuestionTest": "¿Enviar la invitación de Rewind a estos {count} usuarios, que no reprodujeron nada en esta edición? Sale por el servidor de prueba.",
+      "confirm": "Sí, enviar la invitación",
       "cancel": "Cancelar",
-      "nobody": "Nadie a quien recordar: todos los usuarios invitados tienen reproducciones.",
-      "done": "Recordatorio enviado a {sent} usuarios, {failed} con error.",
-      "notAllowed": "Solo un administrador puede enviar el recordatorio."
-    },
-    "ReminderEmail": {
-      "subject": "{name}, sigues teniendo acceso a {server}",
-      "preheader": "Un recordatorio: tu acceso sigue ahí",
-      "title": "Tu acceso sigue ahí, {name}",
-      "intro": "Esta vez no reprodujiste nada en {server}, así que no hay Rewind para ti. Tu acceso sigue ahí: elige algo para ver y tu próximo Rewind será tuyo.",
-      "button": "Abrir {server}"
+      "nobody": "Nadie a quien enviar: todos los usuarios invitados tienen reproducciones.",
+      "done": "Invitación enviada a {sent} usuarios, {failed} con error.",
+      "notAllowed": "Solo un administrador puede enviar la invitación."
     }
   }
 }

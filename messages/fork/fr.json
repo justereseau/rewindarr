@@ -43,22 +43,15 @@
       "notAllowed": "Seul un admin peut faire ça."
     },
     "Reminder": {
-      "button": "Envoyer le rappel aux utilisateurs sans lecture",
+      "button": "Envoyer l'invitation aux utilisateurs sans lecture",
       "checking": "Vérification…",
-      "confirmQuestion": "Envoyer un rappel que leur accès est toujours là à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Il part par le serveur de messagerie.",
-      "confirmQuestionTest": "Envoyer un rappel que leur accès est toujours là à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Il part par le serveur de test.",
-      "confirm": "Oui, envoyer le rappel",
+      "confirmQuestion": "Envoyer l'invitation Rewind à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Elle part par le serveur de messagerie.",
+      "confirmQuestionTest": "Envoyer l'invitation Rewind à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Elle part par le serveur de test.",
+      "confirm": "Oui, envoyer l'invitation",
       "cancel": "Annuler",
-      "nobody": "Personne à relancer : tous les utilisateurs invités ont des lectures.",
-      "done": "Rappel envoyé à {sent} utilisateurs, {failed} en échec.",
-      "notAllowed": "Seul un admin peut envoyer le rappel."
-    },
-    "ReminderEmail": {
-      "subject": "{name}, vous avez toujours accès à {server}",
-      "preheader": "Un rappel : votre accès est toujours là",
-      "title": "Votre accès est toujours là, {name}",
-      "intro": "Vous n'avez rien regardé sur {server} cette fois, donc il n'y a pas de Rewind pour vous. Votre accès est toujours là : choisissez quelque chose à regarder, et votre prochain Rewind sera le vôtre.",
-      "button": "Ouvrir {server}"
+      "nobody": "Personne à qui envoyer : tous les utilisateurs invités ont des lectures.",
+      "done": "Invitation envoyée à {sent} utilisateurs, {failed} en échec.",
+      "notAllowed": "Seul un admin peut envoyer l'invitation."
     }
   }
 }

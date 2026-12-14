@@ -43,22 +43,15 @@
       "notAllowed": "Solo un amministratore può farlo."
     },
     "Reminder": {
-      "button": "Invia il promemoria agli utenti senza riproduzioni",
+      "button": "Invia l'invito agli utenti senza riproduzioni",
       "checking": "Verifica…",
-      "confirmQuestion": "Inviare a questi {count} utenti, che non hanno riprodotto nulla in questa edizione, un promemoria che il loro accesso c'è ancora? Parte dal server di posta.",
-      "confirmQuestionTest": "Inviare a questi {count} utenti, che non hanno riprodotto nulla in questa edizione, un promemoria che il loro accesso c'è ancora? Parte dal server di prova.",
-      "confirm": "Sì, invia il promemoria",
+      "confirmQuestion": "Inviare l'invito a Rewind a questi {count} utenti, che non hanno riprodotto nulla in questa edizione? Parte dal server di posta.",
+      "confirmQuestionTest": "Inviare l'invito a Rewind a questi {count} utenti, che non hanno riprodotto nulla in questa edizione? Parte dal server di prova.",
+      "confirm": "Sì, invia l'invito",
       "cancel": "Annulla",
-      "nobody": "Nessuno da sollecitare: tutti gli utenti invitati hanno riproduzioni.",
-      "done": "Promemoria inviato a {sent} utenti, {failed} falliti.",
-      "notAllowed": "Solo un amministratore può inviare il promemoria."
-    },
-    "ReminderEmail": {
-      "subject": "{name}, hai ancora accesso a {server}",
-      "preheader": "Un promemoria: il tuo accesso c'è ancora",
-      "title": "Il tuo accesso c'è ancora, {name}",
-      "intro": "Stavolta non hai riprodotto nulla su {server}, quindi non c'è un Rewind per te. Il tuo accesso c'è ancora: scegli qualcosa da guardare e il prossimo Rewind sarà tuo.",
-      "button": "Apri {server}"
+      "nobody": "Nessuno a cui inviare: tutti gli utenti invitati hanno riproduzioni.",
+      "done": "Invito inviato a {sent} utenti, {failed} falliti.",
+      "notAllowed": "Solo un amministratore può inviare l'invito."
     }
   }
 }

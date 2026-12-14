@@ -1,8 +1,8 @@
 'use server'
 
-// Fork: a reminder to the users who played nothing in the edition, that their
-// access is still there. Asked for apart from the invites, which they didn't
-// get one of, and never recorded as the release day's send.
+// Fork: the Rewind invite, alone, to the users who played nothing in the
+// edition, whom the first send skipped. It is the same email as everyone's and
+// is never recorded as the release day's send.
 
 import { canManageEmail } from '@/lib/access'
 import { getEmailRecipients } from '@/utils/emailRecipients'
@@ -59,7 +59,7 @@ export async function sendRewindReminder(): Promise<SendActionResult> {
   }
 
   console.log(
-    '[REWIND EMAILS] - Reminder sent: %d sent, %d failed.',
+    '[REWIND EMAILS] - Invite sent to the users with no plays: %d sent, %d failed.',
     sent,
     failed,
   )
