@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.29.0](https://github.com/justereseau/rewindarr/compare/v5.28.0...v5.29.0) (2026-12-14)
+
+
+### Features
+
+* **login:** open Plex automatically from the home page ([#31](https://github.com/justereseau/rewindarr/issues/31)) ([0a43347](https://github.com/justereseau/rewindarr/commit/0a43347395bfdfbb6fa66bba84670330a6895271))
+
 ## [5.28.0](https://github.com/justereseau/rewindarr/compare/v5.27.1...v5.28.0) (2026-12-13)
 
 
