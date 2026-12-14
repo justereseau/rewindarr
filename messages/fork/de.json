@@ -1,13 +1,41 @@
 {
   "Fork": {
-    "SendRewindNow": {
-      "sendNow": "Jetzt senden",
-      "confirmQuestion": "Die Rewind-Einladungen jetzt an alle eingeladenen Nutzer senden? Am Veröffentlichungstag werden sie dann nicht erneut verschickt.",
+    "RewindPicker": {
+      "alreadyRunning": "Die Einladungen werden bereits verschickt.",
+      "notAllowed": "Nur ein Admin kann die Einladungen senden.",
+      "nobody": "Niemand einzuladen: Keiner der gewählten Nutzer ist mit einer Adresse eingeladen.",
+      "nobodyInvited": "Kein Nutzer ist mit einer Adresse eingeladen, es gibt also niemanden zum Senden.",
+      "loading": "Nutzer werden gelesen…",
+      "usersError": "Die Nutzer konnten nicht gelesen werden.",
+      "edition": "Einladung der Ausgabe {year}, wie der Mailserver sie erhalten hat.",
+      "noRecordHint": "„Kein Eintrag“ gilt auch für eine Einladung, die vor der Aufzeichnung der Sendungen oder über den Testserver verschickt wurde.",
+      "selectLabel": "Auswählen",
+      "mode": {
+        "notReceived": "Nicht erhalten",
+        "received": "Erhalten",
+        "skipped": "Übergangen (ohne Wiedergabe)",
+        "all": "Alle",
+        "none": "Keine"
+      },
+      "playsLabel": "Wiedergaben",
+      "plays": {
+        "all": "Alle",
+        "noPlays": "Ohne Wiedergaben",
+        "hasPlays": "Mit Wiedergaben"
+      },
+      "checking": "Prüfe Wiedergaben…",
+      "received": "Erhalten am {date}",
+      "noRecord": "Kein Eintrag",
+      "emailOpened": "E-Mail geöffnet: {count}, zuletzt am {date}",
+      "linkOpened": "Link geöffnet: {count}, zuletzt am {date}",
+      "noneShown": "Niemand passt zu diesem Filter.",
+      "send": "Einladung senden ({count})",
+      "selected": "{count} von {total} ausgewählt",
+      "sending": "Wird gesendet…",
       "confirm": "Ja, senden",
       "cancel": "Abbrechen",
-      "notAllowed": "Nur ein Admin kann die Einladungen senden.",
-      "alreadyRunning": "Die Einladungen werden bereits verschickt.",
-      "nobody": "Niemand einzuladen: Kein Nutzer hat eine Adresse mit aktivierten Einladungen."
+      "confirmQuestion": "Die Rewind-Einladung an diese {count} Nutzer senden? Sie geht über den Mailserver raus.",
+      "confirmQuestionTest": "Die Rewind-Einladung an diese {count} Nutzer senden? Sie geht über den Testserver raus."
     },
     "InviteLink": {
       "label": "Einladungslink",
@@ -41,17 +69,6 @@
       "cancel": "Abbrechen",
       "done": "Die Einladungen {year} sind als nicht gesendet markiert.",
       "notAllowed": "Das kann nur ein Admin."
-    },
-    "Reminder": {
-      "button": "Einladung an Nutzer ohne Wiedergabe senden",
-      "checking": "Prüfe…",
-      "confirmQuestion": "Die Rewind-Einladung an diese {count} Nutzer senden, die in dieser Ausgabe nichts abgespielt haben? Sie geht über den Mailserver raus.",
-      "confirmQuestionTest": "Die Rewind-Einladung an diese {count} Nutzer senden, die in dieser Ausgabe nichts abgespielt haben? Sie geht über den Testserver raus.",
-      "confirm": "Ja, Einladung senden",
-      "cancel": "Abbrechen",
-      "nobody": "Niemand zum Senden: Alle eingeladenen Nutzer haben Wiedergaben.",
-      "done": "Einladung an {sent} Nutzer gesendet, {failed} fehlgeschlagen.",
-      "notAllowed": "Nur ein Admin kann die Einladung senden."
     },
     "Activity": {
       "title": "E-Mail-Aktivität",

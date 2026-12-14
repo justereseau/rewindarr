@@ -1,13 +1,41 @@
 {
   "Fork": {
-    "SendRewindNow": {
-      "sendNow": "Send now",
-      "confirmQuestion": "Send the Rewind invites to every invited user now? They won't go out again on the release day.",
+    "RewindPicker": {
+      "alreadyRunning": "The invites are already going out.",
+      "notAllowed": "Only an admin can send the invites.",
+      "nobody": "Nobody to invite: none of the chosen users is invited with an address.",
+      "nobodyInvited": "No user is invited with an address, so there is nobody to send to.",
+      "loading": "Reading the users…",
+      "usersError": "Couldn't read the users.",
+      "edition": "Invite of the {year} edition, as the mail server received it.",
+      "noRecordHint": "“No record” also covers an invite sent before sends were recorded, or through the test server.",
+      "selectLabel": "Select",
+      "mode": {
+        "notReceived": "Not received",
+        "received": "Received",
+        "skipped": "Skipped (no plays)",
+        "all": "All",
+        "none": "None"
+      },
+      "playsLabel": "Plays",
+      "plays": {
+        "all": "All",
+        "noPlays": "No plays",
+        "hasPlays": "Has plays"
+      },
+      "checking": "Checking plays…",
+      "received": "Received {date}",
+      "noRecord": "No record",
+      "emailOpened": "Email opened: {count}, last {date}",
+      "linkOpened": "Link opened: {count}, last {date}",
+      "noneShown": "Nobody matches this filter.",
+      "send": "Send the invite ({count})",
+      "selected": "{count} of {total} selected",
+      "sending": "Sending…",
       "confirm": "Yes, send",
       "cancel": "Cancel",
-      "notAllowed": "Only an admin can send the invites.",
-      "alreadyRunning": "The invites are already going out.",
-      "nobody": "Nobody to invite: no user has an address with the invites on."
+      "confirmQuestion": "Send the Rewind invite to these {count} users? It goes out through the mail server.",
+      "confirmQuestionTest": "Send the Rewind invite to these {count} users? It goes out through the test server."
     },
     "InviteLink": {
       "label": "Invite link",
@@ -41,17 +69,6 @@
       "cancel": "Cancel",
       "done": "The {year} invites are marked as not sent.",
       "notAllowed": "Only an admin can do this."
-    },
-    "Reminder": {
-      "button": "Send the invite to users with no plays",
-      "checking": "Checking…",
-      "confirmQuestion": "Send the Rewind invite to these {count} users, who played nothing this edition? It goes out through the mail server.",
-      "confirmQuestionTest": "Send the Rewind invite to these {count} users, who played nothing this edition? It goes out through the test server.",
-      "confirm": "Yes, send the invite",
-      "cancel": "Cancel",
-      "nobody": "Nobody to send to: every invited user has plays.",
-      "done": "Invite sent to {sent} users, {failed} failed.",
-      "notAllowed": "Only an admin can send the invite."
     },
     "Activity": {
       "title": "Email activity",

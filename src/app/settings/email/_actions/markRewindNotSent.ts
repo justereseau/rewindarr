@@ -19,7 +19,7 @@ const globalForRewindEmails = globalThis as typeof globalThis & {
 
 export async function markRewindNotSent(): Promise<SendActionResult> {
   const t = await getTranslations('Fork.MarkNotSent')
-  const tSend = await getTranslations('Fork.SendRewindNow')
+  const tSend = await getTranslations('Fork.RewindPicker')
   const tSettings = await getTranslations('Settings')
 
   if (!(await canManageEmail())) {

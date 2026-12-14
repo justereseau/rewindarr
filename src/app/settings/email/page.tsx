@@ -6,6 +6,8 @@ import { EmailRecipient, getEmailRecipients } from '@/utils/emailRecipients'
 import getSettings from '@/utils/getSettings'
 import { isMailServerSet, maskMailPassword } from '@/utils/mailer'
 import { readNewsletterState } from '@/utils/newsletter'
+import type { PickerUser } from '@/utils/rewindPicker'
+import { getInviteEditionYear, readPickerUsers } from '@/utils/rewindPickerData'
 import { readRewindEmailsState } from '@/utils/rewindRelease'
 import {
   canSendReleaseEmails,
@@ -38,6 +40,17 @@ async function readRecipients(): Promise<EmailRecipient[] | null> {
   }
 }
 
+// Fork
+async function readPicker(year: number): Promise<PickerUser[] | null> {
+  try {
+    return await readPickerUsers(getSettings(), year)
+  } catch (error) {
+    console.error('[EMAIL] - Error reading the users to invite!', error)
+
+    return null
+  }
+}
+
 async function getInviteStatus(): Promise<InviteStatus> {
   const settings = getSettings()
   const { handledYear, lastRun } = await readRewindEmailsState()
@@ -62,6 +75,7 @@ async function getInviteStatus(): Promise<InviteStatus> {
         ? handledYear
         : null,
     isTestServer: isTestServerOn(settings.email),
+    editionYear: await getInviteEditionYear(settings),
   }
 }
 
@@ -77,15 +91,21 @@ export default async function EmailSettingsPage() {
     inviteUnsubscribed: _inviteUnsubscribed,
     ...email
   } = maskMailPassword(settings.email)
+  const invite = await getInviteStatus()
 
   return (
     <EmailSettingsForm
       settings={email}
       // Not waited for, so the form shows while they're read
       recipients={readRecipients()}
+      pickerUsers={
+        invite.canInvite
+          ? readPicker(invite.editionYear)
+          : Promise.resolve(null)
+      }
       siteUrl={getSiteUrl() ?? ''}
       isOthersShown={canShowOthers(settings)}
-      invite={await getInviteStatus()}
+      invite={invite}
       lastRun={lastRun}
       adminAddress={session?.user.email ?? ''}
       adminId={session?.user.id ?? ''}

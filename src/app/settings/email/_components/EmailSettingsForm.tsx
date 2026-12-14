@@ -13,6 +13,7 @@ import type { EmailRecipient } from '@/utils/emailRecipients'
 import { getLocaleName } from '@/utils/localeName'
 import type { NewsletterRun } from '@/utils/newsletter'
 import { getNextSendTime, MAX_MONTH_DAY } from '@/utils/newsletterSchedule'
+import type { PickerUser } from '@/utils/rewindPicker'
 import type { RewindEmailsRun } from '@/utils/rewindRelease'
 import { useFormatter, useTranslations } from 'next-intl'
 import Link from 'next/link'
@@ -26,8 +27,7 @@ import EmailTest from './EmailTest'
 import EmailTryIt from './EmailTryIt'
 import EmailUsers from './EmailUsers'
 import MarkRewindNotSent from './MarkRewindNotSent'
-import SendRewindNow from './SendRewindNow'
-import SendRewindReminder from './SendRewindReminder'
+import SendRewindPicker from './SendRewindPicker'
 
 export type EmailFormSettings = Omit<
   EmailSettings,
@@ -48,12 +48,16 @@ export type InviteStatus = {
   sentYear: number | null
   // Fork: whether the emails go to the test server
   isTestServer: boolean
+  // Fork: the edition the invites sent from the settings are for
+  editionYear: number
 }
 
 type Props = {
   // With the password masked
   settings: EmailFormSettings
   recipients: Promise<EmailRecipient[] | null>
+  // Fork: the invited users with what each did with the edition's invite
+  pickerUsers: Promise<PickerUser[] | null>
   // The address set for the app, which the emails use unless another is set
   siteUrl: string
   // Off when users see only their own stats, which leaves out the server's
@@ -88,6 +92,7 @@ function getOrigin() {
 export default function EmailSettingsForm({
   settings,
   recipients,
+  pickerUsers,
   siteUrl,
   isOthersShown,
   invite,
@@ -629,17 +634,16 @@ export default function EmailSettingsForm({
                 <small>{tFork('description')}</small>
               </span>
             </label>
-            {/* Fork: a preview, and the invites sent now rather than on the
-                release day */}
+            {/* Fork: a preview, and the invites sent now to the users picked
+                rather than on the release day */}
             <div className='grid gap-4 sm:pl-50'>
-              <SendRewindNow
+              <SendRewindPicker
+                users={pickerUsers}
+                year={invite.editionYear}
                 previewHref={`/api/settings/email-preview?${new URLSearchParams({ type: 'rewind', userId: adminId })}`}
                 isDisabled={!invite.isMailServerSet}
-              />
-              {/* Fork: a reminder to those who played nothing */}
-              <SendRewindReminder
-                isDisabled={!invite.isMailServerSet}
                 isTestServer={invite.isTestServer}
+                timeZone={timeZone}
               />
               {/* Fork: the edition's send marked as not done */}
               {invite.sentYear !== null && (

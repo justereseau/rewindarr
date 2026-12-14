@@ -1,13 +1,41 @@
 {
   "Fork": {
-    "SendRewindNow": {
-      "sendNow": "Envoyer maintenant",
-      "confirmQuestion": "Envoyer maintenant les invitations Rewind à tous les utilisateurs invités ? Elles ne repartiront pas le jour de la sortie.",
+    "RewindPicker": {
+      "alreadyRunning": "Les invitations sont déjà en cours d'envoi.",
+      "notAllowed": "Seul un admin peut envoyer les invitations.",
+      "nobody": "Personne à inviter : aucun des utilisateurs choisis n'est invité avec une adresse.",
+      "nobodyInvited": "Aucun utilisateur n'est invité avec une adresse : personne à qui envoyer.",
+      "loading": "Lecture des utilisateurs…",
+      "usersError": "Impossible de lire les utilisateurs.",
+      "edition": "Invitation de l'édition {year}, telle que le serveur de messagerie l'a reçue.",
+      "noRecordHint": "« Aucune trace » couvre aussi une invitation envoyée avant l'enregistrement des envois, ou par le serveur de test.",
+      "selectLabel": "Sélectionner",
+      "mode": {
+        "notReceived": "Ne l'ont pas reçue",
+        "received": "L'ont reçue",
+        "skipped": "Ignorés (sans lecture)",
+        "all": "Tous",
+        "none": "Aucun"
+      },
+      "playsLabel": "Lectures",
+      "plays": {
+        "all": "Tous",
+        "noPlays": "Sans lecture",
+        "hasPlays": "Avec lectures"
+      },
+      "checking": "Vérification des lectures…",
+      "received": "Reçue le {date}",
+      "noRecord": "Aucune trace",
+      "emailOpened": "E-mail ouvert : {count}, dernier le {date}",
+      "linkOpened": "Lien ouvert : {count}, dernier le {date}",
+      "noneShown": "Personne ne correspond à ce filtre.",
+      "send": "Envoyer l'invitation ({count})",
+      "selected": "{count} sélectionné(s) sur {total}",
+      "sending": "Envoi…",
       "confirm": "Oui, envoyer",
       "cancel": "Annuler",
-      "notAllowed": "Seul un admin peut envoyer les invitations.",
-      "alreadyRunning": "Les invitations sont déjà en cours d'envoi.",
-      "nobody": "Personne à inviter : aucun utilisateur n'a d'adresse avec les invitations activées."
+      "confirmQuestion": "Envoyer l'invitation Rewind à ces {count} utilisateurs ? Elle part par le serveur de messagerie.",
+      "confirmQuestionTest": "Envoyer l'invitation Rewind à ces {count} utilisateurs ? Elle part par le serveur de test."
     },
     "InviteLink": {
       "label": "Lien de l'invitation",
@@ -41,17 +69,6 @@
       "cancel": "Annuler",
       "done": "Les invitations {year} sont marquées comme non envoyées.",
       "notAllowed": "Seul un admin peut faire ça."
-    },
-    "Reminder": {
-      "button": "Envoyer l'invitation aux utilisateurs sans lecture",
-      "checking": "Vérification…",
-      "confirmQuestion": "Envoyer l'invitation Rewind à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Elle part par le serveur de messagerie.",
-      "confirmQuestionTest": "Envoyer l'invitation Rewind à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Elle part par le serveur de test.",
-      "confirm": "Oui, envoyer l'invitation",
-      "cancel": "Annuler",
-      "nobody": "Personne à qui envoyer : tous les utilisateurs invités ont des lectures.",
-      "done": "Invitation envoyée à {sent} utilisateurs, {failed} en échec.",
-      "notAllowed": "Seul un admin peut envoyer l'invitation."
     },
     "Activity": {
       "title": "Activité des courriels",

@@ -1,6 +1,8 @@
 'use server'
 
-// Fork: sends the Rewind invites now, rather than waiting for the release day
+// Fork: sends the Rewind invite now to the users picked in the settings,
+// rather than to everyone on the release day. The run is recorded like the
+// release day's, so an edition that reached someone isn't sent again then.
 
 import { canManageEmail } from '@/lib/access'
 import { getEmailIntl } from '@/utils/emailIntl'
@@ -9,6 +11,7 @@ import { SendOutcome, sendRewindEmails } from '@/utils/emailSend'
 import getSettings from '@/utils/getSettings'
 import { isMailServerSet } from '@/utils/mailer'
 import { getLatestEditionYear } from '@/utils/rewindPeriod'
+import { pickInvitable } from '@/utils/rewindPicker'
 import { recordRewindEmailsRun, RewindEmailsRun } from '@/utils/rewindRelease'
 import { canSendReleaseEmails } from '@/utils/rewindReleaseSchedule'
 import { getActiveMailServer } from '@/utils/testMailServer'
@@ -20,12 +23,13 @@ const globalForRewindEmails = globalThis as typeof globalThis & {
   rewindarrRewindEmails?: { isRunning: boolean }
 }
 
-// To the same users as on the release day: everyone with an address who
-// hasn't turned the invites off. The edition is the one Rewind shows now,
-// which is then not sent again on its release day.
-export async function sendRewindNow(): Promise<SendActionResult> {
+// Only to users who are invited and have an address, whoever is asked for. The
+// edition is the one Rewind shows now.
+export async function sendRewindToUsers(
+  userIds: string[],
+): Promise<SendActionResult> {
   const tEmail = await getTranslations('Settings.Email')
-  const t = await getTranslations('Fork.SendRewindNow')
+  const t = await getTranslations('Fork.RewindPicker')
 
   if (!(await canManageEmail())) {
     return { status: 'error', message: t('notAllowed') }
@@ -52,17 +56,18 @@ export async function sendRewindNow(): Promise<SendActionResult> {
   lock.isRunning = true
 
   try {
-    const userIds = (await getEmailRecipients(settings))
-      .filter(({ address, isInvited }) => address && isInvited)
-      .map(({ id }) => id)
+    const recipientIds = pickInvitable(
+      await getEmailRecipients(settings),
+      userIds,
+    ).map(({ id }) => id)
 
-    if (!userIds.length) {
+    if (!recipientIds.length) {
       return { status: 'error', message: t('nobody') }
     }
 
     const intl = await getEmailIntl(settings.email.locale)
     const year = getLatestEditionYear(settings, intl.timeZone)
-    const report = await sendRewindEmails(settings, userIds)
+    const report = await sendRewindEmails(settings, recipientIds)
     const at = new Date().toISOString()
 
     if (report.status === 'error') {
