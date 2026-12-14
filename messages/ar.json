@@ -288,6 +288,8 @@
       "excludedUsers": "المستخدمون المستبعدون",
       "outsideAccess": "السماح بالوصول الخارجي",
       "outsideAccessDescription": "السماح بالوصول دون تسجيل الدخول",
+      "plexAutoLogin": "فتح Plex تلقائيًا",
+      "plexAutoLoginDescription": "يوجّه الزوار غير المسجلين من الصفحة الرئيسية مباشرة إلى تسجيل الدخول عبر Plex",
       "anonymizeUsers": "إخفاء هوية المستخدمين",
       "analytics": "التحليلات"
     },

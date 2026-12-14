@@ -6,8 +6,11 @@ import Loader from '@/components/Loader'
 import usePlexAuth from '@/hooks/usePlexAuth'
 import { PublicSettings } from '@/types/settings'
 import { APP_NAME } from '@/utils/constants'
+import { hasAutoLoginAttempted, shouldAutoLogin } from '@/utils/plexAutoLogin'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
+import { useEffect } from 'react'
 import JellyfinLoginForm from './JellyfinLoginForm'
 import LoginWithPlexLabel from './LoginWithPlexLabel'
 import signOutInPlace from './signOutInPlace'
@@ -21,6 +24,7 @@ type Props = {
   hasRewind: boolean
   hasStats: boolean
   newRewindYear: number | null
+  isPlexAutoLoginActive: boolean
 }
 
 // Shown until there's something to browse: before logging in, or while an
@@ -32,14 +36,42 @@ export default function Home({
   hasRewind,
   hasStats,
   newRewindYear,
+  isPlexAutoLoginActive,
 }: Props) {
   const { isLoading, error, handleLogin } = usePlexAuth(siteUrl)
   const { data: session, status } = useSession()
   const isLoggedIn = status === 'authenticated'
   const t = useTranslations('Home')
   const tCommon = useTranslations('Common')
+  const hasPlexPinId = !!useSearchParams().get('plexPinId')
+  const mediaServerType = settings.connection.mediaServerType
+  const hasMissingSetting = !!missingSetting
+  const isSessionLoading = status === 'loading'
+  const canAutoLogin =
+    !hasPlexPinId &&
+    shouldAutoLogin({
+      isEnabled: isPlexAutoLoginActive,
+      mediaServerType,
+      isSessionLoading,
+      isLoggedIn,
+      hasMissingSetting,
+      hasPlexPinId,
+      hasError: !!error,
+      isLoading,
+      hasAttempted: false,
+    })
 
-  if (isLoading || status === 'loading') {
+  useEffect(() => {
+    // Read here, as storage only exists in the browser. Not after a return
+    // from the back button, which restores the page without running this.
+    if (canAutoLogin && !hasAutoLoginAttempted()) {
+      handleLogin()
+    }
+    // handleLogin changes on every render and only has to run once
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [canAutoLogin])
+
+  if (isLoading || isSessionLoading) {
     return <Loader />
   }
 

@@ -288,6 +288,8 @@
       "excludedUsers": "Виключені користувачі",
       "outsideAccess": "Дозволити зовнішній доступ",
       "outsideAccessDescription": "Дозволити доступ без входу",
+      "plexAutoLogin": "Відкривати Plex автоматично",
+      "plexAutoLoginDescription": "Перенаправляє невходжених відвідувачів із головної сторінки одразу на вхід через Plex",
       "anonymizeUsers": "Приховувати імена користувачів",
       "analytics": "Аналітика"
     },

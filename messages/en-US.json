@@ -288,6 +288,8 @@
       "excludedUsers": "Excluded users",
       "outsideAccess": "Allow outside access",
       "outsideAccessDescription": "Allow access without signing in",
+      "plexAutoLogin": "Open Plex automatically",
+      "plexAutoLoginDescription": "Sends visitors who aren't signed in straight to the Plex sign-in from the home page",
       "anonymizeUsers": "Anonymize users",
       "analytics": "Analytics"
     },

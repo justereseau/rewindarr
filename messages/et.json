@@ -288,6 +288,8 @@
       "excludedUsers": "Välistatud kasutajad",
       "outsideAccess": "Luba väline ligipääs",
       "outsideAccessDescription": "Luba ligipääs ilma sisse logimata",
+      "plexAutoLogin": "Ava Plex automaatselt",
+      "plexAutoLoginDescription": "Suunab sisse logimata külastajad avalehelt otse Plexi sisselogimisele",
       "anonymizeUsers": "Anonümiseeri kasutajad",
       "analytics": "Analüütika"
     },

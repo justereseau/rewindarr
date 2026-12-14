@@ -380,6 +380,18 @@ export default function GeneralSettingsForm({
               </span>
             </Switch>
             <Switch
+              key={`plex-auto-login-${generalSettings.isPlexAutoLoginActive}`}
+              className='switch items-start'
+              name='isPlexAutoLoginActive'
+              defaultSelected={generalSettings.isPlexAutoLoginActive}
+            >
+              <div className='indicator'></div>
+              <span className='label'>
+                <span className='label-wrapper'>{t('plexAutoLogin')}</span>
+                <small>{t('plexAutoLoginDescription')}</small>
+              </span>
+            </Switch>
+            <Switch
               key={`anonymized-${generalSettings.isAnonymized}`}
               className='switch'
               name='isAnonymized'
