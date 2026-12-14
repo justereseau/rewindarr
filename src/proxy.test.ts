@@ -14,6 +14,8 @@ import {
 import { getServerUser } from './utils/statsSource'
 
 vi.mock('./utils/getSettings', () => ({ default: vi.fn() }))
+// Fork: a shared link's open is recorded in a file, which tests don't write
+vi.mock('./utils/emailActivity', () => ({ recordActivity: vi.fn() }))
 vi.mock('./utils/statsSource', () => ({
   checkPlexOwner: vi.fn(),
   getServerUser: vi.fn(),

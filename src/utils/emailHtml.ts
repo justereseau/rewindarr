@@ -102,6 +102,8 @@ type LayoutProps = {
   logoUrl: string | null
   content: Html
   footer?: Html
+  // Fork: a 1x1 picture whose load tells the email was opened
+  trackingPixelUrl?: string
 }
 
 export function renderLayout({
@@ -112,6 +114,7 @@ export function renderLayout({
   logoUrl,
   content,
   footer,
+  trackingPixelUrl,
 }: LayoutProps): string {
   // Keeps the inbox preview from going on into the email's text
   const previewFiller = '&#847;&zwnj;&nbsp;'.repeat(60)
@@ -247,6 +250,16 @@ export function renderLayout({
           </td>
         </tr>
       </table>
+      ${
+        trackingPixelUrl &&
+        html`<img
+          src="${safeUrl(trackingPixelUrl)}"
+          width="1"
+          height="1"
+          alt=""
+          style="display: block; width: 1px; height: 1px; border: 0;"
+        />`
+      }
     </body>
   </html>`}`
 }
@@ -654,6 +667,8 @@ export type EmailDocument = {
   footerButton?: { href: string; label: string }
   footer?: string
   footerLink?: { href: string; label: string }
+  // Fork
+  trackingPixelUrl?: string
 }
 
 function blockToHtml(block: EmailBlock): Html {
@@ -801,6 +816,7 @@ export function renderEmail(document: EmailDocument): {
         panel(renderBlocks(blocks)),
       )}`,
       footer,
+      trackingPixelUrl: document.trackingPixelUrl,
     }),
     text: [
       document.serverName,

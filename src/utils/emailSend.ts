@@ -1,5 +1,6 @@
 import { Settings } from '@/types/settings'
 import { Library, PlayPeriod } from '@/types/statsSource'
+import { ActivityEmail, recordActivity } from './emailActivity'
 import {
   BuiltEmail,
   buildNewsletter,
@@ -77,6 +78,8 @@ async function buildAndSend(
   // Fork: nothing goes out, and the ready ones count as sent, to tell who
   // would get one
   isDryRun = false,
+  // Fork: what a send records, for each user it was tried for
+  activity?: { email: ActivityEmail; year?: number | null },
 ): Promise<SendOutcome[]> {
   const built: { recipient: EmailRecipient; result: BuiltEmail }[] = []
 
@@ -100,7 +103,7 @@ async function buildAndSend(
 
   let sentIndex = 0
 
-  return built.map(({ recipient, result }) => {
+  const outcomes = built.map(({ recipient, result }): SendOutcome => {
     const base = { userId: recipient.id, name: recipient.name }
 
     if (result.status === 'skipped') {
@@ -113,6 +116,23 @@ async function buildAndSend(
       ? { ...base, status: 'sent' }
       : { ...base, status: 'failed', reason: sent.error }
   })
+
+  if (!isDryRun && activity) {
+    for (const outcome of outcomes) {
+      if (outcome.status !== 'skipped') {
+        await recordActivity({
+          kind: outcome.status,
+          userId: outcome.userId,
+          email: activity.email,
+          year: activity.year,
+          isTestServer: isTestServerOn(settings.email),
+          error: outcome.status === 'failed' ? outcome.reason : undefined,
+        })
+      }
+    }
+  }
+
+  return outcomes
 }
 
 async function run(
@@ -193,6 +213,7 @@ export async function sendRewindEmails(
           { inactiveOnly: options.inactiveOnly },
         ),
       options.isDryRun,
+      { email: 'invite', year: period.year },
     )
   })
 }
@@ -214,16 +235,21 @@ export async function sendNewsletter(
         )
     const server = await getServerRecap(settings, libraries, period)
 
-    return buildAndSend(settings, recipients, (recipient) =>
-      buildNewsletter(
-        settings,
-        intl,
-        recipient,
-        appUrl,
-        libraries,
-        period,
-        server,
-      ),
+    return buildAndSend(
+      settings,
+      recipients,
+      (recipient) =>
+        buildNewsletter(
+          settings,
+          intl,
+          recipient,
+          appUrl,
+          libraries,
+          period,
+          server,
+        ),
+      false,
+      { email: 'newsletter' },
     )
   })
 }

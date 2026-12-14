@@ -2,6 +2,7 @@
 
 import { canManageEmail } from '@/lib/access'
 import { authOptions } from '@/lib/auth'
+import { recordActivity } from '@/utils/emailActivity'
 import { buildTestEmail } from '@/utils/emailContent'
 import { getEmailIntl } from '@/utils/emailIntl'
 import { isEmailAddress } from '@/utils/emailRecipients'
@@ -64,6 +65,14 @@ export async function sendTestEmail(
 
   const intl = await getEmailIntl(settings.email.locale)
   const result = await sendEmail(server, buildTestEmail(settings, intl, to))
+
+  // Fork: for no user
+  await recordActivity({
+    kind: result.status === 'sent' ? 'sent' : 'failed',
+    userId: '',
+    email: 'test',
+    error: result.status === 'failed' ? result.error : undefined,
+  })
 
   return result.status === 'sent'
     ? { status: 'success', message: t('testSent', { address: to }) }

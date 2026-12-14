@@ -80,6 +80,10 @@ export type GeneralSettings = {
   // Sends a signed-out visitor to Plex from the home page by itself
   isPlexAutoLoginActive: boolean
   isAnonymized: boolean
+  // Fork: the request header a proxy passes the visitor's address in, such as
+  // `cf-connecting-ip`. Empty reads none, which the proxy's own address would
+  // stand in for.
+  clientIpHeader: string
   complete: boolean
 }
 
@@ -209,6 +213,9 @@ export type EmailSettings = {
   // Fork: Seerr's address for the readers, which the emails remind them of.
   // Empty leaves the reminder out.
   seerrPublicUrl: string
+  // Fork: addresses whose opens of the emails and their links don't count,
+  // such as the admin's own
+  ignoredIps: string[]
   // Fork: while on, the emails go to the test server, in the clear and
   // without a login, instead of the mail server
   isTestServerActive: boolean

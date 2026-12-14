@@ -101,6 +101,7 @@ export default function EmailSettingsForm({
   const tCommon = useTranslations('Common')
   const tFork = useTranslations('Fork.InviteLink')
   const tSeerr = useTranslations('Fork.SeerrReminder')
+  const tActivity = useTranslations('Fork.Activity')
   const tTest = useTranslations('Fork.TestServer')
   const format = useFormatter()
   const initialState: EmailFormState = {
@@ -345,6 +346,29 @@ export default function EmailSettingsForm({
             <small>{tSeerr('description')}</small>
           </span>
         </label>
+        {/* Fork: the activity of the emails, and the addresses it leaves out */}
+        <label className='input-wrapper'>
+          <input
+            key={`ignored-ips-${emailSettings.ignoredIps.join(',')}`}
+            type='text'
+            className='input'
+            name='ignoredIps'
+            placeholder='203.0.113.7, 2001:db8::1'
+            defaultValue={emailSettings.ignoredIps.join(', ')}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{tActivity('ignoredIps')}</span>
+            <small>{tActivity('ignoredIpsDescription')}</small>
+          </span>
+        </label>
+        <div className='sm:pl-50'>
+          <Link
+            href='/settings/email/activity'
+            className='link-light text-neutral-200 underline underline-offset-2'
+          >
+            {tActivity('open')}
+          </Link>
+        </div>
       </section>
       <section className='group-settings group'>
         <h2 className='heading-settings'>{t('newsletter')}</h2>

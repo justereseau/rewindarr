@@ -21,6 +21,7 @@ import { isSameSchedule, MAX_MONTH_DAY } from '@/utils/newsletterSchedule'
 import { passOverReleasedRewind } from '@/utils/rewindRelease'
 import { canSendReleaseEmails } from '@/utils/rewindReleaseSchedule'
 import { REWIND_SHARE_PATHNAMES } from '@/utils/rewindShare'
+import { isIP } from 'net'
 import { getTranslations } from 'next-intl/server'
 import { z } from 'zod'
 import updateSettings from '../../_actions/updateSettings'
@@ -155,6 +156,11 @@ async function validateAndSave(
         message: (await getTranslations('Fork.SeerrReminder'))('urlError'),
       })
       .optional(),
+    ignoredIps: z.array(
+      z.string().refine((value) => isIP(value) !== 0, {
+        message: (await getTranslations('Fork.Activity'))('ignoredIpsError'),
+      }),
+    ),
     isTestServerActive: z.boolean(),
     testServerHost: z.string(),
     testServerPort: z

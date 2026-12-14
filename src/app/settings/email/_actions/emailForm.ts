@@ -158,6 +158,9 @@ export function readEmailForm(
 
   // Fork
   data.seerrPublicUrl = normalizeUrl(readText(formData, 'seerrPublicUrl'))
+  data.ignoredIps = readText(formData, 'ignoredIps')
+    .split(/[\s,;]+/)
+    .filter(Boolean)
   data.isTestServerActive = formData.get('isTestServerActive') === 'on'
   data.testServerHost = readText(formData, 'testServerHost')
   data.testServerPort = Number(readText(formData, 'testServerPort'))

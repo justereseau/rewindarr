@@ -52,6 +52,37 @@
       "nobody": "Nie ma komu wysłać: wszyscy zaproszeni użytkownicy mają odtworzenia.",
       "done": "Zaproszenie wysłano do {sent} użytkowników, {failed} nieudanych.",
       "notAllowed": "Tylko administrator może wysłać zaproszenie."
+    },
+    "Activity": {
+      "title": "Aktywność e-maili",
+      "back": "Wróć do ustawień e-maili",
+      "open": "Zobacz aktywność e-maili",
+      "description": "Kiedy wyszedł każdy e-mail i kiedy otwarto jego obrazek lub link do Rewind. Otwarcia z ignorowanych adresów są pomijane. Aplikacja pocztowa, która sama ładuje obrazki, może policzyć otwarcie, które się nie odbyło, a taka, która je blokuje, nie policzy żadnego.",
+      "perUser": "Według użytkownika",
+      "user": "Użytkownik",
+      "invite": "Zaproszenie {year} wysłane",
+      "emailOpened": "E-mail otwarty",
+      "linkOpened": "Link otwarty",
+      "never": "Nigdy",
+      "empty": "Nic jeszcze nie zapisano.",
+      "latest": "Ostatnie {count} zdarzeń",
+      "when": "Kiedy",
+      "event": "Zdarzenie",
+      "ip": "Adres",
+      "ignoredIps": "Adresy do ignorowania",
+      "ignoredIpsDescription": "Otwarcia z tych adresów, na przykład twojego, są pomijane w aktywności. Oddziel je przecinkami.",
+      "ignoredIpsError": "Jeden z adresów nie jest prawidłowym adresem IP",
+      "kinds": {
+        "sent": "Wysłano",
+        "failed": "Niepowodzenie",
+        "email-opened": "E-mail otwarty",
+        "link-opened": "Link otwarty"
+      },
+      "emails": {
+        "invite": "zaproszenie",
+        "newsletter": "newsletter",
+        "test": "test"
+      }
     }
   }
 }
