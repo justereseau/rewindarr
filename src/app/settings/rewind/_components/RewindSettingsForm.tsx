@@ -112,6 +112,7 @@ export default function RewindSettingsForm({
     settings.rewind.isAdminOnly,
   )
   const t = useTranslations('Settings.Rewind')
+  const tProgress = useTranslations('Fork.Progress')
   const tCommon = useTranslations('Common')
   const tNav = useTranslations('Settings.Nav')
   const format = useFormatter()
@@ -349,6 +350,15 @@ export default function RewindSettingsForm({
               {shareUsers && <RewindShareLinks users={shareUsers} />}
             </section>
           )}
+          {/* Fork: how far each user has read their Rewind */}
+          <div className='sm:pl-50'>
+            <Link
+              href='/settings/rewind/progress'
+              className='link-light text-neutral-200 underline underline-offset-2'
+            >
+              {tProgress('open')}
+            </Link>
+          </div>
         </>
       )}
     </SettingsForm>

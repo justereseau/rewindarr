@@ -104,6 +104,23 @@
     "ClientIp": {
       "label": "Intestazione con l'indirizzo del visitatore",
       "description": "L'intestazione in cui un proxy passa l'indirizzo del visitatore (Cloudflare: CF-Connecting-IP), aggiunto alle tracce delle richieste come http.client_ip. Lasciala vuota per non leggerne nessuna. Impostala solo dietro un proxy fidato: chi raggiunge direttamente l'app può falsificare l'intestazione."
+    },
+    "Progress": {
+      "title": "Avanzamento di lettura del Rewind",
+      "back": "Torna alle impostazioni del Rewind",
+      "open": "Vedi fin dove gli utenti hanno letto il loro Rewind",
+      "description": "Fin dove ogni utente ha letto il proprio Rewind: la slide più lontana raggiunta e se ha raggiunto l'ultima. Un Rewind aperto con un link condiviso, o da un admin per un altro utente, non viene contato.",
+      "edition": "Edizione {year}",
+      "rolling": "Periodi fino a oggi",
+      "user": "Utente",
+      "slides": "Slide viste",
+      "status": "Stato",
+      "firstVisit": "Prima visita",
+      "lastVisit": "Ultima visita",
+      "slidesOf": "{slide} di {total}",
+      "completed": "Completato",
+      "inProgress": "In lettura",
+      "empty": "Nessuno ha ancora aperto il proprio Rewind."
     }
   }
 }

@@ -98,6 +98,8 @@ type Props = {
   // Read while the welcome shows, the total first
   totals: Promise<RewindTotals>
   rewind: Promise<RewindData>
+  // Fork: the edition to report the viewer's reading progress for
+  progressPeriod?: string
 }
 
 export default function RewindStories({
@@ -107,6 +109,7 @@ export default function RewindStories({
   track,
   totals: totalsRequest,
   rewind: rewindRequest,
+  progressPeriod,
 }: Props) {
   const totals = usePromiseValue(totalsRequest)
   const rewind = usePromiseValue(rewindRequest)
@@ -143,6 +146,7 @@ export default function RewindStories({
         stories={stories}
         isAutoplayDefault={settings.rewind.isAutoplayActive}
         autoplaySpeed={settings.rewind.autoplaySpeed}
+        progressPeriod={progressPeriod}
       />
     </>
   )

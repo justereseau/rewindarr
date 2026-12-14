@@ -104,6 +104,23 @@
     "ClientIp": {
       "label": "En-tête de l'adresse du visiteur",
       "description": "L'en-tête dans lequel un proxy transmet l'adresse du visiteur (Cloudflare : CF-Connecting-IP), ajoutée aux traces des requêtes sous http.client_ip. Laissez vide pour n'en lire aucun. À définir seulement derrière un proxy de confiance : quiconque accède directement à l'application peut falsifier l'en-tête."
+    },
+    "Progress": {
+      "title": "Progression de lecture du Rewind",
+      "back": "Retour aux paramètres du Rewind",
+      "open": "Voir jusqu'où les utilisateurs ont lu leur Rewind",
+      "description": "Jusqu'où chaque utilisateur a lu son propre Rewind : la diapositive la plus éloignée atteinte, et s'il a atteint la dernière. Un Rewind ouvert par un lien partagé, ou par un admin pour quelqu'un d'autre, n'est pas compté.",
+      "edition": "Édition {year}",
+      "rolling": "Périodes jusqu'à aujourd'hui",
+      "user": "Utilisateur",
+      "slides": "Diapositives vues",
+      "status": "Statut",
+      "firstVisit": "Première visite",
+      "lastVisit": "Dernière visite",
+      "slidesOf": "{slide} sur {total}",
+      "completed": "Terminé",
+      "inProgress": "En lecture",
+      "empty": "Personne n'a encore ouvert son Rewind."
     }
   }
 }
