@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.31.0](https://github.com/justereseau/rewindarr/compare/v5.30.0...v5.31.0) (2026-12-14)
+
+
+### Features
+
+* **rewind:** track how far each user has read their Rewind ([#38](https://github.com/justereseau/rewindarr/issues/38)) ([ac3bdc8](https://github.com/justereseau/rewindarr/commit/ac3bdc847bec91e2befbce4d3c2faca52bc945e4))
+
 ## [5.30.0](https://github.com/justereseau/rewindarr/compare/v5.29.0...v5.30.0) (2026-12-14)
 
 
