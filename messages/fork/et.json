@@ -1,13 +1,41 @@
 {
   "Fork": {
-    "SendRewindNow": {
-      "sendNow": "Saada kohe",
-      "confirmQuestion": "Kas saata Rewindi kutsed kohe kõigile kutsutud kasutajatele? Avaldamise päeval neid enam uuesti ei saadeta.",
+    "RewindPicker": {
+      "alreadyRunning": "Kutseid juba saadetakse.",
+      "notAllowed": "Kutseid saab saata ainult administraator.",
+      "nobody": "Pole kedagi kutsuda: ükski valitud kasutaja pole aadressiga kutsutud.",
+      "nobodyInvited": "Ühtegi kasutajat pole aadressiga kutsutud, seega pole kellele saata.",
+      "loading": "Kasutajaid loetakse…",
+      "usersError": "Kasutajaid ei õnnestunud lugeda.",
+      "edition": "{year}. aasta väljaande kutse, nagu postiserver selle sai.",
+      "noRecordHint": "„Kirjet pole“ hõlmab ka kutset, mis saadeti enne saatmiste salvestamist või testserveri kaudu.",
+      "selectLabel": "Vali",
+      "mode": {
+        "notReceived": "Pole saanud",
+        "received": "On saanud",
+        "skipped": "Vahele jäetud (esitusteta)",
+        "all": "Kõik",
+        "none": "Mitte ühtegi"
+      },
+      "playsLabel": "Esitused",
+      "plays": {
+        "all": "Kõik",
+        "noPlays": "Esitusteta",
+        "hasPlays": "Esitustega"
+      },
+      "checking": "Esitusi kontrollitakse…",
+      "received": "Saadud {date}",
+      "noRecord": "Kirjet pole",
+      "emailOpened": "E-kiri avatud: {count}, viimati {date}",
+      "linkOpened": "Link avatud: {count}, viimati {date}",
+      "noneShown": "Keegi ei vasta sellele filtrile.",
+      "send": "Saada kutse ({count})",
+      "selected": "{count} / {total} valitud",
+      "sending": "Saadan…",
       "confirm": "Jah, saada",
       "cancel": "Tühista",
-      "notAllowed": "Kutseid saab saata ainult administraator.",
-      "alreadyRunning": "Kutseid juba saadetakse.",
-      "nobody": "Pole kedagi kutsuda: ühelgi kasutajal pole aadressi koos lubatud kutsetega."
+      "confirmQuestion": "Kas saata Rewindi kutse nendele {count} kasutajale? See läheb postiserveri kaudu.",
+      "confirmQuestionTest": "Kas saata Rewindi kutse nendele {count} kasutajale? See läheb testserveri kaudu."
     },
     "InviteLink": {
       "label": "Kutse link",
@@ -41,17 +69,6 @@
       "cancel": "Tühista",
       "done": "{year}. aasta kutsed on märgitud saatmata.",
       "notAllowed": "Seda saab teha ainult administraator."
-    },
-    "Reminder": {
-      "button": "Saada kutse kasutajatele, kes ei vaadanud midagi",
-      "checking": "Kontrollin…",
-      "confirmQuestion": "Kas saata Rewindi kutse nendele {count} kasutajale, kes selles väljaandes midagi ei esitanud? See läheb postiserveri kaudu.",
-      "confirmQuestionTest": "Kas saata Rewindi kutse nendele {count} kasutajale, kes selles väljaandes midagi ei esitanud? See läheb testserveri kaudu.",
-      "confirm": "Jah, saada kutse",
-      "cancel": "Tühista",
-      "nobody": "Pole kellele saata: kõigil kutsutud kasutajatel on esitusi.",
-      "done": "Kutse saadeti {sent} kasutajale, {failed} ebaõnnestus.",
-      "notAllowed": "Kutset saab saata ainult administraator."
     },
     "Activity": {
       "title": "E-kirjade tegevus",

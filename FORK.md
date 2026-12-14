@@ -24,8 +24,16 @@ its releases and adds:
   confirmation. The release day's send is then due again at the next check.
 - **Invite for users with no plays**: someone who played nothing in the
   edition gets the same Rewind invite as everyone, which reminds them of their
-  access, instead of being skipped. The email settings also send it to them
-  alone, after a confirmation that names who gets it.
+  access, instead of being skipped.
+- **Picking who gets the invite**: the email settings list the invited users
+  with an address, each with whether the latest edition's invite reached them
+  (and when), and how often they opened the email and its link. Quick buttons
+  pick those who didn't get it, those who did, those skipped for having no
+  plays, everyone or no one; a filter by plays (read the first time it's used)
+  keeps those with or without plays.
+  The send asks first, naming who gets it and whether it goes through the mail
+  server or the test server. It is recorded like the release day's, so the
+  edition isn't sent again then.
 - **Email activity**: every email carries a 1x1 tracking picture
   (`/api/email/open`, signed per user and kind of email, the settings' test
   email included). Sends, failures, opens of the picture and opens of a

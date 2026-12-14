@@ -1,13 +1,41 @@
 {
   "Fork": {
-    "SendRewindNow": {
-      "sendNow": "Wyślij teraz",
-      "confirmQuestion": "Wysłać teraz zaproszenia Rewind do wszystkich zaproszonych użytkowników? W dniu premiery nie zostaną wysłane ponownie.",
+    "RewindPicker": {
+      "alreadyRunning": "Zaproszenia są już wysyłane.",
+      "notAllowed": "Tylko administrator może wysłać zaproszenia.",
+      "nobody": "Nie ma kogo zaprosić: żaden z wybranych użytkowników nie jest zaproszony z adresem.",
+      "nobodyInvited": "Żaden użytkownik nie jest zaproszony z adresem, więc nie ma komu wysłać.",
+      "loading": "Odczytywanie użytkowników…",
+      "usersError": "Nie udało się odczytać użytkowników.",
+      "edition": "Zaproszenie do edycji {year}, tak jak odebrał je serwer poczty.",
+      "noRecordHint": "„Brak wpisu” obejmuje też zaproszenie wysłane, zanim zaczęto zapisywać wysyłki, lub przez serwer testowy.",
+      "selectLabel": "Wybierz",
+      "mode": {
+        "notReceived": "Nie dostali",
+        "received": "Dostali",
+        "skipped": "Pominięci (bez odtworzeń)",
+        "all": "Wszyscy",
+        "none": "Nikt"
+      },
+      "playsLabel": "Odtworzenia",
+      "plays": {
+        "all": "Wszyscy",
+        "noPlays": "Bez odtworzeń",
+        "hasPlays": "Z odtworzeniami"
+      },
+      "checking": "Sprawdzanie odtworzeń…",
+      "received": "Otrzymano {date}",
+      "noRecord": "Brak wpisu",
+      "emailOpened": "E-mail otwarty: {count}, ostatnio {date}",
+      "linkOpened": "Link otwarty: {count}, ostatnio {date}",
+      "noneShown": "Nikt nie pasuje do tego filtra.",
+      "send": "Wyślij zaproszenie ({count})",
+      "selected": "Wybrano {count} z {total}",
+      "sending": "Wysyłanie…",
       "confirm": "Tak, wyślij",
       "cancel": "Anuluj",
-      "notAllowed": "Tylko administrator może wysłać zaproszenia.",
-      "alreadyRunning": "Zaproszenia są już wysyłane.",
-      "nobody": "Nie ma kogo zaprosić: żaden użytkownik nie ma adresu z włączonymi zaproszeniami."
+      "confirmQuestion": "Wysłać zaproszenie do Rewind tym {count} użytkownikom? Wyjdzie przez serwer poczty.",
+      "confirmQuestionTest": "Wysłać zaproszenie do Rewind tym {count} użytkownikom? Wyjdzie przez serwer testowy."
     },
     "InviteLink": {
       "label": "Link zaproszenia",
@@ -41,17 +69,6 @@
       "cancel": "Anuluj",
       "done": "Zaproszenia {year} są oznaczone jako niewysłane.",
       "notAllowed": "Tylko administrator może to zrobić."
-    },
-    "Reminder": {
-      "button": "Wyślij zaproszenie użytkownikom bez odtworzeń",
-      "checking": "Sprawdzanie…",
-      "confirmQuestion": "Wysłać zaproszenie do Rewind tym {count} użytkownikom, którzy nic nie odtworzyli w tej edycji? Wyjdzie przez serwer poczty.",
-      "confirmQuestionTest": "Wysłać zaproszenie do Rewind tym {count} użytkownikom, którzy nic nie odtworzyli w tej edycji? Wyjdzie przez serwer testowy.",
-      "confirm": "Tak, wyślij zaproszenie",
-      "cancel": "Anuluj",
-      "nobody": "Nie ma komu wysłać: wszyscy zaproszeni użytkownicy mają odtworzenia.",
-      "done": "Zaproszenie wysłano do {sent} użytkowników, {failed} nieudanych.",
-      "notAllowed": "Tylko administrator może wysłać zaproszenie."
     },
     "Activity": {
       "title": "Aktywność e-maili",
