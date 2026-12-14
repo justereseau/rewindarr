@@ -41,6 +41,17 @@
       "cancel": "Cancelar",
       "done": "Las invitaciones de {year} están marcadas como no enviadas.",
       "notAllowed": "Solo un administrador puede hacerlo."
+    },
+    "Reminder": {
+      "button": "Enviar la invitación a usuarios sin reproducciones",
+      "checking": "Comprobando…",
+      "confirmQuestion": "¿Enviar la invitación de Rewind a estos {count} usuarios, que no reprodujeron nada en esta edición? Sale por el servidor de correo.",
+      "confirmQuestionTest": "¿Enviar la invitación de Rewind a estos {count} usuarios, que no reprodujeron nada en esta edición? Sale por el servidor de prueba.",
+      "confirm": "Sí, enviar la invitación",
+      "cancel": "Cancelar",
+      "nobody": "Nadie a quien enviar: todos los usuarios invitados tienen reproducciones.",
+      "done": "Invitación enviada a {sent} usuarios, {failed} con error.",
+      "notAllowed": "Solo un administrador puede enviar la invitación."
     }
   }
 }

@@ -41,6 +41,17 @@
       "cancel": "Annuler",
       "done": "Les invitations {year} sont marquées comme non envoyées.",
       "notAllowed": "Seul un admin peut faire ça."
+    },
+    "Reminder": {
+      "button": "Envoyer l'invitation aux utilisateurs sans lecture",
+      "checking": "Vérification…",
+      "confirmQuestion": "Envoyer l'invitation Rewind à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Elle part par le serveur de messagerie.",
+      "confirmQuestionTest": "Envoyer l'invitation Rewind à ces {count} utilisateurs, qui n'ont rien regardé cette édition ? Elle part par le serveur de test.",
+      "confirm": "Oui, envoyer l'invitation",
+      "cancel": "Annuler",
+      "nobody": "Personne à qui envoyer : tous les utilisateurs invités ont des lectures.",
+      "done": "Invitation envoyée à {sent} utilisateurs, {failed} en échec.",
+      "notAllowed": "Seul un admin peut envoyer l'invitation."
     }
   }
 }

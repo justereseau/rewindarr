@@ -25,7 +25,12 @@ import { getSeerrReminder } from './seerrReminder'
 import { getStatsSource } from './statsSource'
 
 // Why a user got no email, as a key of the Settings.Email messages
-export type SkipReason = 'noAddress' | 'noPlays' | 'nothingToShow'
+export type SkipReason =
+  | 'noAddress'
+  | 'noPlays'
+  | 'nothingToShow'
+  // Fork: for the invite to those who played nothing, alone
+  | 'hasPlays'
 
 export type BuiltEmail =
   | { status: 'ready'; email: OutgoingEmail }
@@ -199,6 +204,8 @@ export async function buildRewindEmail(
   recipient: EmailRecipient,
   appUrl: string,
   libraries: Library[],
+  // Fork: only those who played nothing, for their invite alone
+  options: { inactiveOnly?: boolean } = {},
 ): Promise<BuiltEmail> {
   if (!recipient.address) {
     return { status: 'skipped', reason: 'noAddress' }
@@ -218,9 +225,11 @@ export async function buildRewindEmail(
     period,
   )
 
-  // Only whether they played anything, as the Rewind itself is the reveal
-  if (!getTotals(stats).plays) {
-    return { status: 'skipped', reason: 'noPlays' }
+  // Fork: someone who played nothing gets the same invite as the others, which
+  // reminds them of their access without saying so. It is sent alone when
+  // only they are asked for.
+  if (options.inactiveOnly && getTotals(stats).plays) {
+    return { status: 'skipped', reason: 'hasPlays' }
   }
 
   const teaserValues = await getRewindTeaserValues(

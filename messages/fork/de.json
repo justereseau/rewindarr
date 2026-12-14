@@ -41,6 +41,17 @@
       "cancel": "Abbrechen",
       "done": "Die Einladungen {year} sind als nicht gesendet markiert.",
       "notAllowed": "Das kann nur ein Admin."
+    },
+    "Reminder": {
+      "button": "Einladung an Nutzer ohne Wiedergabe senden",
+      "checking": "Prüfe…",
+      "confirmQuestion": "Die Rewind-Einladung an diese {count} Nutzer senden, die in dieser Ausgabe nichts abgespielt haben? Sie geht über den Mailserver raus.",
+      "confirmQuestionTest": "Die Rewind-Einladung an diese {count} Nutzer senden, die in dieser Ausgabe nichts abgespielt haben? Sie geht über den Testserver raus.",
+      "confirm": "Ja, Einladung senden",
+      "cancel": "Abbrechen",
+      "nobody": "Niemand zum Senden: Alle eingeladenen Nutzer haben Wiedergaben.",
+      "done": "Einladung an {sent} Nutzer gesendet, {failed} fehlgeschlagen.",
+      "notAllowed": "Nur ein Admin kann die Einladung senden."
     }
   }
 }

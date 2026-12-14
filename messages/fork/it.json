@@ -41,6 +41,17 @@
       "cancel": "Annulla",
       "done": "Gli inviti {year} sono segnati come non inviati.",
       "notAllowed": "Solo un amministratore può farlo."
+    },
+    "Reminder": {
+      "button": "Invia l'invito agli utenti senza riproduzioni",
+      "checking": "Verifica…",
+      "confirmQuestion": "Inviare l'invito a Rewind a questi {count} utenti, che non hanno riprodotto nulla in questa edizione? Parte dal server di posta.",
+      "confirmQuestionTest": "Inviare l'invito a Rewind a questi {count} utenti, che non hanno riprodotto nulla in questa edizione? Parte dal server di prova.",
+      "confirm": "Sì, invia l'invito",
+      "cancel": "Annulla",
+      "nobody": "Nessuno a cui inviare: tutti gli utenti invitati hanno riproduzioni.",
+      "done": "Invito inviato a {sent} utenti, {failed} falliti.",
+      "notAllowed": "Solo un amministratore può inviare l'invito."
     }
   }
 }

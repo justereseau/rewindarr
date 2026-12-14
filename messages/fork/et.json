@@ -41,6 +41,17 @@
       "cancel": "Tühista",
       "done": "{year}. aasta kutsed on märgitud saatmata.",
       "notAllowed": "Seda saab teha ainult administraator."
+    },
+    "Reminder": {
+      "button": "Saada kutse kasutajatele, kes ei vaadanud midagi",
+      "checking": "Kontrollin…",
+      "confirmQuestion": "Kas saata Rewindi kutse nendele {count} kasutajale, kes selles väljaandes midagi ei esitanud? See läheb postiserveri kaudu.",
+      "confirmQuestionTest": "Kas saata Rewindi kutse nendele {count} kasutajale, kes selles väljaandes midagi ei esitanud? See läheb testserveri kaudu.",
+      "confirm": "Jah, saada kutse",
+      "cancel": "Tühista",
+      "nobody": "Pole kellele saata: kõigil kutsutud kasutajatel on esitusi.",
+      "done": "Kutse saadeti {sent} kasutajale, {failed} ebaõnnestus.",
+      "notAllowed": "Kutset saab saata ainult administraator."
     }
   }
 }

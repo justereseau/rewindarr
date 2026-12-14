@@ -27,6 +27,7 @@ import EmailTryIt from './EmailTryIt'
 import EmailUsers from './EmailUsers'
 import MarkRewindNotSent from './MarkRewindNotSent'
 import SendRewindNow from './SendRewindNow'
+import SendRewindReminder from './SendRewindReminder'
 
 export type EmailFormSettings = Omit<
   EmailSettings,
@@ -610,6 +611,11 @@ export default function EmailSettingsForm({
               <SendRewindNow
                 previewHref={`/api/settings/email-preview?${new URLSearchParams({ type: 'rewind', userId: adminId })}`}
                 isDisabled={!invite.isMailServerSet}
+              />
+              {/* Fork: a reminder to those who played nothing */}
+              <SendRewindReminder
+                isDisabled={!invite.isMailServerSet}
+                isTestServer={invite.isTestServer}
               />
               {/* Fork: the edition's send marked as not done */}
               {invite.sentYear !== null && (

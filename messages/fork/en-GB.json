@@ -41,6 +41,17 @@
       "cancel": "Cancel",
       "done": "The {year} invites are marked as not sent.",
       "notAllowed": "Only an admin can do this."
+    },
+    "Reminder": {
+      "button": "Send the invite to users with no plays",
+      "checking": "Checking…",
+      "confirmQuestion": "Send the Rewind invite to these {count} users, who played nothing this edition? It goes out through the mail server.",
+      "confirmQuestionTest": "Send the Rewind invite to these {count} users, who played nothing this edition? It goes out through the test server.",
+      "confirm": "Yes, send the invite",
+      "cancel": "Cancel",
+      "nobody": "Nobody to send to: every invited user has plays.",
+      "done": "Invite sent to {sent} users, {failed} failed.",
+      "notAllowed": "Only an admin can send the invite."
     }
   }
 }

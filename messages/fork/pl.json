@@ -41,6 +41,17 @@
       "cancel": "Anuluj",
       "done": "Zaproszenia {year} są oznaczone jako niewysłane.",
       "notAllowed": "Tylko administrator może to zrobić."
+    },
+    "Reminder": {
+      "button": "Wyślij zaproszenie użytkownikom bez odtworzeń",
+      "checking": "Sprawdzanie…",
+      "confirmQuestion": "Wysłać zaproszenie do Rewind tym {count} użytkownikom, którzy nic nie odtworzyli w tej edycji? Wyjdzie przez serwer poczty.",
+      "confirmQuestionTest": "Wysłać zaproszenie do Rewind tym {count} użytkownikom, którzy nic nie odtworzyli w tej edycji? Wyjdzie przez serwer testowy.",
+      "confirm": "Tak, wyślij zaproszenie",
+      "cancel": "Anuluj",
+      "nobody": "Nie ma komu wysłać: wszyscy zaproszeni użytkownicy mają odtworzenia.",
+      "done": "Zaproszenie wysłano do {sent} użytkowników, {failed} nieudanych.",
+      "notAllowed": "Tylko administrator może wysłać zaproszenie."
     }
   }
 }

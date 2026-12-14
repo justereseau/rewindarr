@@ -22,6 +22,10 @@ its releases and adds:
 - **Invites marked as not sent**: once the latest edition's invites count as
   sent, the email settings offer to mark them as not sent, after a
   confirmation. The release day's send is then due again at the next check.
+- **Invite for users with no plays**: someone who played nothing in the
+  edition gets the same Rewind invite as everyone, which reminds them of their
+  access, instead of being skipped. The email settings also send it to them
+  alone, after a confirmation that names who gets it.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 
