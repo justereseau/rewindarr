@@ -161,6 +161,7 @@ export const DEFAULT_SETTINGS: Settings = {
     inviteUnsubscribed: [],
     inviteLinkPathname: '/rewind',
     seerrPublicUrl: '',
+    ignoredIps: [],
     isTestServerActive: false,
     testServerHost: '',
     testServerPort: 1025,
