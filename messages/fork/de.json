@@ -104,6 +104,23 @@
     "ClientIp": {
       "label": "Header mit der Adresse des Besuchers",
       "description": "Der Header, in dem ein Proxy die Adresse des Besuchers weitergibt (Cloudflare: CF-Connecting-IP); sie wird als http.client_ip an die Traces der Anfragen gehängt. Leer lassen, um keinen zu lesen. Nur hinter einem vertrauenswürdigen Proxy setzen: Wer die App direkt aufruft, kann den Header fälschen."
+    },
+    "Progress": {
+      "title": "Lesefortschritt des Rewinds",
+      "back": "Zurück zu den Rewind-Einstellungen",
+      "open": "Sehen, wie weit Nutzer ihren Rewind gelesen haben",
+      "description": "Wie weit jeder Nutzer seinen eigenen Rewind gelesen hat: die am weitesten erreichte Folie und ob die letzte erreicht wurde. Ein Rewind, der über einen geteilten Link oder von einem Admin für jemand anderen geöffnet wird, zählt nicht.",
+      "edition": "Ausgabe {year}",
+      "rolling": "Zeiträume bis heute",
+      "user": "Nutzer",
+      "slides": "Gesehene Folien",
+      "status": "Status",
+      "firstVisit": "Erster Besuch",
+      "lastVisit": "Letzter Besuch",
+      "slidesOf": "{slide} von {total}",
+      "completed": "Abgeschlossen",
+      "inProgress": "Wird gelesen",
+      "empty": "Noch niemand hat seinen Rewind geöffnet."
     }
   }
 }

@@ -6,6 +6,7 @@ import {
 } from '@/app/_components/GlobalContextProvider'
 import Loader from '@/components/Loader'
 import useFullscreen from '@/hooks/useFullscreen'
+import useRewindProgress from '@/hooks/useRewindProgress'
 import useStoryMusic from '@/hooks/useStoryMusic'
 import { trackEvent } from '@/utils/analytics'
 import { AutoplaySpeed } from '@/utils/constants'
@@ -85,6 +86,8 @@ type Props = {
   // The admin's, until the viewer turns autoplay on or off themselves
   isAutoplayDefault?: boolean
   autoplaySpeed?: AutoplaySpeed
+  // Fork: the edition whose reading progress is reported, for the viewer's own
+  progressPeriod?: string
   classNames?: {
     main?: string
     storyContainer?: string
@@ -143,6 +146,7 @@ export default function Stories({
   stories,
   isAutoplayDefault = false,
   autoplaySpeed = 'normal',
+  progressPeriod,
 }: Props) {
   const t = useTranslations('Rewind.Stories')
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -194,6 +198,9 @@ export default function Stories({
   // The stories still on the way can leave some out, so until they're in,
   // neither the count nor the progress bar is known
   const isComplete = stories.every((story) => story.type === 'component')
+
+  useRewindProgress(progressPeriod, currentIndex, stories.length, isComplete)
+
   // The card, so the art and the snow fill the screen too
   const getPlayer = useCallback(
     () => sectionRef.current?.closest('.rewind-player'),

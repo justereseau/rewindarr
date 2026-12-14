@@ -104,6 +104,23 @@
     "ClientIp": {
       "label": "Nagłówek z adresem odwiedzającego",
       "description": "Nagłówek, w którym proxy przekazuje adres odwiedzającego (Cloudflare: CF-Connecting-IP); trafia on do śladów żądań jako http.client_ip. Pozostaw puste, aby żadnego nie odczytywać. Ustaw tylko za zaufanym proxy: kto łączy się z aplikacją bezpośrednio, może podrobić nagłówek."
+    },
+    "Progress": {
+      "title": "Postęp czytania Rewind",
+      "back": "Wróć do ustawień Rewind",
+      "open": "Zobacz, jak daleko użytkownicy przeczytali swój Rewind",
+      "description": "Jak daleko każdy użytkownik przeczytał własny Rewind: najdalszy osiągnięty slajd i czy dotarł do ostatniego. Rewind otwarty przez udostępniony link lub przez admina dla kogoś innego nie jest liczony.",
+      "edition": "Edycja {year}",
+      "rolling": "Okresy do dziś",
+      "user": "Użytkownik",
+      "slides": "Obejrzane slajdy",
+      "status": "Status",
+      "firstVisit": "Pierwsza wizyta",
+      "lastVisit": "Ostatnia wizyta",
+      "slidesOf": "{slide} z {total}",
+      "completed": "Ukończono",
+      "inProgress": "W trakcie",
+      "empty": "Nikt jeszcze nie otworzył swojego Rewind."
     }
   }
 }

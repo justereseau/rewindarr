@@ -61,6 +61,7 @@ import {
   getPersonalitySignals,
   getPlaySignals,
 } from '@/utils/rewindPersonality'
+import { getProgressPeriod } from '@/utils/rewindProgressPeriod'
 import { canOpenRewindShare, isRewindShareKey } from '@/utils/rewindShare'
 import { getTopPercent } from '@/utils/rewindTotal'
 import { getRewindUserName } from '@/utils/rewindUser'
@@ -186,6 +187,9 @@ export default async function RewindContent({
       track={getMusicUrl(settings)}
       totals={totals}
       rewind={rewind}
+      progressPeriod={
+        session?.user?.id === user.id ? getProgressPeriod(period) : undefined
+      }
     />
   )
 }

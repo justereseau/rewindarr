@@ -48,6 +48,12 @@ its releases and adds:
   `http.client_ip` on the request's `middleware` span. Empty reads none; set it
   only behind a proxy you trust, as anyone reaching the app directly can forge
   the header.
+- **Rewind reading progress**: each signed-in user's own Rewind reports the
+  furthest slide reached (`/api/rewind/progress`, debounced, never for
+  someone else's Rewind or a shared link). Kept per edition and user in
+  `config/rewind-progress.json`: slide, total, completed (last slide reached),
+  first and last visit. `/settings/rewind/progress` lists it, and
+  `/api/settings/rewind-progress` returns it as JSON, both for admins.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 
