@@ -50,6 +50,8 @@ config/source-snapshot.json*
 config/music-previews.json*
 config/newsletter.json*
 config/rewind-emails.json*
+config/*.test.json*
+config/email-activity.jsonl*
 config/rewind-music*
 config/auth-secret
 

@@ -52,6 +52,37 @@
       "nobody": "Personne à qui envoyer : tous les utilisateurs invités ont des lectures.",
       "done": "Invitation envoyée à {sent} utilisateurs, {failed} en échec.",
       "notAllowed": "Seul un admin peut envoyer l'invitation."
+    },
+    "Activity": {
+      "title": "Activité des courriels",
+      "back": "Retour aux réglages des courriels",
+      "open": "Voir l'activité des courriels",
+      "description": "Quand chaque courriel est parti, et quand son image ou son lien Rewind a été ouvert. Les ouvertures des adresses ignorées sont exclues. Une application de courriel qui charge les images seule peut compter une ouverture qui n'a pas eu lieu, et une qui les bloque n'en compte aucune.",
+      "perUser": "Par utilisateur",
+      "user": "Utilisateur",
+      "invite": "Invitation {year} envoyée",
+      "emailOpened": "Courriel ouvert",
+      "linkOpened": "Lien ouvert",
+      "never": "Jamais",
+      "empty": "Rien d'enregistré pour l'instant.",
+      "latest": "{count} derniers événements",
+      "when": "Quand",
+      "event": "Événement",
+      "ip": "Adresse",
+      "ignoredIps": "Adresses à ignorer",
+      "ignoredIpsDescription": "Les ouvertures de ces adresses, comme la vôtre, sont exclues de l'activité. Séparez-les par des virgules.",
+      "ignoredIpsError": "Une des adresses n'est pas une adresse IP valide",
+      "kinds": {
+        "sent": "Envoyé",
+        "failed": "Échec",
+        "email-opened": "Courriel ouvert",
+        "link-opened": "Lien ouvert"
+      },
+      "emails": {
+        "invite": "invitation",
+        "newsletter": "newsletter",
+        "test": "test"
+      }
     }
   }
 }

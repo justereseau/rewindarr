@@ -3,7 +3,9 @@ import { decode, getToken } from 'next-auth/jwt'
 import { NextRequest, NextResponse } from 'next/server'
 import { recheckServerUser } from './lib/auth'
 import { CALLBACK_URL_PARAM, getCallbackPath } from './utils/callbackUrl'
+import { getClientIp } from './utils/clientIp'
 import { createNonce, getContentSecurityPolicy } from './utils/csp'
+import { recordActivity } from './utils/emailActivity'
 import getSettings from './utils/getSettings'
 import {
   checkRequiredSettings,
@@ -23,6 +25,7 @@ import {
   REWIND_SHARE_HEADER,
   toShareCookie,
 } from './utils/rewindShare'
+import { isPageOpen } from './utils/shareOpen'
 
 // The proxy runs on the Node.js runtime, so it reads the settings file
 // directly instead of going through an HTTP round trip.
@@ -220,6 +223,25 @@ export default async function proxy(req: NextRequest) {
   }
 
   const share = getRewindShare(req.nextUrl, settings)
+
+  // Fork: a reader opening the link of their Rewind, not a prefetch of it
+  if (
+    share &&
+    isPageOpen({
+      method: req.method,
+      headers: req.headers,
+      searchParams: req.nextUrl.searchParams,
+    })
+  ) {
+    void recordActivity({
+      kind: 'link-opened',
+      userId: share.userId,
+      ip:
+        getClientIp(req.headers, settings?.general.clientIpHeader) ?? undefined,
+      userAgent: req.headers.get('user-agent') ?? undefined,
+    })
+  }
+
   // A shared Rewind opens without signing in, unless its links ask for it
   const rewindShare =
     share && settings && canOpenRewindShare(settings, !!token) ? share : null

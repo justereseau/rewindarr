@@ -52,6 +52,37 @@
       "nobody": "Pole kellele saata: kõigil kutsutud kasutajatel on esitusi.",
       "done": "Kutse saadeti {sent} kasutajale, {failed} ebaõnnestus.",
       "notAllowed": "Kutset saab saata ainult administraator."
+    },
+    "Activity": {
+      "title": "E-kirjade tegevus",
+      "back": "Tagasi e-kirjade seadetesse",
+      "open": "Vaata e-kirjade tegevust",
+      "description": "Millal iga e-kiri välja läks ja millal selle pilt või Rewindi link avati. Eiratud aadresside avamised jäetakse välja. Meilirakendus, mis laadib pilte ise, võib lugeda avamise, mida ei toimunud, ja see, mis need blokeerib, ei loe ühtegi.",
+      "perUser": "Kasutaja kaupa",
+      "user": "Kasutaja",
+      "invite": "{year}. aasta kutse saadetud",
+      "emailOpened": "E-kiri avatud",
+      "linkOpened": "Link avatud",
+      "never": "Mitte kunagi",
+      "empty": "Midagi pole veel salvestatud.",
+      "latest": "Viimased {count} sündmust",
+      "when": "Millal",
+      "event": "Sündmus",
+      "ip": "Aadress",
+      "ignoredIps": "Eiratavad aadressid",
+      "ignoredIpsDescription": "Nendelt aadressidelt tehtud avamised, näiteks sinu omad, jäetakse tegevusest välja. Eralda komadega.",
+      "ignoredIpsError": "Üks aadressidest ei ole kehtiv IP-aadress",
+      "kinds": {
+        "sent": "Saadetud",
+        "failed": "Ebaõnnestus",
+        "email-opened": "E-kiri avatud",
+        "link-opened": "Link avatud"
+      },
+      "emails": {
+        "invite": "kutse",
+        "newsletter": "uudiskiri",
+        "test": "test"
+      }
     }
   }
 }

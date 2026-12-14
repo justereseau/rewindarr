@@ -52,6 +52,37 @@
       "nobody": "Nobody to send to: every invited user has plays.",
       "done": "Invite sent to {sent} users, {failed} failed.",
       "notAllowed": "Only an admin can send the invite."
+    },
+    "Activity": {
+      "title": "Email activity",
+      "back": "Back to the email settings",
+      "open": "See the emails' activity",
+      "description": "When each email went out, and when its picture or its Rewind link was opened. Opens from the ignored addresses are left out. A mail app that loads pictures on its own can count an open that did not happen, and one that blocks them counts none.",
+      "perUser": "By user",
+      "user": "User",
+      "invite": "{year} invite sent",
+      "emailOpened": "Email opened",
+      "linkOpened": "Link opened",
+      "never": "Never",
+      "empty": "Nothing recorded yet.",
+      "latest": "Latest {count} events",
+      "when": "When",
+      "event": "Event",
+      "ip": "Address",
+      "ignoredIps": "Addresses to ignore",
+      "ignoredIpsDescription": "Opens from these addresses, such as yours, are left out of the activity. Separate them with commas.",
+      "ignoredIpsError": "One of the addresses is not a valid IP address",
+      "kinds": {
+        "sent": "Sent",
+        "failed": "Failed",
+        "email-opened": "Email opened",
+        "link-opened": "Link opened"
+      },
+      "emails": {
+        "invite": "invite",
+        "newsletter": "newsletter",
+        "test": "test"
+      }
     }
   }
 }

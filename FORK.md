@@ -26,6 +26,14 @@ its releases and adds:
   edition gets the same Rewind invite as everyone, which reminds them of their
   access, instead of being skipped. The email settings also send it to them
   alone, after a confirmation that names who gets it.
+- **Email activity**: every email carries a 1x1 tracking picture
+  (`/api/email/open`, signed per user and kind of email, the settings' test
+  email included). Sends, failures, opens of the picture and opens of a
+  Rewind link are kept in `config/email-activity.jsonl`, with the visitor's
+  address when the header is set in the general settings, and listed on
+  `/settings/email/activity`. Opens from the addresses set in the email
+  settings are left out. A mail app that loads pictures on its own can count
+  an open that did not happen, and one that blocks them counts none.
 
 Image: `ghcr.io/justereseau/rewindarr` (amd64 and arm64).
 

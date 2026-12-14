@@ -73,6 +73,13 @@ export async function recordActivity(
     const line: ActivityEvent = { at: now.toISOString(), ...event }
 
     await fs.appendFile(EMAIL_ACTIVITY_PATH, `${JSON.stringify(line)}\n`)
+
+    // The opens are logged too, with the address they came from
+    if (event.kind === 'email-opened' || event.kind === 'link-opened') {
+      console.log(
+        `[ACTIVITY] - ${event.kind}: user ${event.userId || '-'}${event.email ? `, ${event.email}` : ''}${event.ip ? `, from ${event.ip}` : ''}`,
+      )
+    }
   } catch (error) {
     console.error('[ACTIVITY] - Unable to record an event!', error)
   }

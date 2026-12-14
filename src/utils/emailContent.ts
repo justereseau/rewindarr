@@ -11,12 +11,14 @@ import { APP_NAME } from './constants'
 import { EmailBlock, EmailIcon, ListItem, renderEmail } from './emailHtml'
 import { EmailIntl } from './emailIntl'
 import {
+  getAppUrl,
   getRewindShareUrl,
   getUnsubscribeUrl,
   isPublicUrl,
   toAppImageUrl,
 } from './emailLinks'
 import { EmailRecipient } from './emailRecipients'
+import { getOpenPixelUrl } from './emailTracking'
 import { getInitials, secondsToTime } from './formatting'
 import { OutgoingEmail } from './mailer'
 import { getRewindPeriod } from './rewindPeriod'
@@ -252,6 +254,8 @@ export async function buildRewindEmail(
   const { html, text } = renderEmail({
     locale: intl.locale,
     subject,
+    trackingPixelUrl:
+      getOpenPixelUrl(appUrl, recipient.id, 'invite') ?? undefined,
     preheader: t('Email.Rewind.preheader'),
     serverName,
     logoUrl,
@@ -576,6 +580,8 @@ export async function buildNewsletter(
   const { html, text } = renderEmail({
     locale: intl.locale,
     subject,
+    trackingPixelUrl:
+      getOpenPixelUrl(appUrl, recipient.id, 'newsletter') ?? undefined,
     preheader: t('Email.Newsletter.preheader', { server: serverName }),
     serverName,
     logoUrl,
@@ -613,9 +619,13 @@ export function buildTestEmail(
   const { t } = intl
   const serverName = settings.general.serverName || APP_NAME
   const subject = t('Email.Test.subject', { app: APP_NAME })
+  const appUrl = getAppUrl(settings)
   const { html, text } = renderEmail({
     locale: intl.locale,
     subject,
+    // Fork: the test email has no user
+    trackingPixelUrl:
+      (appUrl && getOpenPixelUrl(appUrl, '', 'test')) || undefined,
     preheader: t('Email.Test.body'),
     serverName,
     logoUrl: LOGO_URL,

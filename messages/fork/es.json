@@ -52,6 +52,37 @@
       "nobody": "Nadie a quien enviar: todos los usuarios invitados tienen reproducciones.",
       "done": "Invitación enviada a {sent} usuarios, {failed} con error.",
       "notAllowed": "Solo un administrador puede enviar la invitación."
+    },
+    "Activity": {
+      "title": "Actividad de los correos",
+      "back": "Volver a los ajustes de correo",
+      "open": "Ver la actividad de los correos",
+      "description": "Cuándo salió cada correo y cuándo se abrió su imagen o su enlace de Rewind. Se excluyen las aperturas de las direcciones ignoradas. Una app de correo que carga las imágenes sola puede contar una apertura que no ocurrió, y una que las bloquea no cuenta ninguna.",
+      "perUser": "Por usuario",
+      "user": "Usuario",
+      "invite": "Invitación {year} enviada",
+      "emailOpened": "Correo abierto",
+      "linkOpened": "Enlace abierto",
+      "never": "Nunca",
+      "empty": "Aún no hay nada registrado.",
+      "latest": "Últimos {count} eventos",
+      "when": "Cuándo",
+      "event": "Evento",
+      "ip": "Dirección",
+      "ignoredIps": "Direcciones a ignorar",
+      "ignoredIpsDescription": "Las aperturas de estas direcciones, como la tuya, se excluyen de la actividad. Sepáralas con comas.",
+      "ignoredIpsError": "Una de las direcciones no es una dirección IP válida",
+      "kinds": {
+        "sent": "Enviado",
+        "failed": "Fallido",
+        "email-opened": "Correo abierto",
+        "link-opened": "Enlace abierto"
+      },
+      "emails": {
+        "invite": "invitación",
+        "newsletter": "boletín",
+        "test": "prueba"
+      }
     }
   }
 }

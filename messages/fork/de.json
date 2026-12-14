@@ -52,6 +52,37 @@
       "nobody": "Niemand zum Senden: Alle eingeladenen Nutzer haben Wiedergaben.",
       "done": "Einladung an {sent} Nutzer gesendet, {failed} fehlgeschlagen.",
       "notAllowed": "Nur ein Admin kann die Einladung senden."
+    },
+    "Activity": {
+      "title": "E-Mail-Aktivität",
+      "back": "Zurück zu den E-Mail-Einstellungen",
+      "open": "Aktivität der E-Mails ansehen",
+      "description": "Wann jede E-Mail rausging und wann ihr Bild oder ihr Rewind-Link geöffnet wurde. Öffnungen von ignorierten Adressen werden nicht gezählt. Eine Mail-App, die Bilder selbst lädt, kann eine Öffnung zählen, die nicht stattfand, und eine, die sie blockiert, zählt keine.",
+      "perUser": "Nach Nutzer",
+      "user": "Nutzer",
+      "invite": "Einladung {year} gesendet",
+      "emailOpened": "E-Mail geöffnet",
+      "linkOpened": "Link geöffnet",
+      "never": "Nie",
+      "empty": "Noch nichts aufgezeichnet.",
+      "latest": "Letzte {count} Ereignisse",
+      "when": "Wann",
+      "event": "Ereignis",
+      "ip": "Adresse",
+      "ignoredIps": "Zu ignorierende Adressen",
+      "ignoredIpsDescription": "Öffnungen von diesen Adressen, etwa deiner, werden nicht gezählt. Mit Kommas trennen.",
+      "ignoredIpsError": "Eine der Adressen ist keine gültige IP-Adresse",
+      "kinds": {
+        "sent": "Gesendet",
+        "failed": "Fehlgeschlagen",
+        "email-opened": "E-Mail geöffnet",
+        "link-opened": "Link geöffnet"
+      },
+      "emails": {
+        "invite": "Einladung",
+        "newsletter": "Newsletter",
+        "test": "Test"
+      }
     }
   }
 }
